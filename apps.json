@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-01T14:18:22.271Z",
+  "generated": "2026-12-01T14:44:08.511Z",
   "apps": [
     {
       "id": "game-assets",
@@ -15,6 +15,19 @@
       "added": "2026-12-01",
       "description": "9 586 assets CC0 pour mes jeux",
       "icon": "icons/game-assets.svg"
+    },
+    {
+      "name": "Nova",
+      "emoji": "🚀",
+      "colors": [
+        "#0d0326",
+        "#db2777"
+      ],
+      "category": "Jeux",
+      "added": "2026-12-01",
+      "description": "Survivors spatial : 7 armes, évolutions, 4 boss, hangar d'améliorations",
+      "icon": "apps/nova/icon.svg",
+      "id": "nova"
     },
     {
       "name": "PERRUC",
