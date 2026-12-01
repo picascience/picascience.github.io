@@ -11,5 +11,5 @@
   {"id": "demonstration", "name": "Démo", "emoji": "✏️", "colors": ["#831843", "#f472b6"], "url": "https://picascience.github.io/demonstration/", "category": "Dauphine", "added": "2026-11-04", "icon": "icons/demonstration.svg"},
   {"id": "surchauffe-claude", "name": "Temp Claude", "emoji": "🔥", "colors": ["#7c2d12", "#fb923c"], "url": "https://picascience.github.io/surchauffe-claude/", "category": "Labo", "added": "2026-10-31", "icon": "icons/surchauffe-claude.svg"},
   {"id": "surchauffe-gemini", "name": "Temp Gemini", "emoji": "♨️", "colors": ["#1e40af", "#f97316"], "url": "https://picascience.github.io/surchauffe-gemini/", "category": "Labo", "added": "2026-10-31", "icon": "icons/surchauffe-gemini.svg"},
-  {"id": "game-assets", "name": "Assets", "emoji": "🧩", "colors": ["#022c22", "#34d399"], "url": "https://picascience.github.io/game-assets/", "category": "Outils", "added": "2026-12-01", "description": "2 575 assets CC0 pour mes jeux", "icon": "icons/game-assets.svg"}
+  {"id": "game-assets", "name": "Assets", "emoji": "🧩", "colors": ["#022c22", "#34d399"], "url": "https://picascience.github.io/game-assets/", "category": "Outils", "added": "2026-12-01", "description": "9 586 assets CC0 pour mes jeux", "icon": "icons/game-assets.svg"}
 ]

@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-01T14:10:31.185Z",
+  "generated": "2026-12-01T14:18:22.271Z",
   "apps": [
     {
       "id": "game-assets",
@@ -13,7 +13,7 @@
       "url": "https://picascience.github.io/game-assets/",
       "category": "Outils",
       "added": "2026-12-01",
-      "description": "2 575 assets CC0 pour mes jeux",
+      "description": "9 586 assets CC0 pour mes jeux",
       "icon": "icons/game-assets.svg"
     },
     {
