@@ -1,7 +1,21 @@
 {
   "owner": "picascience",
-  "generated": "2026-11-30T15:01:45.122Z",
+  "generated": "2026-12-01T14:10:31.185Z",
   "apps": [
+    {
+      "id": "game-assets",
+      "name": "Assets",
+      "emoji": "🧩",
+      "colors": [
+        "#022c22",
+        "#34d399"
+      ],
+      "url": "https://picascience.github.io/game-assets/",
+      "category": "Outils",
+      "added": "2026-12-01",
+      "description": "2 575 assets CC0 pour mes jeux",
+      "icon": "icons/game-assets.svg"
+    },
     {
       "name": "PERRUC",
       "emoji": "📊",
