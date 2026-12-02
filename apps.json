@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-02T09:40:13.469Z",
+  "generated": "2026-12-02T19:55:36.236Z",
   "apps": [
     {
       "name": "Abysses",
@@ -14,6 +14,19 @@
       "description": "Quiz de culture générale façon Abyssion : plus ta réponse est rare, plus ton sous-marin coule. Plongée du jour, duel en ligne par code, mode sans fond, skins",
       "icon": "apps/abysses/icon.svg",
       "id": "abysses"
+    },
+    {
+      "name": "Vague",
+      "emoji": "🌍",
+      "colors": [
+        "#04122e",
+        "#2563eb"
+      ],
+      "category": "Coran",
+      "added": "2026-12-02",
+      "description": "La vague des 5 prières autour de la Terre en direct : globe 3D et carte, avec le temps accéléré",
+      "icon": "apps/vague-priere/icon.svg",
+      "id": "vague-priere"
     },
     {
       "id": "game-assets",
