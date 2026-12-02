@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#03111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Abysses</title>
+<link rel="icon" href="./icon.svg">
+<style>
+:root{
+  --ink:#e8f6ff; --mut:#8fb3cc; --card:rgba(6,22,40,.72); --line:rgba(160,220,255,.16);
+  --cyan:#5eead4; --gold:#fde68a; --red:#fb7185; --sun:#fcd34d;
+  --font:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;background:#03111f;color:var(--ink);font-family:var(--font);overflow:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;color:inherit}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.screen{position:fixed;inset:0;z-index:2;display:none;flex-direction:column;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 40px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen.on{display:flex}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 18px;border-radius:18px;font-weight:800;font-size:17px;letter-spacing:.2px;transition:transform .12s, filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b1d00;box-shadow:0 10px 30px -10px rgba(245,158,11,.7)}
+.btn.sec{background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35);color:#c9fff4}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn small{display:block;font-weight:600;font-size:12px;opacity:.75;margin-top:2px}
+.btn .col{display:flex;flex-direction:column;align-items:flex-start;text-align:left;flex:1}
+.ico{width:26px;height:26px;flex:none}
+/* ---------- accueil ---------- */
+#home{justify-content:flex-start;gap:12px}
+.logo{margin-top:6vh;text-align:center}
+.logo h1{font-size:54px;letter-spacing:8px;font-weight:900;background:linear-gradient(180deg,#e0fbff 0%,#5eead4 55%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(94,234,212,.35))}
+.logo p{color:var(--mut);font-size:15px;margin-top:4px}
+.spacer{flex:1;min-height:22vh}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.pseudo{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.pseudo label{color:var(--mut);font-size:13px;font-weight:700}
+.pseudo input{flex:1;background:transparent;border:0;outline:0;font-size:17px;font-weight:800;min-width:0}
+.stats{display:flex;justify-content:space-around;padding:12px 6px;text-align:center}
+.stats b{display:block;font-size:20px}
+.stats span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+/* ---------- jeu ---------- */
+#game{padding-top:calc(var(--sat) + 8px)}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qnum{font-weight:800;font-size:14px;color:var(--mut);min-width:64px}
+.depth{text-align:center;flex:1}
+.depth b{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.5px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.depth span{display:block;font-size:12px;color:var(--cyan);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.timer{width:58px;height:58px;position:relative;min-width:64px;display:flex;justify-content:flex-end}
+.timer svg{width:58px;height:58px;transform:rotate(-90deg)}
+.timer b{position:absolute;right:0;width:58px;top:0;line-height:58px;text-align:center;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.qcard{margin-top:14px;padding:18px 18px 16px}
+.chip{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:#03111f;background:var(--cyan);padding:4px 9px;border-radius:99px}
+.qtext{font-size:23px;font-weight:850;line-height:1.2;margin-top:10px}
+.ansrow{display:flex;gap:8px;margin-top:14px}
+.ansrow input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1.5px solid rgba(94,234,212,.4);border-radius:16px;padding:14px 14px;font-size:18px;font-weight:700;outline:0}
+.ansrow input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(253,230,138,.15)}
+.ansrow .btn{width:auto;padding:0 18px}
+.hint{font-size:12px;color:var(--mut);margin-top:8px}
+.players{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pchip{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.pchip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pchip.done{background:rgba(94,234,212,.18);border-color:rgba(94,234,212,.5)}
+.waiting{margin-top:12px;font-weight:700;color:var(--gold);text-align:center;display:none}
+/* ---------- révélation ---------- */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:78vh;overflow-y:auto;padding:18px 16px calc(var(--sab) + 44px);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1);background:rgba(4,16,30,.92);border-top:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sheet.on{transform:none}
+.gain{text-align:center}
+.gain .m{font-size:52px;font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.gain .lab{font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.gain .you{color:var(--mut);margin-top:4px;font-size:15px}
+.gain .you b{color:var(--ink)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin:16px 0 8px}
+.bars .b{position:relative;display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;margin-bottom:5px;overflow:hidden;font-weight:700;font-size:14px;background:rgba(255,255,255,.04)}
+.bars .b em{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(94,234,212,.28),rgba(94,234,212,.08));z-index:0}
+.bars .b span{position:relative;z-index:1}
+.bars .b.mine{outline:2px solid var(--gold)}
+.rare{display:flex;flex-wrap:wrap;gap:6px}
+.rare span{font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.35)}
+.res{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:6px}
+.res .n{font-weight:800;flex:1;min-width:0}
+.res .n small{display:block;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .v{font-weight:900;font-variant-numeric:tabular-nums}
+.tag{font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px;letter-spacing:.5px}
+.tag.col{background:#fb7185;color:#2a0010}.tag.ok{background:#5eead4;color:#00241f}.tag.vote{background:#a78bfa;color:#160b33}.tag.no{background:#475569}
+.mt{margin-top:14px}
+/* ---------- vote ---------- */
+.modal{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,6,14,.6)}
+.modal.on{display:flex}
+.modal .box{width:100%;max-width:420px;padding:20px}
+.vitem{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);margin-top:10px}
+.vitem p{font-weight:800;font-size:18px;margin:4px 0 10px}
+/* ---------- lobby / fin / hangar ---------- */
+.title{font-size:28px;font-weight:900;margin:8px 0 4px}
+.sub{color:var(--mut);font-size:14px}
+.code{font-size:56px;font-weight:950;letter-spacing:12px;text-align:center;padding:14px 0 4px;color:var(--gold);font-variant-numeric:tabular-nums}
+.codein{width:100%;text-align:center;font-size:34px;font-weight:900;letter-spacing:10px;text-transform:uppercase;padding:12px;border-radius:16px;background:rgba(0,0,0,.35);border:1.5px solid rgba(94,234,212,.4);outline:0}
+.plist .res{margin-bottom:6px}
+.final{text-align:center;padding:18px}
+.final .m{font-size:60px;font-weight:950;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.recap .res{font-size:14px}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skin{padding:12px;text-align:center;border-radius:18px;background:rgba(255,255,255,.05);border:1.5px solid var(--line)}
+.skin.sel{border-color:var(--gold);background:rgba(253,230,138,.1)}
+.skin canvas{width:100%;height:70px}
+.skin b{display:block;margin-top:4px}
+.skin small{color:var(--mut);font-weight:700}
+.top{display:flex;align-items:center;gap:10px}
+.back{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.rules p{margin:8px 0;line-height:1.45;color:#cfe6f5}
+.rules b{color:var(--ink)}
+#toast{position:fixed;left:50%;top:calc(var(--sat) + 14px);transform:translate(-50%,-140%);z-index:20;padding:11px 16px;border-radius:14px;background:#0b2238;border:1px solid var(--line);font-weight:800;font-size:14px;transition:transform .35s;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.mute{position:fixed;right:14px;top:calc(var(--sat) + 12px);z-index:3;width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="sea"></canvas>
+<button class="mute" id="mute" aria-label="Son"></button>
+
+<!-- ACCUEIL -->
+<section class="screen on" id="home">
+  <div class="logo"><h1>ABYSSES</h1><p>Plus ta réponse est rare, plus tu coules.</p></div>
+  <div class="spacer"></div>
+  <div class="glass pseudo"><label for="pseudo">Pseudo</label><input id="pseudo" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Capitaine"></div>
+  <button class="btn main" id="bDaily"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="col">Plongée du jour<small id="dailySub">7 questions · les mêmes pour ton pote</small></span></button>
+  <button class="btn sec" id="bDuel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/></svg><span class="col">Duel en ligne<small>Un code, chacun son téléphone</small></span></button>
+  <div class="row">
+    <button class="btn ghost" id="bFree">Plongée libre</button>
+    <button class="btn ghost" id="bEndless">Sans fond</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="bHangar">Hangar</button>
+    <button class="btn ghost" id="bRules">Règles</button>
+  </div>
+  <div class="glass stats"><div><b id="stBest">0 m</b><span>Record</span></div><div><b id="stEndless">0 m</b><span>Sans fond</span></div><div><b id="stCred">0</b><span>Crédits</span></div></div>
+</section>
+
+<!-- DUEL : choix -->
+<section class="screen" id="duel">
+  <div class="top"><button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Duel en ligne</div></div>
+  <p class="sub mt">Crée une partie et envoie le code à ton pote, ou entre le sien. Jusqu'à 8 plongeurs. Si vous donnez la même réponse : <b>collision</b>, vous ne coulez que de moitié.</p>
+  <button class="btn main mt" id="bCreate">Créer une partie</button>
+  <h3 class="mt">Rejoindre</h3>
+  <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
+  <button class="btn sec mt" id="bJoin">Rejoindre</button>
+</section>
+
+<!-- LOBBY -->
+<section class="screen" id="lobby">
+  <div class="top"><button class="back" id="lobbyBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Salle d'embarquement</div></div>
+  <div class="glass mt" style="padding:10px 14px 16px;text-align:center">
+    <div class="sub">Code de la partie</div>
+    <div class="code" id="lobbyCode">····</div>
+    <button class="btn ghost" id="bShareCode" style="padding:10px">Envoyer le code</button>
+  </div>
+  <h3>Équipage</h3>
+  <div class="plist" id="lobbyList"></div>
+  <div class="spacer" style="min-height:20px"></div>
+  <button class="btn main" id="bStart" disabled>Plonger ensemble</button>
+  <p class="sub mt" id="lobbyInfo" style="text-align:center"></p>
+</section>
+
+<!-- JEU -->
+<section class="screen" id="game">
+  <div class="hud">
+    <div class="qnum" id="qNum">1/7</div>
+    <div class="depth"><b id="dVal">0 m</b><span id="dZone">Surface</span></div>
+    <div class="timer"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" stroke="rgba(255,255,255,.12)" stroke-width="5" fill="none"/><circle id="tRing" cx="29" cy="29" r="25" stroke="#fde68a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><b id="tVal">20</b></div>
+  </div>
+  <div class="glass qcard" id="qCard">
+    <span class="chip" id="qCat">Géographie</span>
+    <div class="qtext" id="qText">…</div>
+    <form class="ansrow" id="ansForm" autocomplete="off">
+      <input id="ans" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse" enterkeyhint="send">
+      <button class="btn main" type="submit">Plonger</button>
+    </form>
+    <div class="hint" id="qHint">Fautes de frappe tolérées · vise la réponse que personne ne donnera</div>
+    <div class="waiting" id="waiting">Réponse envoyée, on attend l'équipage…</div>
+    <div class="players" id="gPlayers"></div>
+  </div>
+</section>
+
+<!-- FIN -->
+<section class="screen" id="end">
+  <div class="glass final mt">
+    <div class="sub" id="endTitle">Plongée terminée</div>
+    <div class="m" id="endDepth">0 m</div>
+    <div style="color:var(--cyan);font-weight:900;letter-spacing:1.5px;text-transform:uppercase" id="endZone"></div>
+    <div class="sub mt" id="endMsg"></div>
+  </div>
+  <div id="endPodium"></div>
+  <h3>Ton carnet de plongée</h3>
+  <div class="recap" id="endRecap"></div>
+  <div class="spacer" style="min-height:14px"></div>
+  <button class="btn main" id="bShare">Partager mon score</button>
+  <button class="btn sec mt" id="bAgain">Rejouer</button>
+  <button class="btn ghost mt" data-go="home" id="bHome">Accueil</button>
+</section>
+
+<!-- HANGAR -->
+<section class="screen" id="hangar">
+  <div class="top"><button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Hangar</div></div>
+  <p class="sub mt">Chaque mètre plongé rapporte des crédits. Tu as <b id="hCred">0</b> crédits.</p>
+  <div class="skins mt" id="skins"></div>
+</section>
+
+<!-- RÈGLES -->
+<section class="screen" id="rules">
+  <div class="top"><button class="back" data-go="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Règles</div></div>
+  <div class="glass rules mt" style="padding:16px">
+    <p><b>Une question, 20 secondes.</b> « Cite un pays d'Afrique », « Cite un fromage »… Il y a des dizaines de bonnes réponses.</p>
+    <p><b>Plus ta réponse est rare, plus ton sous-marin coule.</b> « Maroc » te fait descendre de quelques mètres. « Eswatini » t'envoie au fond de la fosse.</p>
+    <p><b>Une réponse fausse ou vide</b> : tu restes sur place. Les fautes de frappe sont tolérées.</p>
+    <p><b>Réponse juste mais pas dans la liste ?</b> En solo, tu as un joker par plongée pour la faire valider. En duel, ce sont les autres joueurs qui votent.</p>
+    <p><b>Duel :</b> si deux joueurs donnent la même réponse, c'est une collision : chacun ne coule que de moitié. Il faut penser différemment de son pote.</p>
+    <p><b>Le but :</b> 7 questions, environ 1 570 m max par question. Atteindre les 10 935 m du Challenger Deep, le point le plus profond des océans.</p>
+    <p><b>Sans fond :</b> les questions s'enchaînent sans limite. Trois réponses à moins de 150 m et la coque cède.</p>
+  </div>
+</section>
+
+<!-- RÉVÉLATION -->
+<div class="sheet" id="sheet"></div>
+
+<!-- VOTE -->
+<div class="modal" id="voteModal"><div class="glass box"><div class="title" style="font-size:22px">Elle est juste ?</div><p class="sub">Ces réponses ne sont pas dans la liste. Vote honnêtement.</p><div id="voteList"></div><p class="sub mt" id="voteT"></p></div></div>
+
+<div id="toast"></div>
+
+<script src="./questions.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

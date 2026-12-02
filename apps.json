@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-01T14:44:08.511Z",
+  "generated": "2026-12-02T09:40:13.469Z",
   "apps": [
+    {
+      "name": "Abysses",
+      "emoji": "🌊",
+      "colors": [
+        "#0d9488",
+        "#020617"
+      ],
+      "category": "Jeux",
+      "added": "2026-12-02",
+      "description": "Quiz de culture générale façon Abyssion : plus ta réponse est rare, plus ton sous-marin coule. Plongée du jour, duel en ligne par code, mode sans fond, skins",
+      "icon": "apps/abysses/icon.svg",
+      "id": "abysses"
+    },
     {
       "id": "game-assets",
       "name": "Assets",

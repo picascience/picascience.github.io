@@ -1,0 +1,9 @@
+{
+  "name": "Abysses",
+  "emoji": "🌊",
+  "colors": ["#0d9488", "#020617"],
+  "category": "Jeux",
+  "added": "2026-12-02",
+  "description": "Quiz de culture générale façon Abyssion : plus ta réponse est rare, plus ton sous-marin coule. Plongée du jour, duel en ligne par code, mode sans fond, skins",
+  "icon": "icon.svg"
+}
