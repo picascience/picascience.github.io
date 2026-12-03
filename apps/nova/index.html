@@ -71,10 +71,10 @@ h2{font-size:30px;font-weight:900;letter-spacing:1px}
 .card.evo{border-color:rgba(253,230,138,.7);background:linear-gradient(150deg,rgba(253,230,138,.22),rgba(244,114,182,.1));box-shadow:0 0 30px rgba(253,230,138,.25)}
 .card.evo .t em{color:var(--gold)}
 /* hangar */
-#ships{display:flex;gap:8px;width:min(100%,380px)}
-.ship{flex:1;padding:10px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--mut)}
-.ship img{height:42px;display:block;margin:2px auto 6px}
-.ship b{display:block;font-size:15px;color:var(--ink)}
+#ships{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(100%,380px)}
+.ship{padding:8px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:10px;line-height:1.25;color:var(--mut)}
+.ship img{height:34px;max-width:90%;object-fit:contain;display:block;margin:2px auto 6px}
+.ship b{display:block;font-size:13px;color:var(--ink)}
 .ship.sel{border-color:var(--cy);box-shadow:0 0 18px rgba(103,232,249,.3);background:rgba(103,232,249,.08)}
 .ship .p{color:var(--gold);font-weight:800;margin-top:4px}
 #ups{display:flex;flex-direction:column;gap:7px;width:min(100%,380px)}
@@ -90,6 +90,39 @@ h2{font-size:30px;font-weight:900;letter-spacing:1px}
 .help b{color:var(--ink)}
 .hero{width:86px;filter:drop-shadow(0 0 22px rgba(103,232,249,.7));animation:fl 3s ease-in-out infinite;margin-bottom:6px}
 @keyframes fl{50%{transform:translateY(-10px) rotate(3deg)}}
+#buffs{display:flex;gap:6px;margin-top:6px;font-size:12px;font-weight:800;text-shadow:0 2px 6px #000}
+#buffs span{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:2px 7px}
+#combo{position:fixed;z-index:3;left:0;right:0;bottom:calc(var(--sab) + 118px);text-align:center;font-weight:900;font-size:34px;letter-spacing:1px;pointer-events:none;opacity:0;transition:opacity .25s;
+ background:linear-gradient(90deg,#fde68a,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 12px rgba(251,113,133,.6))}
+#combo.on{opacity:calc(.35 + var(--k,1) * .65)}
+#combo small{display:block;font-size:11px;letter-spacing:4px;text-transform:uppercase;-webkit-text-fill-color:var(--mut);margin-top:-4px}
+#dash{position:fixed;z-index:4;right:16px;bottom:calc(var(--sab) + 46px);width:68px;height:68px;border-radius:50%;display:none;place-items:center;color:#fff;
+ background:conic-gradient(rgba(103,232,249,.55) var(--p,360deg),rgba(255,255,255,.08) 0);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:none}
+#dash.on{display:grid}#dash svg{width:30px;height:30px;opacity:.5}#dash.ready{box-shadow:0 0 22px rgba(103,232,249,.55);border-color:var(--cy)}#dash.ready svg{opacity:1}
+#dash::after{content:'';position:absolute;inset:5px;border-radius:50%;background:rgba(7,3,20,.75)}#dash svg{position:relative;z-index:1}
+#toast{position:fixed;z-index:8;left:50%;top:calc(var(--sat) + 150px);transform:translate(-50%,-20px) scale(.9);opacity:0;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s;background:linear-gradient(135deg,rgba(124,58,237,.92),rgba(219,39,119,.92));
+ border:1px solid rgba(253,230,138,.6);border-radius:16px;padding:9px 18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;min-width:220px}
+#toast.on{transform:translate(-50%,0);opacity:1}#toast small{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#fde68a}#toast b{display:block;font-size:16px}#toast span{font-size:13px;color:#fde68a;font-weight:800}
+.lab{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:800;width:min(100%,380px);text-align:left;margin-bottom:-6px}
+.lab span{color:var(--gold);letter-spacing:1px;float:right}
+#secs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,380px)}
+.sec{text-align:left;padding:11px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.3}
+.sec b{display:block;font-size:15px;color:var(--c);margin-bottom:2px}.sec b span{color:#4ade80}.sec em{display:block;font-style:normal;color:var(--gold);margin-top:4px;font-weight:700}
+.sec.sel{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent);background:rgba(255,255,255,.1)}
+.sec.lock,.md.lock{opacity:.45}.sec.lock b{color:var(--mut)}
+#modes{width:min(100%,380px);flex-wrap:nowrap}.md{flex:1;font-size:15px}.md small{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-top:2px}.md.sel{border-color:var(--cy);background:rgba(103,232,249,.1)}
+#muts{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(100%,380px)}
+.mut{text-align:left;padding:9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--mut);position:relative}
+.mut b{display:block;font-size:13px;color:var(--ink)}.mut em{position:absolute;right:9px;top:9px;font-style:normal;color:var(--gold);font-weight:800}
+.mut.sel{border-color:#fb7185;background:rgba(251,113,133,.14)}
+#p-ship{display:flex;gap:10px;align-items:center;text-align:left;font-size:12px;color:var(--mut);width:min(100%,380px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px}
+#p-ship img{height:34px}#p-ship b{display:block;color:var(--ink);font-size:14px}#p-ship span{flex:1}
+#achs{display:flex;flex-direction:column;gap:7px;width:min(100%,380px)}
+.ach{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line);text-align:left;opacity:.75}
+.ach .x{flex:1}.ach b{font-size:14px}.ach .x>div{font-size:12px;color:var(--mut)}.ach .c{font-weight:900;color:var(--gold);font-size:13px}
+.ach.ok{opacity:1;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.08)}.ach.ok .c{color:#4ade80;font-size:20px}
+.ach .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}.ach .bar i{display:block;height:100%;background:var(--cy)}.ach small{font-size:10px;color:var(--mut)}
+.nw{font-size:9px;letter-spacing:1px;text-transform:uppercase;background:#db2777;border-radius:6px;padding:1px 5px;vertical-align:2px}
 #load{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#070314;font-weight:800;letter-spacing:4px;color:var(--mut);transition:opacity .4s}
 </style>
 </head>
@@ -104,7 +137,11 @@ h2{font-size:30px;font-weight:900;letter-spacing:1px}
     <div class="hs r"><span>✦ <b id="kl">0</b></span><span>◉ <b id="cr">0</b></span></div>
   </div>
   <div id="slots"></div>
+  <div id="buffs"></div>
 </div>
+<div id="combo"></div>
+<button id="dash" aria-label="Dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l7 8-7 8M4 8h7M2 12h9M4 16h7"/></svg></button>
+<div id="toast"></div>
 <button id="pz" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
 <div id="boss"><span id="bn">Boss</span><div id="bb"><div id="bf"></div></div></div>
 <div id="ban"></div>
@@ -116,8 +153,26 @@ h2{font-size:30px;font-weight:900;letter-spacing:1px}
   <div class="row" style="margin:8px 0 6px"><span class="pill">◉ <b id="t-cr">0</b> crédits</span><span class="pill">Record <b id="t-best">0:00</b></span></div>
   <div class="col">
     <button class="btn" id="b-play">DÉCOLLER</button>
-    <div class="row"><button class="g" id="b-hang" style="flex:1">Hangar</button><button class="g" id="b-help" style="flex:1">Comment jouer</button></div>
+    <div class="row"><button class="g" id="b-hang" style="flex:1">Hangar</button><button class="g" id="b-ach" style="flex:1">Succès</button></div>
+    <button class="g" id="b-help">Comment jouer</button>
   </div>
+</div>
+
+<div class="ov dim" id="o-prep">
+  <h2>Préparation</h2>
+  <div id="p-ship"></div>
+  <div class="lab">Secteur</div><div id="secs"></div>
+  <div class="lab">Mode</div><div class="row" id="modes"></div>
+  <div class="lab">Mutateurs <span id="mutb"></span></div><div id="muts"></div>
+  <div class="col"><button class="btn" id="b-go">DÉCOLLER</button>
+  <div class="row"><button class="g" id="b-phang" style="flex:1">Hangar</button><button class="g" id="b-pback" style="flex:1">Retour</button></div></div>
+</div>
+
+<div class="ov dim" id="o-ach">
+  <h2>Succès</h2>
+  <span class="pill" id="a-cnt"></span>
+  <div id="achs"></div>
+  <button class="g" id="b-aback">Retour</button>
 </div>
 
 <div class="ov dim" id="o-hang">
@@ -131,11 +186,12 @@ h2{font-size:30px;font-weight:900;letter-spacing:1px}
 <div class="ov dim" id="o-help">
   <h2>Comment jouer</h2>
   <div class="help">
-    <p><b>Glisse le doigt</b> n'importe où pour piloter. Ton vaisseau <b>tire tout seul</b>.</p><br>
-    <p>Ramasse les <b>cristaux</b> pour monter de niveau et choisir une arme ou un module. Jusqu'à 6 de chaque.</p><br>
-    <p><b>Évolutions :</b> une arme au niveau 5 + son module associé (même niveau 1) débloque une carte dorée surpuissante.</p><br>
-    <p>Un <b>boss</b> arrive toutes les 2 min 30. Survis <b>10 minutes</b> et abats le Vaisseau-mère pour gagner.</p><br>
-    <p>Les <b>crédits</b> ◉ servent au hangar : améliorations permanentes et nouveaux vaisseaux.</p>
+    <p><b>Glisse le doigt</b> n'importe où pour piloter. Ton vaisseau <b>tire tout seul</b>. Le bouton en bas à droite lance un <b>dash</b> : invulnérable, il percute les ennemis.</p><br>
+    <p>Ramasse les <b>cristaux</b> pour monter de niveau. 10 armes et 10 modules, jusqu'à 6 de chaque.</p><br>
+    <p><b>Évolutions :</b> une arme au niveau 5 + son module associé débloque une carte dorée surpuissante.</p><br>
+    <p><b>Combo :</b> enchaîne les destructions ; tous les 100, frénésie et pluie de cristaux.</p><br>
+    <p><b>Bonus :</b> Frénésie (cadence ×2), Bouclier, Stase (tout se fige), Aimant, Bombe, Soin. Détruis les <b>cargos dorés</b> avant qu'ils fuient !</p><br>
+    <p><b>4 secteurs</b> à libérer, chacun avec ses ennemis, ses dangers et son boss final. Victoire = nouveau secteur. Puis <b>Boss Rush</b> et <b>mutateurs</b> pour plus de crédits.</p>
   </div>
   <button class="g" id="b-hlback">Compris</button>
 </div>
@@ -162,6 +218,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:1px}
   <div class="res">
     <div><b id="e-time">0:00</b>Temps</div><div><b id="e-lvl">1</b>Niveau</div>
     <div><b id="e-kill">0</b>Destructions</div><div><b id="e-cr" style="color:var(--gold)">+0</b>Crédits</div>
+    <div><b id="e-combo">0</b>Meilleur combo</div><div><b id="e-boss">0</b>Boss vaincus</div>
   </div>
   <div class="col">
     <button class="btn" id="b-rev" style="display:none">Seconde vie</button>

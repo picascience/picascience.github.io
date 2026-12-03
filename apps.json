@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-03T07:58:20.346Z",
+  "generated": "2026-12-03T08:35:15.070Z",
   "apps": [
     {
       "name": "Déluge",
@@ -64,7 +64,7 @@
       ],
       "category": "Jeux",
       "added": "2026-12-01",
-      "description": "Survivors spatial : 7 armes, évolutions, 4 boss, hangar d'améliorations",
+      "description": "Survivors spatial : 4 secteurs, 10 armes, évolutions, Boss Rush, mutateurs, succès",
       "icon": "apps/nova/icon.svg",
       "id": "nova"
     },
