@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Déluge">
+<meta name="theme-color" content="#06101c">
+<title>Déluge</title>
+<style>
+:root{--bg:#06101c;--panel:#0c1b2c;--line:#1d3550;--cy:#5fe1ff;--gold:#fde68a;--txt:#e8f3ff;--dim:#8aa4bf;--red:#ff5d6c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hidden;overscroll-behavior:none;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Helvetica,Arial,sans-serif}
+body{position:fixed;inset:0}
+#app{position:absolute;left:env(safe-area-inset-left);right:env(safe-area-inset-right);top:env(safe-area-inset-top);
+  bottom:calc(env(safe-area-inset-bottom) + 30px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+svg.i{width:16px;height:16px;vertical-align:-3px}
+
+/* ---------- HUD ---------- */
+#hud{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;gap:6px;padding:0 8px}
+.chip{display:flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:16px;background:rgba(12,27,44,.92);
+  border:1px solid var(--line);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.btn{padding:0;width:34px;justify-content:center}
+#wave{flex:1;min-width:0;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;padding:0 10px}
+#wave b{font-size:12px;letter-spacing:.3px;display:flex;justify-content:space-between}
+#wave b span{color:var(--dim);font-weight:700}
+#wbar{height:5px;border-radius:3px;background:#12263b;overflow:hidden}
+#wbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2aa7ff,var(--cy));border-radius:3px}
+#hp{color:#ffd1d6}#hp.hit{animation:hit .35s}
+@keyframes hit{0%{background:#6b1020}100%{background:rgba(12,27,44,.92)}}
+#en{color:var(--gold)}
+
+/* ---------- carte ---------- */
+#stage{position:absolute;left:0;right:0;top:46px;bottom:96px;display:flex;align-items:flex-start;justify-content:center}
+#maps{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #10243a,0 12px 40px rgba(0,0,0,.6)}
+#map{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#fx{position:absolute;left:0;top:0}
+
+/* ---------- barre d'outils ---------- */
+#bar{position:absolute;left:0;right:0;bottom:0;height:92px;display:flex;gap:5px;padding:6px 6px 4px}
+.tool{flex:1;min-width:0;border-radius:14px;background:linear-gradient(#11263c,#0b1a2a);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;transition:transform .1s}
+.tool canvas{width:40px;height:40px}
+.tool .n{font-size:10.5px;font-weight:800;color:#cfe3f7}
+.tool .c{font-size:11px;font-weight:800;color:var(--gold)}
+.tool.on{border-color:var(--cy);box-shadow:0 0 0 2px rgba(95,225,255,.35) inset,0 0 18px rgba(95,225,255,.25)}
+.tool.poor .c{color:var(--red)}
+.tool.lock{opacity:.35}
+.tool:active{transform:scale(.94)}
+
+/* ---------- fiche tour ---------- */
+#sheet{position:absolute;left:6px;right:6px;bottom:4px;min-height:84px;border-radius:16px;background:rgba(10,24,40,.97);
+  border:1px solid #2a4a6c;padding:9px 10px;display:none;gap:8px;align-items:center;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+#sheet.show{display:flex}
+#sheet canvas{width:52px;height:52px;flex:none}
+#sheet .info{flex:1;min-width:0}
+#sheet .t{font-weight:900;font-size:15px}
+#sheet .t small{color:var(--dim);font-weight:700;margin-left:4px}
+#sheet .d{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.3}
+#sheet .acts{display:flex;flex-direction:column;gap:5px;flex:none}
+.act{height:34px;padding:0 11px;border-radius:11px;background:#163452;border:1px solid #2c5a86;font-weight:800;font-size:12.5px;white-space:nowrap}
+.act.up{background:linear-gradient(#1f8fd6,#1667a8);border-color:#49b4ff}
+.act.br{background:linear-gradient(#7d4be0,#5730b0);border-color:#a786ff;text-align:left;height:auto;padding:6px 10px;white-space:normal;max-width:170px}
+.act.br small{display:block;font-weight:600;color:#d9ccff;font-size:10.5px}
+.act[disabled]{opacity:.4}
+.act.x{background:none;border:0;width:30px;padding:0;font-size:20px;color:var(--dim);height:30px}
+#sheet .brs{display:flex;gap:5px}
+
+#go{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);height:46px;padding:0 22px;border-radius:23px;
+  background:linear-gradient(#36b8ff,#1a74d1);font-weight:900;font-size:15px;letter-spacing:.3px;box-shadow:0 6px 24px rgba(30,140,255,.45),0 0 0 2px rgba(255,255,255,.15) inset;
+  display:none;align-items:center;gap:8px;white-space:nowrap}
+#go.show{display:flex}
+#go small{font-weight:700;opacity:.8}
+#toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);max-width:88%;padding:9px 14px;border-radius:12px;
+  background:rgba(8,20,34,.94);border:1px solid #2a4a6c;font-size:13px;font-weight:700;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.35}
+#toast.show{opacity:1}
+
+/* ---------- écrans ---------- */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;touch-action:pan-y;
+  background:rgba(4,10,18,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:16px 14px 20px}
+.screen.show{display:flex}
+#sMenu{background:linear-gradient(rgba(4,10,18,.25),rgba(4,10,18,.7) 70%);justify-content:center;gap:12px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.logo{font-size:58px;font-weight:900;letter-spacing:-1px;line-height:1;background:linear-gradient(180deg,#fff 10%,#7fe6ff 55%,#1b7fd6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(40,170,255,.5))}
+.sub{color:#bfe6ff;font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:-4px}
+.tag{color:var(--dim);font-size:13px;text-align:center;max-width:300px;line-height:1.4;margin-bottom:14px}
+.big{width:250px;height:52px;border-radius:16px;font-weight:900;font-size:16px;background:rgba(14,32,52,.9);border:1px solid #2c5a86;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.big.main{background:linear-gradient(#36b8ff,#1a74d1);border-color:#7fd0ff;box-shadow:0 8px 28px rgba(30,140,255,.4)}
+.big small{color:var(--gold);font-weight:800}
+h2{margin:6px 0 2px;font-size:24px;font-weight:900}
+.top{width:100%;max-width:440px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h2{flex:1;margin:0}
+.back{width:38px;height:38px;border-radius:12px;background:#10253b;border:1px solid var(--line);font-size:20px;font-weight:900}
+.perles{display:flex;align-items:center;gap:6px;font-weight:900;color:var(--gold)}
+.grid{width:100%;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border-radius:14px;overflow:hidden;background:#0c1b2c;border:1px solid var(--line);text-align:left;position:relative}
+.card canvas{display:block;width:100%;aspect-ratio:144/220;image-rendering:pixelated;object-fit:cover}
+.card .m{padding:7px 9px 9px}
+.card .m b{display:block;font-size:13.5px}
+.card .m span{font-size:11px;color:var(--dim)}
+.card .st{position:absolute;top:6px;right:6px;display:flex;gap:1px;background:rgba(0,0,0,.55);border-radius:9px;padding:3px 5px}
+.card .num{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.55);border-radius:8px;padding:2px 7px;font-weight:900;font-size:12px}
+.card.lk{opacity:.4}
+.card.wide{grid-column:1/3}
+.card.wide canvas{aspect-ratio:144/60}
+.sec{width:100%;max-width:440px;margin:12px 0 6px;font-weight:900;font-size:13px;color:#bfe6ff;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:1px}
+.sec canvas{width:28px;height:28px}
+.ups{width:100%;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.up{border-radius:12px;background:#0d2033;border:1px solid var(--line);padding:8px 9px;text-align:left;min-height:62px}
+.up b{display:block;font-size:12.5px}
+.up span{display:block;font-size:10.5px;color:var(--dim);line-height:1.3;margin-top:2px}
+.up i{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-weight:900;font-size:12px;color:var(--gold);margin-top:4px}
+.up.own{border-color:#2f7d5b;background:#0d2a22}.up.own i{color:#6ee7a8}
+.up.no{opacity:.45}
+.panel{width:100%;max-width:360px;margin:auto;border-radius:20px;background:#0b1a2b;border:1px solid #2a4a6c;padding:22px 18px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.stars{display:flex;gap:6px}
+.stars svg{width:42px;height:42px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:13px;width:100%;max-width:240px;text-align:left}
+.kv b{text-align:right}
+.row{display:flex;gap:8px}
+.row .big{width:auto;flex:1;padding:0 14px}
+.help{font-size:12.5px;color:#bcd2e8;line-height:1.45;text-align:left;width:100%;max-width:440px}
+.help b{color:#fff}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><div id="maps"><canvas id="map"></canvas><canvas id="fx"></canvas></div></div>
+
+  <div id="hud">
+    <button class="chip btn" id="bPause" aria-label="Pause"><svg class="i" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="#e8f3ff"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="#e8f3ff"/></svg></button>
+    <div class="chip" id="wave"><b>Vague <span id="wTxt">0/0</span></b><div id="wbar"><i></i></div></div>
+    <div class="chip" id="hp"><svg class="i" viewBox="0 0 16 16"><path d="M8 1.5l5.6 3.2v6.6L8 14.5 2.4 11.3V4.7z" fill="#ff8a98"/><path d="M8 4.5l2.9 1.7v3.4L8 11.3 5.1 9.6V6.2z" fill="#ffe1e5"/></svg><span id="hpTxt">100</span></div>
+    <div class="chip" id="en"><svg class="i" viewBox="0 0 16 16"><path d="M9.5 1L3 9h4l-1 6 6.5-8h-4z" fill="#fde68a"/></svg><span id="enTxt">0</span></div>
+    <button class="chip btn" id="bSpeed" style="width:42px">x1</button>
+  </div>
+
+  <div id="bar"></div>
+  <div id="sheet"></div>
+  <button id="go"></button>
+  <div id="toast"></div>
+
+  <div class="screen" id="sMenu">
+    <div class="logo">Déluge</div>
+    <div class="sub">Water TD</div>
+    <div class="tag">L'ennemi, c'est la crue. Évapore-la, gèle-la, foudroie-la, renvoie-la d'où elle vient. Et méfie-toi : le sol ne tiendra pas.</div>
+    <button class="big main" id="mPlay">Campagne</button>
+    <button class="big" id="mEndless">Crue sans fin</button>
+    <button class="big" id="mShop">Atelier <small id="mPerles"></small></button>
+    <button class="big" id="mHelp">Comment jouer</button>
+  </div>
+  <div class="screen" id="sLevels"></div>
+  <div class="screen" id="sShop"></div>
+  <div class="screen" id="sHelp"></div>
+  <div class="screen" id="sEnd"></div>
+  <div class="screen" id="sPause"></div>
+</div>
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

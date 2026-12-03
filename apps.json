@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-02T19:55:36.236Z",
+  "generated": "2026-12-03T07:58:20.346Z",
   "apps": [
+    {
+      "name": "Déluge",
+      "emoji": "🌊",
+      "colors": [
+        "#03202b",
+        "#22d3ee"
+      ],
+      "category": "Jeux",
+      "added": "2026-12-03",
+      "description": "Water TD : tower defense contre une vraie crue simulée qui érode le terrain — 5 tours, 10 évolutions, digues, 8 cartes",
+      "icon": "apps/deluge/icon.svg",
+      "id": "deluge"
+    },
     {
       "name": "Abysses",
       "emoji": "🌊",
