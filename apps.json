@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-03T08:35:15.070Z",
+  "generated": "2026-12-06T11:40:38.520Z",
   "apps": [
+    {
+      "name": "Macro TEE",
+      "emoji": "🧾",
+      "colors": [
+        "#2b1a03",
+        "#f59e0b"
+      ],
+      "category": "Dauphine",
+      "added": "2026-12-06",
+      "description": "Macro Dossier 5 : TEE, agrégats (PIB, RNB, PPA) et ratios — 80 QCM pièges, cartes formules, fiche complète",
+      "icon": "apps/macro-tee/icon.svg",
+      "id": "macro-tee"
+    },
     {
       "name": "Déluge",
       "emoji": "🌊",

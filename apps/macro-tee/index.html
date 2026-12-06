@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dossier 5 – TEE et ratios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sec, précis, comme une copie de concours corrigée — zéro blabla.
+   IDEA: une feuille de comptabilité nationale (le TEE) : grille fine, colonnes emplois/ressources.
+   PICTURE: la carte de quiz elle-même, grande, en haut ; le reste est la fiche.
+   COLOUR and TYPE: blanc, noir, plans béton #d8d8d4, jaune sécurité sur la réponse attendue ; Hanken Grotesk.
+   LAYOUT: onglets Quiz / Formules / Fiche, une colonne calme, tableaux nets. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mute:light-dark(#5d5d58,#a3a39d);--plane:light-dark(#ecece8,#262624);--line:light-dark(#d8d8d4,#3a3a37);--acc:#ffe600;--ok:light-dark(#0f6b3a,#6fd39b);--ko:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:max(clamp(22px,4vw,48px),env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(5vw,16px,env(safe-area-inset-left));max-width:1000px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:24px;margin:34px 0 10px;line-height:1.15}
+h3{font-size:17px;margin:20px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--plane);border:1px solid var(--line);padding:clamp(18px,3vw,30px);min-height:340px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:12px}
+.bar{height:6px;background:var(--line);margin-bottom:18px}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{font-size:clamp(19px,2.4vw,23px);line-height:1.3;font-weight:500;margin:0 0 18px;text-wrap:pretty}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin:0 0 8px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.good{background:var(--acc);color:#111;border-color:#111}
+.opt.bad{border-color:var(--ko);color:var(--ko);text-decoration:line-through}
+.exp{border-left:3px solid var(--ink);padding:8px 14px;margin:14px 0 0;background:var(--bg)}
+.exp b.ok{color:var(--ok)}.exp b.ko{color:var(--ko)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink);font-weight:500}
+.fc{display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none}
+.fc .front{font-size:22px;font-weight:700}.fc .back{font-size:clamp(18px,2.6vw,24px);margin-top:16px}
+.fc small{display:block;color:var(--mute);font-size:14px;margin-top:12px}
+.f{font-variant-numeric:tabular-nums;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}.frac span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--plane)}
+.trap{background:var(--acc);color:#111;padding:1px 5px;font-weight:700}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.method{border:2px solid var(--ink);padding:14px 18px;margin:0 0 22px}
+.method ol{margin:6px 0 0;padding-left:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band">
+<h1>Dossier 5 : le TEE, les agrégats et les ratios</h1>
+<p class="sub">Macroéconomie L1 Dauphine · tout le poly, réduit à ce qu'on peut te demander en 10 minutes</p>
+
+<div class="method"><b>Méthode (45 min en tout) :</b>
+<ol><li><b>Ce soir, 15 min :</b> lis l'onglet Fiche une fois, sans prendre de notes.</li>
+<li><b>Puis 20 min :</b> fais le Quiz jusqu'à ce que « À revoir » soit vide. Se tromper ici, c'est ce qui fixe la mémoire.</li>
+<li><b>Demain matin, 10 min :</b> onglet Formules + « Refaire mes erreurs ». Ta progression reste sur ce navigateur.</li></ol></div>
+
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-v="quiz">Quiz</button>
+<button role="tab" aria-selected="false" data-v="cards">Formules</button>
+<button role="tab" aria-selected="false" data-v="fiche">Fiche</button>
+</nav>
+
+<section id="quiz">
+<div class="card" id="qcard"></div>
+</section>
+
+<section id="cards" class="hide">
+<div class="card fc" id="fcard" tabindex="0" role="button" aria-label="Retourner la carte"></div>
+<div class="row"><button class="btn ghost" id="fprev">← Précédente</button><button class="btn" id="fnext">Suivante →</button><button class="btn ghost" id="fshuf">Mélanger</button></div>
+</section>
+
+<section id="fiche" class="hide">
+<h2>I. Le Tableau Économique d'Ensemble (TEE)</h2>
+<ul>
+<li><b>2e tableau de synthèse</b> des comptes nationaux (le 1er est le TES). Il <b>agrège les séquences PERRUC</b> de tous les SI, comptes financiers compris, <b>plus le reste du monde</b>.</li>
+<li>Il représente le <b>circuit économique</b> : les dépenses des uns sont les ressources des autres. Il explique la formation d'une <b>capacité ou d'un besoin de financement</b> de la nation et son lien avec le RDM. Il sert à calculer des ratios.</li>
+<li><b>3 séries de comptes</b> : courants, d'accumulation, de patrimoine (<i>non étudiés</i>).</li>
+<li><b>Gauche = emplois, droite = ressources.</b> <b>En colonne</b> : les comptes de secteurs. <b>En ligne</b> : les comptes d'opérations (classés par type d'opération).</li>
+</ul>
+<h3>Colonnes (structure répétée 2 fois : côté emplois et côté ressources)</h3>
+<div class="scroll"><table><tr><th>A à E</th><th>F</th><th>G</th><th>H</th><th>J</th></tr>
+<tr><td>Les 5 SI (ménages, APU, SF, SNF, ISBLSM)</td><td>Économie nationale (somme des 5)</td><td>Reste du monde</td><td>Biens et services (équilibre ligne par ligne)</td><td>Total = éco. nationale + RDM</td></tr></table></div>
+<p><b>« Compte écran »</b> (note de bas de page) : le montant d'une case recouvre toutes les opérations avec les autres secteurs. Ex. : les <b>741</b> de rémunérations reçues par les ménages viennent de <b>438 SNF + 157 APU + 146 ménages</b>. Cette ventilation se lit <b>en emplois seulement</b>.</p>
+<h3>Lignes : les comptes d'opérations</h3>
+<p>a) production · b) exploitation · c) affectation des revenus primaires · d) distribution secondaire du revenu · e) utilisation du revenu · f) capital.</p>
+<ul>
+<li>Total des emplois = total des ressources, <b>ligne par ligne</b>.</li>
+<li>Pour les <b>opérations de répartition (b, c, d) et financières (f)</b> l'égalité est automatique : les emplois des uns sont les ressources des autres. Une opération en emploi peut avoir sa contrepartie <b>dans un autre compte</b>, mais sur la même ligne.</li>
+<li>Pour les <b>opérations sur produits</b>, les ressources (production, importations) ont leur contrepartie (CI, CF, FBC, exportations) sur <b>d'autres lignes</b> (comptes a, e, f), donc il faut la <b>colonne Biens et services</b> pour équilibrer. <span class="trap">Piège</span> le poly l'appelle H puis « (G) » plus loin.</li>
+<li>Les comptes <b>b et c sont décalés</b> : la VA est le solde (un emploi) du compte de production et une ressource du compte d'exploitation ; EBE, RS et impôts sur la production sont des ressources du compte c pour d'autres SI.</li>
+<li>Exemple chiffré : <b>VAB 1 499</b> (au prix de base) = <b>41</b> autres impôts sur la production (195 − 154 = 28 + 4 + 9) + <b>741</b> RS + <b>717</b> EBE.</li>
+<li><b>Impôts moins subventions sur les produits</b> : opération de répartition, dans le compte d'exploitation, pour rétablir l'équilibre entre <b>ressources au prix de base</b> et <b>emplois au prix d'acquisition</b> ; aussi dans la colonne Biens et services.</li>
+</ul>
+
+<h2>II. Les agrégats</h2>
+<p><b>Agrégat</b> = grandeur synthétique, obtenue à partir de données individuelles structurées, qui mesure une dimension de l'économie nationale. Ce n'est pas tout la compta nationale, mais une <b>finalité importante</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Agrégat</th><th>Formule</th><th>À retenir</th></tr></thead><tbody id="aggr"></tbody></table></div>
+
+<h2>III. Ratios de l'économie nationale</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Ratio</th><th>Formule</th><th>À retenir</th></tr></thead><tbody id="rnat"></tbody></table></div>
+
+<h2>IV. Ratios des SI</h2>
+<h3>1. Sociétés non financières (dénominateur : la VAB des SNF)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Ratio</th><th>Formule</th><th>À retenir</th></tr></thead><tbody id="rsnf"></tbody></table></div>
+<p><b>Remarque (ratios bruts)</b> : ils contiennent encore la <b>CCF</b> (amortissement). Les ratios nets sont plus faciles à interpréter : un taux d'épargne brut positif peut cacher un taux d'épargne <b>net négatif</b> (les SNF ne couvrent pas l'usure du capital et doivent s'endetter). Mais les données de CCF sont <b>trop imprécises</b> pour être comparées entre pays, donc on garde le brut.</p>
+<h3>2. Ménages (dénominateur : le RDB)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Ratio</th><th>Formule</th><th>À retenir</th></tr></thead><tbody id="rmen"></tbody></table></div>
+<h3>3. APU</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Ratio</th><th>Formule</th><th>À retenir</th></tr></thead><tbody id="rapu"></tbody></table></div>
+<h3>Taxe, impôt, cotisation</h3>
+<ul><li><b>Cotisations sociales</b> : logique d'<b>assurance et d'assistance</b>, mutualisation des risques sociaux (vieillesse, maladie, chômage), <b>affectées</b> aux prestations sociales.</li>
+<li><b>Taxe</b> (en théorie) : prélèvement obligatoire <b>affecté</b> à une dépense prédéfinie.</li>
+<li><b>Impôt</b> (en théorie) : prélèvement obligatoire <b>non affecté</b>, il finance le budget de l'État en général. Ex. : l'IRPP finance aussi bien la police que l'éducation.</li></ul>
+<p class="sub">Source : poly « Séance 5 », Partie A Comptabilité nationale, S1B, L1 Sciences des Organisations.</p>
+</section>
+</div>
+
+<script>
+{
+const F=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const AGG=[
+["PIB : approche production",`PIB = VAB + IP − SP`,"Somme des VA au prix de base + impôts sur les produits − subventions sur les produits."],
+["PIB : approche emplois finals",`PIB = DC + FBCF + VS + OV + X − M`,"OV = acquisitions nettes d'objets de valeur, VS = variation de stocks."],
+["PIB : approche revenus",`PIB = RS + EBE + RM + impôts sur la production et les importations − subventions`,"RS = rémunération des salariés, RM = revenu mixte. Impôts et subventions sur la production, au sens large."],
+["Usages du PIB","—","1) santé de l'économie, croissance, récessions, en <b>volume</b> (PIB réel) ; 2) comparaisons internationales en <b>dollars PPA</b> ; 3) ratios de <b>déficit et dette</b> (politiques budgétaires européennes)."],
+["PIB par habitant",F("PIB","Nombre d'habitants"),"Corrige de la <b>démographie</b>. Revenu « moyen » : ne dit rien de l'<b>hétérogénéité</b> de la répartition. Simple <b>première approximation</b>."],
+["PIB/hab en PPA","Prix d'un panier représentatif dans chaque pays, converti en $","Le taux de change ne reflète pas le pouvoir d'achat (prix intérieurs). Exemple du poly : panier de 3 choux et 2 carottes, USA en $ / Inde en roupies. <b>3 problèmes</b> : quel panier ? même qualité ? écarts de prix dans le pays (verre de vin Champs-Élysées / village de Normandie)."],
+["RNB","PIB + revenus des facteurs reçus du RDM (RS + revenus de la propriété) − revenus des facteurs versés au RDM + subventions sur la production reçues du RDM − impôts sur la production versés au RDM","Revenus <b>primaires</b> reçus par les <b>résidents</b>. Critère de <b>résidence, pas de nationalité</b>. Proche du PIB <i>en niveau</i>, différent <i>en concept</i>. Dividendes de la filiale brésilienne de <b>Renault</b> → dans le RNB français, pas dans le PIB. Salaires des <b>frontaliers belges</b> → l'inverse."],
+["PIB > RNB quand…","—","plus de revenus versés à des travailleurs non résidents (frontaliers) qu'on n'en reçoit ; plus d'entreprises étrangères installées qui rapatrient leurs dividendes que d'entreprises nationales à l'étranger."],
+["Taux de croissance",F("PIB<sub>N</sub> − PIB<sub>N−1</sub>","PIB<sub>N−1</sub>"),"Avec le chômage et le déficit public, un des indicateurs les plus connus. L'INSEE le calcule <b>en volume</b> (corrigé des prix)."],
+["Contribution de X à la croissance",F("X<sub>N</sub> − X<sub>N−1</sub>","X<sub>N−1</sub>")+" × "+F("X<sub>N−1</sub>","PIB<sub>N−1</sub>"),"Taux de croissance de X × <b>poids de X dans le PIB de N−1</b>. Part de PIB = DC + FBCF + X − M (on néglige OV et VS). La croissance du PIB = <b>moyenne pondérée</b> des croissances des composantes. Contribution de 0,5 pt pour un PIB à +1 % : la conso explique <b>50 %</b> de la croissance."]
+];
+const NAT=[
+["Taux de marge",F("EBE","PIB"),"<span class='trap'>PIB</span> au niveau national."],
+["Taux d'épargne",F("EB","PIB"),"EB = épargne brute."],
+["Taux d'investissement",F("FBCF","PIB"),"Si épargne &lt; investissement, l'épargne intérieure ne suffit pas : il faut s'endetter auprès de l'étranger."],
+["Part du facteur travail",F("Rémunération des salariés","VAB totale"),"Partage de la VA : objet de conflits sociaux et de négociations entre partenaires sociaux."],
+["Part du facteur capital",F("EBE + revenu mixte","VAB totale"),"Ne pas oublier le <b>revenu mixte</b>."]
+];
+const SNF=[
+["Taux de valeur ajoutée",F("VAB des SNF","Production des SNF"),"Faible si les SNF font de l'<b>assemblage en fin de chaîne</b> (beaucoup de CI importées) : forte production, faible VA."],
+["Taux de marge",F("EBE des SNF","VAB des SNF"),"Vient du <b>partage primaire</b> (compte d'exploitation : EBE, RS, autres impôts nets de subventions sur la production). Capacité à garder des « profits » <b>avant paiement du coût du capital</b>."],
+["Taux d'épargne",F("EB des SNF","VAB des SNF"),"Après répartition <b>primaire et secondaire</b>. N'évolue pas forcément comme le taux de marge : intègre les <b>taux d'intérêt et l'endettement</b>. Pas de consommation finale pour les SNF, donc <b>EB = RDB</b>."],
+["Taux d'investissement",F("FBCF des SNF","VAB des SNF"),"Faible → <b>appareil productif obsolète</b> à l'avenir. Doit évoluer avec le <b>taux d'utilisation des capacités</b>."],
+["Taux d'autofinancement",F("CAF","FBCF des SNF")+" = "+F("EB","FBCF")+" = "+F("EB","VAB")+" × "+F("VAB","FBCF")+" = "+F("taux d'épargne","taux d'investissement"),"<b>CAF = EB des SNF</b>. Monte si le taux d'investissement baisse, si le taux d'épargne monte, ou si l'épargne monte plus vite que l'investissement."]
+];
+const MEN=[
+["Propension moyenne à consommer (PMC)",F("DC des ménages","RDB des ménages"),"Plus élevée chez les ménages <b>défavorisés</b> → une hausse de la <b>TVA</b> pèse plus sur eux."],
+["Propension moyenne à épargner (PMS) = taux d'épargne",F("EB des ménages","RDB des ménages"),"Les 2 noms sont équivalents. <b>PMC + PMS = 1</b> (seules utilisations possibles du RDB)."],
+["Taux d'épargne non financière",F("FBC des ménages","RDB des ménages"),"FBC = FBCF des ménages ordinaires (≈ immobilier) + acquisitions nettes d'objets de valeur + variation de stocks (<b>entreprises individuelles seulement</b>, les ménages ordinaires ne stockent pas)."],
+["Taux d'épargne financière",F("Capacité de financement des ménages","RDB des ménages"),"Placements nets en actifs financiers (livrets, comptes courants, titres…)."]
+];
+const APU=[
+["Part des APU dans la VA",F("VAB des APU","VAB totale"),"Mesure l'apport des APU à la création de richesse."],
+["Taux de prélèvements obligatoires",F("impôts + cotisations sociales","PIB"),"Part de la richesse prélevée par les APU ; aussi lu comme le <b>poids de la redistribution</b>."],
+["Taux de pression fiscale",F("Total des impôts prélevés","PIB"),"Comme les PO, mais <b>sans les cotisations sociales</b>."],
+["Ratio de déficit",F("Déficit public","PIB"),"Un <b>flux</b>."],
+["Ratio de dette",F("Dette publique","PIB"),"Un <b>stock</b>. Contexte : crise des dettes souveraines."]
+];
+const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(r=>`<tr><td><b>${r[0]}</b></td><td class="f">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+fill('aggr',AGG);fill('rnat',NAT);fill('rsnf',SNF);fill('rmen',MEN);fill('rapu',APU);
+for(const td of document.querySelectorAll('td.f'))if(td.textContent.length>60)td.style.whiteSpace='normal';
+
+/* ---------- QUIZ ---------- */
+const Q=[
+["Le TEE est…",["le 2e tableau de synthèse des comptes nationaux","le 1er tableau de synthèse des comptes nationaux","un compte de patrimoine","le compte du seul reste du monde"],0,"Le TES est le 1er, le TEE le 2e."],
+["Le TEE agrège…",["les séquences PERRUC de tous les SI, comptes financiers compris, et le RDM","seulement les comptes courants des SI résidents","le TES et les comptes de patrimoine","uniquement les comptes des SNF et des ménages"],0,"Toutes les séquences de comptes des SI (y compris financiers) et celles du reste du monde."],
+["Quelle série de comptes du TEE n'est PAS étudiée dans ce cours ?",["Les comptes de patrimoine","Les comptes d'accumulation","Les comptes courants","Les comptes d'opérations"],0,"3 séries : courants, accumulation, patrimoine (non étudiés)."],
+["Dans le TEE, la partie gauche est consacrée…",["aux emplois","aux ressources","au reste du monde","aux soldes"],0,"Gauche emplois, droite ressources."],
+["En lecture EN COLONNE, le TEE donne…",["les comptes de secteurs","les comptes d'opérations","les agrégats seulement","le TES"],0,"Colonne = secteurs ; ligne = opérations."],
+["En lecture EN LIGNE, le TEE donne…",["les comptes d'opérations (selon le type : production, répartition…)","les comptes de secteurs","les ratios","les comptes de patrimoine"],0,""],
+["La colonne « Total » du TEE est égale à…",["Économie nationale + Reste du monde","Somme des 5 SI","Économie nationale + Biens et services","Reste du monde + Biens et services"],0,"Colonne J = F + G."],
+["La colonne « Économie nationale » (F) correspond à…",["la somme des 5 SI résidents","la somme des 5 SI et du RDM","le total emplois − ressources","la colonne biens et services"],0,""],
+["Le « compte écran » désigne le fait que…",["la valeur d'une case recouvre toutes les opérations avec les autres secteurs qui y ont contribué","le RDM masque les opérations des résidents","les comptes de patrimoine ne sont pas affichés","la colonne biens et services cache les impôts"],0,"Note 1 du poly."],
+["Dans l'exemple, les 741 de rémunérations reçues par les ménages proviennent…",["438 SNF, 157 APU, 146 ménages","438 APU, 157 SNF, 146 ménages","438 SNF, 157 ménages, 146 APU","741 des SNF uniquement"],0,"La ventilation entre SI employeurs se lit en emplois seulement."],
+["La ventilation des 741 de rémunérations entre les SI employeurs se lit…",["en emplois seulement","en ressources seulement","dans la colonne Total","dans la colonne RDM"],0,""],
+["Dans l'exemple, la VAB de 1 499 se répartit en…",["41 autres impôts sur la production + 741 RS + 717 EBE","195 impôts + 741 RS + 563 EBE","154 subventions + 741 RS + 604 EBE","41 RS + 741 EBE + 717 impôts"],0,"41 = 195 − 154 = 28 + 4 + 9."],
+["L'égalité emplois = ressources est vérifiée ligne par ligne directement pour…",["les opérations de répartition (b, c, d) et financières (f)","les opérations sur produits","seulement le compte de production","aucune opération"],0,"Pour ces opérations, les emplois des uns sont nécessairement les ressources des autres."],
+["Pourquoi a-t-on besoin de la colonne « Biens et services » ?",["Pour les opérations sur produits, dont la contrepartie est sur d'autres lignes","Pour les opérations financières","Pour enregistrer le RDM","Pour calculer le PIB par habitant"],0,"Production/importations ont leur contrepartie (CI, CF, FBC, X) sur des lignes différentes des comptes a, e, f."],
+["Une opération en emploi peut avoir sa contrepartie en ressource…",["dans un compte différent, mais sur la même ligne","dans une ligne différente du même compte","seulement dans le même compte","jamais"],0,""],
+["Pourquoi les comptes d'exploitation (b) et d'affectation des revenus primaires (c) sont-ils décalés ?",["La VA est un emploi du compte de production et une ressource du compte d'exploitation ; EBE, RS, impôts sur la production sont des ressources du compte c pour d'autres SI","Parce que le RDM n'a pas de compte d'exploitation","Parce que les ménages ne produisent pas","Parce que les impôts sur les produits sont au prix de base"],0,"Ce décalage permet de faire apparaître l'équilibre ligne par ligne."],
+["Les impôts moins subventions sur les produits apparaissent dans le compte d'exploitation pour…",["rétablir l'équilibre entre ressources au prix de base et emplois au prix d'acquisition","calculer l'EBE","équilibrer le compte du RDM","calculer le RNB"],0,"Ils figurent aussi dans la colonne Biens et services."],
+["Les impôts moins subventions sur les produits sont…",["une opération de répartition","une opération sur produits","une opération financière","un solde"],0,""],
+["Un agrégat est…",["une grandeur synthétique obtenue à partir de données individuelles structurées, mesurant une dimension de l'économie nationale","un ratio entre deux soldes","un compte de secteur","la somme des emplois d'un SI"],0,"La compta nationale ne se résume pas à leur calcul, mais c'est une finalité importante."],
+["Approche production : PIB =",["VAB + impôts sur les produits − subventions sur les produits","VAB + impôts sur la production − subventions","Production − CI","DC + FBCF + X − M"],0,""],
+["Approche emplois finals : PIB =",["DC + FBCF + VS + OV + X − M","DC + FBCF + X + M","CI + DC + FBCF + X − M","DC + FBC − X + M"],0,""],
+["Approche revenus : PIB =",["RS + EBE + revenu mixte + impôts sur la production et les importations − subventions","RS + EBE + impôts sur les produits","RDB + EB","RS + EBE − revenu mixte"],0,""],
+["Pour mesurer la croissance ou détecter une récession, le PIB est exprimé…",["en volume (PIB réel)","en valeur (PIB nominal)","en dollars PPA","par habitant"],0,"Pour ne pas tenir compte de la variation des prix."],
+["Pour comparer la richesse des pays, le poly dit d'exprimer le PIB…",["en dollars PPA","au taux de change courant","en euros constants","en volume"],0,""],
+["Le PIB/habitant sert à corriger…",["de la démographie","des prix","des inégalités","du taux de change"],0,"Il ne dit rien sur l'hétérogénéité de la répartition : c'est un revenu « moyen »."],
+["Quelle limite du PIB/hab le poly souligne-t-il ?",["Revenu moyen : ne dit rien de l'hétérogénéité de la répartition","Il surestime toujours la richesse","Il ne tient pas compte des importations","Il est calculé en valeur"],0,"Ce n'est qu'une première approximation."],
+["Pourquoi la PPA plutôt que le taux de change ?",["Le taux de change ne rend pas compte des prix intérieurs, donc du pouvoir d'achat","Le taux de change n'existe pas pour toutes les monnaies","La PPA est plus simple à calculer","La PPA tient compte des inégalités"],0,""],
+["Exemple de panier dans le poly pour la PPA :",["3 choux et 2 carottes (USA en $, Inde en roupies)","2 choux et 3 carottes (France, Inde)","un Big Mac","farine et essence (Chine)"],0,"Farine et essence sont cités pour illustrer le pouvoir d'achat, le panier est 3 choux + 2 carottes."],
+["Lequel N'est PAS un des 3 problèmes de la PPA cités ?",["Le panier dépend du taux d'intérêt","Quel panier représentatif choisir","Les produits ont-ils la même qualité","Les écarts de prix à l'intérieur d'un pays"],0,"Exemple : verre de vin Champs-Élysées / village de Normandie."],
+["Le RNB mesure…",["les revenus primaires reçus par les agents résidents","la valeur créée par les unités résidentes","les revenus reçus par les nationaux","le revenu disponible des ménages"],0,"La valeur créée par les résidents, c'est le PIB."],
+["Le critère du RNB est…",["la résidence","la nationalité","le territoire de production","la monnaie"],0,"Contrairement à ce que le nom suggère."],
+["Les dividendes de la filiale brésilienne de Renault versés à la maison mère française sont…",["dans le RNB de la France, pas dans son PIB","dans le PIB de la France, pas dans son RNB","dans les deux","dans aucun des deux"],0,""],
+["La rémunération des travailleurs frontaliers belges en France est…",["dans le PIB français mais pas dans le RNB français","dans le RNB français mais pas dans le PIB","dans les deux","dans aucun des deux"],0,"Revenu versé au RDM depuis le territoire national."],
+["RNB = PIB + revenus des facteurs reçus du RDM − versés au RDM…",["+ subventions sur la production reçues du RDM − impôts sur la production versés au RDM","+ impôts versés au RDM − subventions reçues","+ transferts courants reçus du RDM","− CCF"],0,""],
+["Les « revenus des facteurs » du RNB regroupent…",["rémunérations des salariés + revenus de la propriété","salaires + prestations sociales","EBE + impôts","dividendes + transferts"],0,""],
+["Un pays a plutôt un PIB > RNB s'il…",["accueille beaucoup d'entreprises étrangères qui rapatrient leurs dividendes","a beaucoup de filiales à l'étranger","a beaucoup de résidents qui travaillent à l'étranger","a un fort excédent commercial"],0,""],
+["Avec la croissance du PIB, les indicateurs macro les plus connus cités sont…",["le chômage et le déficit public","l'inflation et la dette","le chômage et l'inflation","la balance commerciale et la dette"],0,""],
+["L'INSEE calcule le taux de croissance du PIB…",["en volume (corrigé des variations de prix)","en valeur","en PPA","par habitant"],0,""],
+["Dans l'analyse des contributions, on part de PIB = DC + FBCF + X − M en négligeant…",["OV et VS","X et M","FBCF","DC"],0,""],
+["La contribution de X à la croissance =",["taux de croissance de X × part de X dans le PIB de N−1","taux de croissance de X × part de X dans le PIB de N","taux de croissance de X / taux de croissance du PIB","part de X dans le PIB de N"],0,"Le poids est celui de l'année précédente."],
+["Contribution de la conso = 0,5 pt, croissance du PIB = 1 %. Donc…",["la consommation explique 50 % de la croissance","la consommation a crû de 0,5 %","la consommation a crû de 50 %","la consommation représente 50 % du PIB"],0,""],
+["Le taux de croissance du PIB s'écrit comme…",["une moyenne pondérée des taux de croissance des composantes de la demande finale","la somme des taux de croissance des composantes","le produit des contributions","la moyenne simple des composantes"],0,""],
+["Taux de marge de l'ÉCONOMIE NATIONALE :",["EBE / PIB","EBE / VAB","EB / PIB","EBE / Production"],0,"Piège : pour les SNF, c'est EBE / VAB des SNF."],
+["Taux de marge des SNF :",["EBE des SNF / VAB des SNF","EBE des SNF / PIB","EB des SNF / VAB des SNF","EBE / Production des SNF"],0,""],
+["Taux d'épargne de l'économie nationale :",["EB / PIB","EB / RDB","EB / VAB","FBCF / PIB"],0,""],
+["Taux d'épargne des SNF :",["EB des SNF / VAB des SNF","EB des SNF / RDB","EBE / VAB","EB / FBCF"],0,""],
+["Taux d'épargne des ménages :",["EB des ménages / RDB des ménages","EB / PIB","EB / VAB","DC / RDB"],0,""],
+["Taux d'investissement des SNF :",["FBCF des SNF / VAB des SNF","FBCF / PIB","FBC / RDB","EB / FBCF"],0,"National : FBCF / PIB."],
+["Si le taux d'épargne national est inférieur au taux d'investissement…",["il faut s'endetter auprès de l'étranger","il faut augmenter les impôts","le PIB baisse forcément","le RNB dépasse le PIB"],0,"L'épargne intérieure ne finance pas l'investissement."],
+["Part du facteur capital dans la VAB :",["(EBE + revenu mixte) / VAB totale","EBE / VAB totale","EBE / PIB","(EBE + RS) / VAB"],0,""],
+["Part du facteur travail dans la VAB :",["Rémunération des salariés / VAB totale","Salaires nets / PIB","RS / Production","RS / RDB"],0,"Ce partage est l'objet de conflits sociaux et de négociations."],
+["Taux de valeur ajoutée des SNF :",["VAB des SNF / Production des SNF","VAB des SNF / VAB totale","EBE / VAB","Production / CI"],0,""],
+["Un pays spécialisé dans l'assemblage en fin de chaîne a plutôt…",["un faible taux de VA (beaucoup de CI importées)","un fort taux de VA","un fort taux de marge","un fort taux d'autofinancement"],0,""],
+["Le taux de marge des SNF mesure la capacité à conserver des profits…",["avant paiement du coût du capital","après impôt sur les sociétés","après répartition secondaire","nets de la CCF"],0,""],
+["Différence entre taux d'épargne et taux de marge des SNF :",["le taux d'épargne intègre la répartition secondaire, les taux d'intérêt et l'endettement","le taux de marge intègre la répartition secondaire","aucune, ils évoluent pareil","le taux d'épargne est net de CCF"],0,""],
+["Pour les SNF, l'épargne brute est égale…",["au RDB, car leur dépense de consommation finale est nulle","à l'EBE","à la FBCF","à la VAB moins RS"],0,""],
+["Les ratios des SNF du poly sont « bruts » : ils contiennent encore…",["la consommation de capital fixe (CCF)","les impôts sur les produits","les cotisations sociales","les subventions"],0,""],
+["Pourquoi garder les ratios bruts plutôt que nets ?",["Les données de CCF sont trop imprécises pour être comparées entre pays","Les ratios nets n'ont aucun sens","Le brut est toujours plus faible","L'INSEE ne publie pas le net"],0,"Pourtant les ratios nets sont plus faciles à interpréter."],
+["Un taux d'épargne net négatif des SNF signifie…",["elles ne couvrent pas leur CCF et doivent s'endetter pour remplacer le capital usé","elles ont un EBE négatif","elles n'investissent pas","leur taux de marge est nul"],0,""],
+["Un taux d'investissement faible peut conduire à…",["un appareil productif obsolète","une hausse du taux de marge","une baisse de la PMC","un RNB supérieur au PIB"],0,""],
+["Le taux d'investissement doit évoluer de concert avec…",["le taux d'utilisation des capacités de production","le taux de marge","le taux de pression fiscale","la PMC"],0,"Plus les capacités sont utilisées, plus il faut investir pour les renouveler."],
+["Taux d'autofinancement :",["EB des SNF / FBCF des SNF","FBCF / EB","EBE / FBCF","EB / VAB"],0,"CAF = EB des SNF."],
+["Taux d'autofinancement décomposé :",["taux d'épargne / taux d'investissement","taux d'investissement / taux d'épargne","taux de marge × taux d'épargne","taux d'épargne × taux d'investissement"],0,"(EB/VAB) × (VAB/FBCF)."],
+["Le taux d'autofinancement monte si…",["le taux d'investissement baisse","le taux d'épargne baisse","la FBCF monte, épargne inchangée","la VAB monte, tout le reste égal"],0,"Attention : la VAB s'annule dans la décomposition."],
+["Propension moyenne à consommer :",["DC des ménages / RDB des ménages","DC / PIB","DC / revenu primaire","ΔDC / ΔRDB"],0,"ΔDC/ΔRDB serait la propension MARGINALE."],
+["Les ménages les plus défavorisés ont…",["une PMC plus élevée, donc une hausse de TVA les touche plus","une PMS plus élevée","une PMC plus faible","la même PMC que les autres"],0,""],
+["PMS et taux d'épargne des ménages sont…",["deux noms équivalents","deux ratios différents","PMS = 1 / taux d'épargne","PMS = taux d'épargne financière"],0,""],
+["PMC + PMS =",["1","le RDB","0","l'épargne brute"],0,"Épargne et consommation sont les seules utilisations du RDB."],
+["Taux d'épargne non financière des ménages :",["FBC des ménages / RDB","FBCF des ménages / PIB","Capacité de financement / RDB","EB / FBC"],0,""],
+["La FBC des ménages ne comprend PAS…",["les achats de titres financiers","la FBCF des ménages ordinaires (≈ immobilier)","les acquisitions nettes d'objets de valeur","la variation de stocks des entreprises individuelles"],0,"Les titres, c'est l'épargne financière."],
+["La variation de stocks dans la FBC des ménages concerne…",["uniquement les entreprises individuelles","uniquement les ménages ordinaires","tous les ménages","personne"],0,"Les ménages ordinaires ne stockent pas par définition."],
+["Taux d'épargne financière des ménages :",["Capacité de financement des ménages / RDB","EB / RDB","Placements / PIB","FBC / RDB"],0,""],
+["Part des APU dans la VA :",["VAB des APU / VAB totale","VAB des APU / PIB","Dépenses publiques / PIB","VAB des APU / Production"],0,""],
+["Taux de prélèvements obligatoires :",["(impôts + cotisations sociales) / PIB","impôts / PIB","(impôts + cotisations) / VAB","dépenses publiques / PIB"],0,"Aussi lu comme le poids de la redistribution."],
+["Taux de pression fiscale :",["impôts / PIB (sans les cotisations)","(impôts + cotisations) / PIB","impôts / recettes publiques","cotisations / PIB"],0,""],
+["Le taux de PO est aussi interprété comme…",["le poids de la redistribution opérée par les APU","la dette publique","la part des APU dans la VA","la pression fiscale"],0,""],
+["Une taxe, en théorie, est…",["un prélèvement affecté à une dépense prédéfinie","un prélèvement non affecté","une cotisation d'assurance","un transfert du RDM"],0,""],
+["Un impôt, en théorie, est…",["un prélèvement non affecté, qui finance le budget en général","un prélèvement affecté","une cotisation","un emprunt"],0,"Ex. l'IRPP finance la police comme l'éducation."],
+["Les cotisations sociales répondent à une logique…",["d'assurance et d'assistance (mutualisation des risques)","d'impôt non affecté","de taxe sur la consommation","de revenu de la propriété"],0,""],
+["Déficit public / PIB et dette publique / PIB sont respectivement…",["un flux et un stock","un stock et un flux","deux flux","deux stocks"],0,""]
+];
+let S={done:{},wrong:{}};try{S=JSON.parse(localStorage.getItem('macro-tee:progress')||'null')||S}catch(e){}
+const save=()=>{try{localStorage.setItem('macro-tee:progress',JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],pos=0,mode='all',answered=false;
+const qc=document.getElementById('qcard');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function start(m){mode=m;const ids=Q.map((_,i)=>i);deck=shuf(m==='wrong'?ids.filter(i=>S.wrong[i]):ids);pos=0;render()}
+function render(){
+ const nw=Object.keys(S.wrong).length,nd=Object.keys(S.done).length;
+ if(pos>=deck.length){qc.innerHTML=`<p class="q">${deck.length?'Série terminée.':'Rien à revoir : tu as tout juste.'}</p><p>Questions vues : <b>${nd}/${Q.length}</b> · À revoir : <b>${nw}</b></p><div class="row">${nw?'<button class="btn" data-a="wrong">Refaire mes erreurs ('+nw+')</button>':''}<button class="btn ghost" data-a="all">Tout refaire</button><button class="btn ghost" data-a="reset">Remettre à zéro</button></div>`;return}
+ const i=deck[pos],[q,o,a,e]=Q[i];answered=false;
+ const order=shuf(o.map((t,k)=>k));
+ qc.innerHTML=`<div class="meta"><span>${mode==='wrong'?'Mes erreurs':'Toutes les questions'} · ${pos+1}/${deck.length}</span><span>Vues ${nd}/${Q.length} · À revoir ${nw}</span></div><div class="bar"><i style="width:${pos/deck.length*100}%"></i></div><p class="q">${esc(q)}</p>${order.map(k=>`<button class="opt" data-k="${k}">${esc(o[k])}</button>`).join('')}<div id="after"></div>`;
+ qc.dataset.i=i;qc.dataset.a=a;qc.dataset.e=e;
+}
+qc.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.a){if(b.dataset.a==='reset'){S={done:{},wrong:{}};save();start('all')}else start(b.dataset.a);return}
+ if(b.dataset.next!==undefined){pos++;render();return}
+ if(answered||b.dataset.k===undefined)return;answered=true;
+ const i=+qc.dataset.i,a=+qc.dataset.a,ok=+b.dataset.k===a;
+ S.done[i]=1;if(ok)delete S.wrong[i];else S.wrong[i]=1;save();
+ for(const x of qc.querySelectorAll('.opt')){if(+x.dataset.k===a)x.classList.add('good');else if(x===b)x.classList.add('bad')}
+ const e=qc.dataset.e;
+ document.getElementById('after').innerHTML=`<div class="exp"><b class="${ok?'ok':'ko'}">${ok?'Juste.':'Faux.'}</b> ${esc(e)}</div><div class="row"><button class="btn" data-next>Suivante →</button></div>`;
+ qc.querySelector('[data-next]').focus();
+});
+document.addEventListener('keydown',ev=>{
+ if(document.getElementById('quiz').classList.contains('hide'))return;
+ if(!answered&&/^[1-4]$/.test(ev.key)){const o=qc.querySelectorAll('.opt')[+ev.key-1];if(o)o.click()}
+ else if(answered&&ev.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){pos++;render()}
+});
+start(Object.keys(S.wrong).length&&Object.keys(S.done).length===Q.length?'wrong':'all');
+
+/* ---------- FLASHCARDS ---------- */
+const FC=[...AGG.filter(r=>r[1]!=='—').map(r=>[r[0],r[1]]),...NAT.map(r=>[r[0]+' (nation)',r[1]]),...SNF.map(r=>[r[0]+' (SNF)',r[1]]),...MEN.map(r=>[r[0]+' (ménages)',r[1]]),...APU.map(r=>[r[0]+' (APU)',r[1]])];
+let fd=FC.map((_,i)=>i),fp=0,flip=false;const fc=document.getElementById('fcard');
+function frender(){const [n,f]=FC[fd[fp]];fc.innerHTML=`<div><div class="front">${n}</div>${flip?`<div class="back">${f}</div>`:'<small>Dis la formule à voix haute, puis clique ou appuie sur Espace</small>'}<small>${fp+1}/${FC.length}</small></div>`}
+fc.addEventListener('click',()=>{flip=!flip;frender()});
+fc.addEventListener('keydown',ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();flip=!flip;frender()}else if(ev.key==='ArrowRight')mv(1);else if(ev.key==='ArrowLeft')mv(-1)});
+const mv=d=>{fp=(fp+d+FC.length)%FC.length;flip=false;frender()};
+document.getElementById('fnext').onclick=()=>mv(1);document.getElementById('fprev').onclick=()=>mv(-1);
+document.getElementById('fshuf').onclick=()=>{fd=shuf(fd);fp=0;flip=false;frender()};
+frender();
+
+/* ---------- TABS ---------- */
+for(const t of document.querySelectorAll('nav button'))t.onclick=()=>{for(const u of document.querySelectorAll('nav button')){const on=u===t;u.setAttribute('aria-selected',on);document.getElementById(u.dataset.v).classList.toggle('hide',!on)}};
+}
+</script>
+</body>
+</html>
