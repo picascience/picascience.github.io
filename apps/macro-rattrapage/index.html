@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rattrapage macro D1-D5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a patient tutor for a beginner who has one evening
+   IDEA a national-accounts ledger: every page is a "compte en T", emplois | ressources
+   PICTURE the route of the 5 dossiers along the economic circuit, with progress at each station
+   COLOUR paper white, ink navy, deep blue bands, marker yellow for what to learn, red for the prof's traps
+   TYPE Archivo 800 display + Source Sans 3
+   LAYOUT blue band with title and route, tab row, then one dossier at a time in a 900px reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#101a36,#e8ecf7);--mut:light-dark(#4a5578,#a9b3cf);--blue:light-dark(#1b3fa8,#2a4fc0);--soft:light-dark(#eef2fc,#172040);--line:light-dark(#d5dcef,#2b3658);--yel:#ffd23f;--yelbg:light-dark(#fff6cf,#3a3212);--red:light-dark(#d32a20,#ff6b5e);--redbg:light-dark(#fdecea,#3b1715);--ok:light-dark(#137a43,#5fd08f);--okbg:light-dark(#e5f6ec,#123222)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--blue);color:#fff}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:16em}
+.top p{margin:.5em 0 0;max-width:44em;color:#dfe6ff}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.route:before{content:"";position:absolute;left:8%;right:8%;top:27px;height:6px;background:#ffffff40;border-radius:3px}
+.st{position:relative;background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:center;padding:0 4px 6px;border-radius:12px}
+.st:focus-visible{outline:3px solid var(--yel)}
+.st b{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:#fff;color:var(--blue);font:800 22px Archivo,sans-serif;border:4px solid var(--blue);box-shadow:0 0 0 3px #ffffff70}
+.st.done b{background:var(--yel);color:#101a36}
+.st span{display:block;font-weight:700;font-size:15px;line-height:1.2}
+.st small{display:block;color:#cdd8ff;font-size:13px;margin-top:2px}
+.st.cur b{box-shadow:0 0 0 5px var(--yel)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a.on{background:var(--blue);color:#fff}
+main{max-width:920px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.view{display:none}
+.view.on{display:block}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:22px;font-weight:800;margin:34px 0 10px}
+.one{font-size:20px;font-weight:600;background:var(--yelbg);border-left:6px solid var(--yel);padding:14px 18px;border-radius:0 12px 12px 0;margin:10px 0 18px}
+.kick{color:var(--mut);font-weight:600;font-size:15px;margin:0}
+.card{background:var(--soft);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h4{margin:0 0 6px;font:800 17px Archivo,sans-serif}
+.lim{color:var(--mut);font-size:15px;margin:.4em 0 0}
+.trap{background:var(--redbg);border-radius:14px;padding:6px 18px 10px;margin:14px 0}
+.trap li{margin:8px 0}
+.trap h4{color:var(--red);font:800 17px Archivo,sans-serif;margin:12px 0 0}
+mark{background:var(--yelbg);color:inherit;padding:0 3px;border-radius:3px;font-weight:600}
+.f{font-family:Archivo,sans-serif;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.f b{color:var(--blue)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin:12px 0;font-size:15px}
+.t>div{padding:10px 12px}
+.t>div:first-child{border-right:2px solid var(--ink)}
+.t .h{font-weight:800;font-family:Archivo,sans-serif;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
+.t p{margin:2px 0;display:flex;justify-content:space-between;gap:8px}
+.t p em{font-style:normal;font-weight:700;white-space:nowrap}
+.t .s{color:var(--blue);font-weight:700}
+dl{margin:8px 0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+.tl{list-style:none;padding:0;margin:8px 0;border-left:3px solid var(--blue)}
+.tl li{padding:4px 0 4px 16px;position:relative}
+.tl li:before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
+.tl b{white-space:nowrap}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.b.g{background:transparent;color:var(--blue)}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .o{display:block;width:100%;text-align:left;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.q .o:hover{border-color:var(--blue)}
+.q .o.sel{border-color:var(--blue);background:var(--soft)}
+.q .o.good{border-color:var(--ok);background:var(--okbg)}
+.q .o.bad{border-color:var(--red);background:var(--redbg)}
+.q .e{display:none;margin-top:8px;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.q.ans .e{display:block}
+.score{position:sticky;bottom:42px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;margin-top:18px;font-weight:700}
+.score button{border-color:var(--yel);background:var(--yel);color:#101a36}
+details{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.plan div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.plan b{display:block;font-family:Archivo,sans-serif}
+.small{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:4px}.route:before{left:28px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.st{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-align:left}.st b{margin:0}table{font-size:13px}th,td{padding:6px 4px}.t{grid-template-columns:minmax(0,1fr)}.t>div:first-child{border-right:0;border-bottom:2px solid var(--ink)}}
+@media(prefers-reduced-motion:no-preference){.st b{transition:background .3s,box-shadow .3s}}
+body{padding:0 env(safe-area-inset-right) calc(30px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}.top{border-top:env(safe-area-inset-top) solid var(--blue)}
+</style>
+</head>
+<body>
+<header class="top band">
+<h1>La compta nationale, de zéro, en une soirée</h1>
+<p>Les 5 dossiers du poly reliés par un seul exemple : la boulangerie Le Fournil. Pour chaque dossier : l'idée, l'image, le vocabulaire exact du prof, ses pièges, puis un quiz corrigé.</p>
+<div class="route" id="route"></div>
+</header>
+<nav id="nav"></nav>
+<main id="main">
+<section class="view" id="v-carte">
+<h2>Le film en 60 secondes</h2>
+<p class="one">L'économie tourne en rond : on <b>produit</b>, ça crée des <b>revenus</b>, on <b>dépense</b> ces revenus, ce qui fait produire à nouveau. La comptabilité nationale met des chiffres sur chaque étape de ce circuit.</p>
+<div class="plan">
+<div><b>D1 · Le cadre</b>Qui compte, quoi, où, et les 6 « équipes » d'agents (secteurs institutionnels).</div>
+<div><b>D2 · Les produits</b>D'où viennent les produits (ressources) et à quoi ils servent (emplois). Ressources = emplois.</div>
+<div><b>D3 · Le TES et le PIB</b>Le tableau qui croise les branches ; on y calcule la valeur ajoutée et le PIB.</div>
+<div><b>D4 · PERRUC</b>On suit le revenu d'un secteur, compte par compte, jusqu'à son épargne.</div>
+<div><b>D5 · TEE et ratios</b>Tous les secteurs ensemble ; PIB, RNB, croissance, taux de marge, d'épargne…</div>
+</div>
+<h3>Le fil rouge : la boulangerie Le Fournil</h3>
+<p>Le Fournil est une SARL (donc une <b>société non financière</b>, SNF). Sur l'année :</p>
+<ul>
+<li>elle achète <b>40 €</b> de farine importée d'Italie et la détruit en faisant le pain (consommation intermédiaire) ;</li>
+<li>elle produit du pain qu'elle encaisse <b>100 €</b> (prix de base) ; avec la TVA de <b>10 €</b>, les clients paient <b>110 €</b> (prix d'acquisition) ;</li>
+<li>elle paie son boulanger Sami : 25 € de salaire net + 7 € de cotisations salariales + 8 € de cotisations patronales = <b>40 €</b> de rémunération des salariés ;</li>
+<li>elle paie <b>5 €</b> de taxe foncière (un « autre impôt sur la production »).</li>
+</ul>
+<div class="t"><div><div class="h">Emplois (à quoi ça sert)</div><p>Farine détruite (CI)<em>40</em></p><p>Pain acheté par les ménages (DC)<em>110</em></p><p class="s">Total<em>150</em></p></div><div><div class="h">Ressources (d'où ça vient)</div><p>Production au prix de base (P)<em>100</em></p><p>Importations (IM)<em>40</em></p><p>Impôts sur les produits (IP)<em>10</em></p><p class="s">Total<em>150</em></p></div></div>
+<p>Et voici le moment clé de tout le cours : on calcule la richesse créée (le PIB) de <b>trois façons</b>, et on tombe trois fois sur 70.</p>
+<div class="scroll"><table>
+<tr><th>Approche</th><th>Calcul</th><th class="n">PIB</th></tr>
+<tr><td>Production</td><td>VAB + IP − SP = (100 − 40) + 10 − 0</td><td class="n">70</td></tr>
+<tr><td>Dépenses (emplois finals)</td><td>DC + FBCF + VS + OV + X − M = 110 + 0 + 0 + 0 + 0 − 40</td><td class="n">70</td></tr>
+<tr><td>Revenus</td><td>Salariés 40 + EBE 15 + impôts sur la production 15 − subventions 0</td><td class="n">70</td></tr>
+</table></div>
+<p class="small">EBE = 60 − 40 − 5 = 15. Les impôts sur la production = TVA 10 + taxe foncière 5. Tu comprendras chaque terme au fil des dossiers : reviens sur ce tableau à la fin, tout doit te paraître évident.</p>
+<h3>Plan de bataille pour ce soir</h3>
+<div class="plan">
+<div><b>Version complète · 2 h 30</b>Chaque dossier dans l'ordre : « Devine d'abord », lecture, pièges, quiz. Puis l'examen blanc.</div>
+<div><b>Version express · 1 h 15</b>Pour chaque dossier : l'idée en jaune, les pièges en rouge, le quiz. Lis le reste seulement quand tu te trompes.</div>
+<div><b>Demain matin · 10 min</b>Onglet Examen blanc, puis « Refaire mes erreurs ».</div>
+</div>
+<p class="small">Règle d'or : ne relis pas en surlignant. Réponds au quiz <b>avant</b> de te sentir prêt : c'est l'effort de rappel qui fixe la mémoire.</p>
+</section>
+</main>
+<script>
+{
+const D=[
+{id:'d1',t:'Le cadre et les acteurs',s:'Dossier 1 · Introduction et représentations',
+one:"La comptabilité nationale, c'est la photo comptable de toute l'économie d'un pays sur un an : qui produit, qui gagne, qui dépense, qui prête.",
+guess:{q:"Une Allemande vit et travaille à Lyon chez Michelin depuis 4 ans. Pour la comptabilité nationale française, elle est…",o:["résidente : elle compte dans l'économie française","non-résidente : elle est de nationalité allemande"],e:"Le critère est la <b>résidence</b> (centre d'intérêt économique en France depuis 1 an ou plus), jamais la nationalité."},
+img:"Pense à ton relevé de compte bancaire, mais pour la France entière. Il ne dit pas combien tu possèdes (ça, c'est un <b>stock</b>) ; il dit ce qui est entré et sorti pendant la période (des <b>flux</b>). La compta nationale fait pareil, sur un an, pour tous les agents.",
+lim:"Limite de l'image : elle n'enregistre pas tout. Le bénévolat, l'entraide (« don / contre-don »), le ménage fait chez soi gratuitement n'y sont pas.",
+body:`
+<h3>1. Ce que c'est, et qui la fait</h3>
+<dl>
+<dt>Comptabilité nationale</dt><dd>« Une <mark>maquette intelligible</mark> de l'économie nationale ». Elle <b>utilise</b> les statistiques (INSEE, ministères, entreprises, collectivités) pour construire une vue globale et organisée. Ne pas la confondre avec l'information statistique elle-même. Comme elle schématise, elle repose sur des <b>choix théoriques</b> discutables.</dd>
+<dt>Qui l'établit en France</dt><dd>INSEE, Banque de France, direction des finances publiques, direction générale du Trésor.</dd>
+<dt>Ses 4 fonctions</dt><dd>1) organiser et collecter l'information des agents individuels ; 2) produire des agrégats (PIB, inflation, chômage) ; 3) représenter le <b>circuit économique</b> ; 4) faire des <b>prévisions</b>.</dd>
+<dt>Agrégat</dt><dd>Grandeur synthétique globale (PIB, revenu national…). Nécessaire parce que le global n'est pas la simple addition des comportements individuels.</dd>
+</dl>
+<h3>2. L'histoire : les noms et les dates qui tombent</h3>
+<ul class="tl">
+<li><b>1665</b> William Petty : premières estimations du revenu national de l'Angleterre.</li>
+<li><b>1696</b> Gregory King : système intégré de statistiques (Angleterre).</li>
+<li><b>1758</b> François Quesnay : le <mark>Tableau économique</mark>, le « produit net » (valeur ajoutée par l'agriculture et les ressources naturelles), première image du circuit. C'est lui qui fait apparaître le concept.</li>
+<li><b>1932</b> Simon Kuznets (Nobel 1971, NBER) mesure la chute de l'activité américaine : −40 % entre 1929 et 1932.</li>
+<li><b>1936</b> John Maynard Keynes, <i>Théorie générale de l'emploi, de l'intérêt et de la monnaie</i> : la « révolution idéologique et théorique ». Il faut mesurer pour que l'État stabilise la conjoncture.</li>
+<li><b>1936</b> article de Wassily Leontief : à l'origine du Tableau Entrées-Sorties (TES). Colin Clark et Kuznets : « modèle normalisé ».</li>
+<li><b>1941</b> Richard Stone et John Meade (Grande-Bretagne) ; Jan Tinbergen (Pays-Bas).</li>
+<li><b>1945</b> France : René Froment réalise les premiers comptes, <mark>portant sur l'année 1938</mark>, à l'Institut de conjoncture. Théorie : André Vincent.</li>
+<li><b>1953</b> ONU : Système de comptabilité nationale (SCN), cadre commun pour comparer les pays.</li>
+<li><b>1979-1999</b> Système monétaire européen : harmonisation, cadre commun SEC. <b>1997</b> traité d'Amsterdam : objectifs de déficit et de dette, donc mesure commune.</li>
+<li><b>SCN 1993</b> mieux mesurer les services financiers. <b>SEC 95</b> : les logiciels entrent dans la FBCF ; les DOM dans le territoire.</li>
+<li><b>SEC 2010</b>, en vigueur depuis le <mark>1er janvier 2014</mark> : la R&amp;D et certaines dépenses militaires passent dans la FBCF (≈ 2 % du PIB). Il faut alors recalculer tout le PIB passé.</li>
+</ul>
+<p><b>3 conditions de la vraie naissance (après 1945)</b> : une théorie (keynésienne), une volonté politique (États interventionnistes), des appareils statistiques performants. Le recul du keynésianisme dans les années 1970 ne la remet pas en cause : elle reste un <b>enjeu démocratique</b> (évaluer les politiques).</p>
+<p>Débat actuel : le PIB mesure la richesse économique, pas le bien-être ni l'environnement, d'où des indicateurs alternatifs.</p>
+<h3>3. Les règles du jeu</h3>
+<dl>
+<dt>Temps</dt><dd>Comptes publiés par <b>année civile</b> ; aussi trimestriels, mais moins précis.</dd>
+<dt>Territoire économique (inclus)</dt><dd>Métropole <b>y compris Monaco</b>, les DOM (depuis le SEC 95 ; Mayotte, 101e département, a augmenté le PIB), espace aérien, eaux territoriales, gisements offshore, <b>enclaves françaises à l'étranger</b> (ambassades de France).</dd>
+<dt>Exclus (= reste du monde)</dt><dd>Nouvelle-Calédonie, Polynésie française, Wallis-et-Futuna, Terres australes et antarctiques, îles éparses, Saint-Pierre-et-Miquelon (dans la République mais hors UE) ; les <b>ambassades étrangères en France</b>.</dd>
+<dt>Résident</dt><dd>Unité dont le <mark>centre d'intérêt économique</mark> est sur le territoire, avec des activités pendant <b>un an ou plus</b>. Pas la nationalité.</dd>
+<dt>Flux, pas stocks</dt><dd>Elle mesure des flux sur une période. Les stocks sont dans des comptes à part (compte de patrimoine).</dd>
+<dt>Marchand surtout</dt><dd>Centrée sur les échanges avec paiement. Exceptions évaluées quand même : le logement occupé par son propriétaire, l'autoconsommation agricole.</dd>
+<dt>Monétaire</dt><dd>Tout est en euros : valeur = quantité × prix.</dd>
+</dl>
+<div class="card"><h4>Nominal ou réel ? L'exemple qui débloque</h4>
+<p>Une boulangerie vend 100 baguettes à 1 € (année N) puis 100 baguettes à 2 € (N+1). La valeur a doublé (100 → 200), mais on n'a pas produit une baguette de plus.</p>
+<p><b>Nominal / en valeur / prix courants</b> : 100 puis 200, l'inflation est dedans. <b>Réel / en volume / prix constants</b> : on valorise N+1 aux prix de N : 100 × 1 = 100. Zéro croissance réelle.</p>
+<p>L'indice de prix du PIB s'appelle le <mark>déflateur du PIB</mark> ; pour la consommation, l'indice des prix à la consommation.</p></div>
+<h3>4. Le circuit et les 3 types d'opérations</h3>
+<dl>
+<dt>Opérations sur les produits (OP)</dt><dd>D'où viennent les produits (production, importations) et à quoi ils servent (CI, consommation finale, investissement, stocks, exportations). → l'<b>origine</b> de la richesse. Dossiers 2 et 3.</dd>
+<dt>Opérations de répartition (OR)</dt><dd>Comment la richesse est <b>répartie</b>. Primaire : rémunère les facteurs de production (travail, capital). Secondaire : redistribution par l'État (impôts, transferts).</dd>
+<dt>Opérations financières (OF)</dt><dd>Créances, dettes, moyens de paiement ; elles font passer l'argent de ceux qui ont une capacité de financement vers ceux qui ont un besoin. Elles sont la contrepartie de la plupart des autres opérations.</dd>
+</dl>
+<div class="card"><h4>Exemple du poly</h4><p>La banque prête à un ménage : <b>2 OF</b> (créance + argent). Le ménage achète une voiture comptant : <b>1 OP</b> (propriété) + <b>1 OF</b> (argent). Voiture à crédit sans rien payer : <b>1 OP</b> + <b>1 OF</b> (créance du vendeur).</p></div>
+<h3>5. Ranger 25 millions de ménages et 3,14 millions d'entreprises</h3>
+<p>Deux classements différents, pour deux questions différentes :</p>
+<div class="scroll"><table>
+<tr><th></th><th>Nomenclature fonctionnelle</th><th>Nomenclature institutionnelle</th></tr>
+<tr><td>Brique de base</td><td><b>Unité de production homogène</b> (UPH) : une activité exclusive sur un produit. Une entreprise peut être découpée en plusieurs UPH.</td><td><b>Unité institutionnelle</b> : centre de décision autonome (personne physique = ménage, ou personne morale).</td></tr>
+<tr><td>Regroupement</td><td><b>Branche</b> = UPH qui font le même produit (ex. 14 « habillement », dans C « industrie manufacturière »).</td><td><b>Secteur institutionnel</b> = même fonction principale + même source principale de revenu.</td></tr>
+<tr><td>Sert à</td><td>Étudier la production (OP), le TES.</td><td>Étudier les revenus (OR), PERRUC, le TEE.</td></tr>
+</table></div>
+<p><b>Les 5 secteurs résidents + le reste du monde</b> (le critère « marchand » = prix couvrant <mark>au moins 50 % des coûts de production</mark>) :</p>
+<div class="scroll"><table>
+<tr><th>Secteur</th><th>Fonction principale</th><th>Ressources</th><th>À retenir</th></tr>
+<tr><td><b>Ménages</b></td><td>Consommer ; production marchande des entreprises individuelles</td><td>Rémunérations, transferts, ventes des EI, production pour soi</td><td>Commerçants, artisans, professions libérales, agriculteurs <b>à leur compte</b> sont ici. Leur revenu = <b>revenu mixte</b> (travail + capital mélangés).</td></tr>
+<tr><td><b>SNF</b> sociétés non financières</td><td>Produire des biens et services non financiers marchands</td><td>Ventes</td><td>SA, SNC, EPIC, associations vendant plus de 50 %, quasi-sociétés (La Poste), Régie des alcools.</td></tr>
+<tr><td><b>SF</b> sociétés financières</td><td>Institutions financières : financer (intermédiation). Assurances : mutualiser les risques</td><td>Services financiers, placements ; primes ; cotisations volontaires (mutuelles)</td><td>Banque centrale, banques, SICAV ; compagnies d'assurance et mutuelles. Frontière de plus en plus floue.</td></tr>
+<tr><td><b>APU</b> administrations publiques</td><td>Services non marchands (&lt; 50 % des coûts) et redistribution</td><td>Prélèvements obligatoires (+ recettes non fiscales)</td><td>3 sous-secteurs : <b>centrales</b> (État, ODAC : Météo France, Pôle emploi, universités), <b>locales</b> (régions, départements, communes, chambres de commerce), <b>sécurité sociale</b> (+ hôpitaux publics). Elles « consomment » leurs services gratuits. Ce secteur fixe le chiffre de la dette et du déficit.</td></tr>
+<tr><td><b>ISBLSM</b></td><td>Services non marchands au service des ménages ; personnalité juridique</td><td>Cotisations volontaires, subventions</td><td>Syndicats, partis, églises, charité, enseignement privé, fondations. Si plus de 50 % de subventions publiques → APU ; plus de 50 % de ventes → SNF ou SF. Secteur <b>résiduel</b>.</td></tr>
+<tr><td><b>Reste du monde</b> (6e)</td><td colspan="3">Les non-résidents, seulement pour leurs opérations avec les résidents : OP (importations, exportations), OR (salaires, dividendes), OF (prêts, titres).</td></tr>
+</table></div>
+<div class="card"><h4>Le Fournil dans tout ça</h4><p>SARL → <b>SNF</b>. Si la patronne Lina était à son compte en entreprise individuelle, la boulangerie serait dans les <b>ménages</b> et son revenu serait un <b>revenu mixte</b>. La farine italienne vient du <b>reste du monde</b>.</p></div>`,
+traps:["Résidence ≠ nationalité. Critère : centre d'intérêt économique, 1 an ou plus.","Entreprise individuelle = secteur des <b>ménages</b>, pas SNF ; son revenu s'appelle le <b>revenu mixte</b>.","APU : c'est le caractère <b>non marchand</b> qui compte, pas le statut public. La Poste, la SNCF, Aéroports de Paris sont des SNF.","Monaco et les DOM sont en France ; Nouvelle-Calédonie, Polynésie, Saint-Pierre-et-Miquelon sont dans le reste du monde.","Ambassade de France à Rome = territoire français ; ambassade d'Italie à Paris = exclue.","Branche = classement par <b>produit</b> (UPH) ; secteur = classement par <b>comportement</b> (unités institutionnelles). Ne pas mélanger.","Quesnay 1758 (Tableau économique) ≠ Leontief (TES). Premiers comptes français : faits en 1945, sur l'année 1938.","Logiciels → SEC 95. R&amp;D → SEC 2010 (en vigueur au 1er janvier 2014)."],
+explain:[["Pourquoi a-t-on vraiment créé la comptabilité nationale après la crise de 1929 ?","Parce que Keynes (1936) montre que l'État doit intervenir pour stabiliser l'économie ; or on ne peut agir que sur ce qu'on mesure. Ajoute la guerre puis la reconstruction : il fallait des chiffres fiables (théorie + volonté politique + statistiques)."],["Une association sportive vend 70 % de ses ressources en billets de match. Où la classes-tu, et pourquoi ?","En SNF : plus de 50 % de ses ressources viennent de ventes, donc son activité est marchande. Le statut d'association ne compte pas, c'est le comportement économique."]],
+quiz:[
+{q:"Selon le poly, la comptabilité nationale est…",o:["une maquette intelligible de l'économie nationale, construite à partir des statistiques","l'ensemble des statistiques publiées par l'INSEE","une comptabilité des stocks de richesse du pays","une représentation neutre, sans choix théorique"],e:"Elle <b>utilise</b> les statistiques mais n'est pas les statistiques ; c'est une comptabilité de <b>flux</b> ; elle repose sur des choix théoriques."},
+{q:"Lequel est EXCLU du territoire économique français ?",o:["La Nouvelle-Calédonie","Monaco","Mayotte","L'ambassade de France à Rome"],e:"La Nouvelle-Calédonie est dans la République mais hors UE : elle est traitée comme le reste du monde."},
+{q:"Un plombier à son compte (entreprise individuelle) appartient au secteur…",o:["des ménages, et son revenu est un revenu mixte","des SNF, et son revenu est un EBE","des ISBLSM","des SNF, et son revenu est un revenu mixte"],e:"Patrimoine de l'entreprise et de l'entrepreneur non séparés → ménages ; revenu mixte car il rémunère à la fois son travail et son capital."},
+{q:"Une association reçoit 60 % de ses ressources en subventions publiques. Elle est classée en…",o:["APU","ISBLSM","SNF","Ménages"],e:"Plus de 50 % de subventions des APU → elle bascule dans les APU. C'est pour ça que les ISBLSM sont un secteur « résiduel »."},
+{q:"Le seuil du « prix économiquement significatif » (production marchande) est…",o:["un prix couvrant au moins 50 % des coûts de production","un prix couvrant 100 % des coûts","un prix supérieur au prix du marché","un prix fixé par l'État"],e:"50 % des coûts, défini dans le SEC. En dessous, la production est non marchande."},
+{q:"Les premiers comptes nationaux français…",o:["ont été réalisés en 1945 et portaient sur l'année 1938","ont été réalisés en 1938 par Quesnay","ont été réalisés en 1941 par Richard Stone","datent du SEC 95"],e:"René Froment, à l'Institut de conjoncture, en 1945, sur 1938. Stone et Meade = Grande-Bretagne 1941."},
+{q:"Qui a construit le « Tableau économique » en 1758 ?",o:["François Quesnay","William Petty","Gregory King","Wassily Leontief"],e:"Petty 1665 (revenu national), King 1696 (statistiques), Quesnay 1758 (Tableau économique, produit net), Leontief 1936/1941 (TES)."},
+{q:"Quelle réforme a fait entrer la R&amp;D dans la FBCF ?",o:["Le SEC 2010","Le SEC 95","Le SCN 1993","Le SCN 1953"],e:"SEC 95 = logiciels ; SCN 1993 = services financiers ; SEC 2010 (depuis le 1er janvier 2014) = R&amp;D et certaines dépenses militaires."},
+{q:"Une banque prête 10 000 € à un ménage. Ce sont…",o:["des opérations financières","des opérations sur les produits","des opérations de répartition primaire","des opérations de répartition secondaire"],e:"Transfert de créance + transfert d'argent : deux opérations financières."},
+{q:"Le PIB « à prix constants » est le PIB…",o:["réel, en volume","nominal, en valeur","aux prix courants","au prix de base"],e:"Prix constants = on garde les prix d'une année de référence → on retire l'inflation → réel / en volume."},
+{q:"Une branche regroupe…",o:["des unités de production homogènes fabriquant le même produit","des unités institutionnelles ayant la même source de revenu","tous les agents d'un même secteur institutionnel","les entreprises d'une même région"],e:"Branche = nomenclature fonctionnelle (par produit). Secteur = nomenclature institutionnelle."},
+{q:"Combien de secteurs institutionnels résidents ?",o:["5","6","4","7"],e:"Ménages, SNF, SF, APU, ISBLSM. Le reste du monde est le 6e secteur, mais il n'est pas résident."},
+{q:"La Poste est classée…",o:["en SNF, comme quasi-société marchande","en APU car elle est publique","en SF car elle a une banque","dans les ISBLSM"],e:"Le statut public ne compte pas : son activité est marchande."}
+]},
+{id:'d2',t:'Opérations sur les produits',s:'Dossier 2 · Les opérations sur les produits et l\'égalité emplois-ressources',
+one:"Tout produit disponible dans le pays (ressource) a forcément été utilisé quelque part (emploi). RESSOURCES = EMPLOIS, pour chaque produit et pour toute l'économie.",
+guess:{q:"Un ménage achète une voiture neuve et un appartement. Lequel est un investissement (FBCF) en comptabilité nationale ?",o:["L'appartement seulement","La voiture seulement","Les deux","Aucun"],e:"Le logement d'un ménage = FBCF. La voiture, l'électroménager d'un ménage = consommation finale (sauf pour une entreprise individuelle)."},
+img:"Ton frigo. Ce qui y entre (tes courses + ce que tu cuisines = les <b>ressources</b>) finit forcément quelque part : mangé, utilisé dans une autre recette, donné, ou encore dans le frigo (le stock). Rien ne disparaît : entrées = sorties.",
+lim:"Limite : la comptabilité compte en euros, au prix payé par l'acheteur (prix d'acquisition), pas en quantités.",
+body:`
+<h3>1. Le tableau à connaître par cœur</h3>
+<div class="t"><div><div class="h">Emplois</div><p>Consommation intermédiaire<em>CI</em></p><p>Dépense de consommation finale<em>DC</em></p><p>Formation brute de capital fixe<em>FBCF</em></p><p>Variation de stocks<em>VS</em></p><p>Acquisitions nettes d'objets de valeur<em>OV</em></p><p>Exportations<em>EX</em></p></div><div><div class="h">Ressources</div><p>Production<em>P</em></p><p>Importations<em>IM</em></p></div></div>
+<div class="f"><b>Équilibre emplois-ressources</b> (au prix d'acquisition) : P + IM + IP − SP = CI + DC + FBCF + VS + OV + EX</div>
+<p>La variable qui ajuste l'égalité : la <mark>variation de stocks</mark> (souvent calculée comme un résidu).</p>
+<h3>2. La production (P)</h3>
+<p>Activité exercée sous le contrôle d'une unité institutionnelle <b>résidente</b>, qui combine des facteurs pour fabriquer des biens et services. Trois sortes :</p>
+<dl>
+<dt>a. Marchande (prix ≥ 50 % des coûts)</dt><dd>Évaluée au <mark>prix de base</mark> = ce que le producteur touche vraiment. Toutes les entreprises privées sont réputées marchandes, <b>même subventionnées à plus de 50 %</b>. Les ménages en ont aussi : locations de logements, entreprises individuelles. Une APU peut avoir une activité marchande secondaire (la cantine d'une école).</dd>
+<dt>b. Pour emploi final propre (PEFP)</dt><dd>Produite pour soi. 1) <b>Loyers imputés</b> : le propriétaire qui habite chez lui « se loue » son logement (production ET consommation de 500 € si le loyer estimé est 500 €). S'il le loue à un autre ménage → revenu de la propriété. 2) <b>Services domestiques</b> : seulement s'il y a un salarié (évalués par les salaires). D'où l'exemple : épouser sa femme de ménage fait baisser la production. Le grand frère payé pour garder ses frères = production ; bénévole = rien. 3) <b>Autoconsommation agricole</b> (potager), évaluée au prix de marché.</dd>
+<dt>c. Non marchande</dt><dd>Par les APU et les ISBLSM : services gratuits ou presque, impossibles à vendre (éclairage public, défense) ou gratuits par choix (vaccination, éducation). Évaluée à la <mark>somme des coûts de production</mark>.</dd>
+</dl>
+<div class="f"><b>Prix de base</b> = prix d'acquisition − IP + SP &nbsp;⇔&nbsp; <b>Prix d'acquisition</b> = prix de base + IP − SP</div>
+<div class="card"><h4>Exemple résolu du poly : le ticket de métro</h4><p>Le voyageur paie 1,50 € (prix d'acquisition). TVA 0,20 €. Subvention 2 € par ticket. L'entreprise touche : 1,5 − 0,2 + 2 = <b>3,30 €</b> (prix de base). Le prix de base peut donc être <b>plus grand</b> que le prix payé.</p>
+<p>Le Fournil : le client paie 110, TVA 10, pas de subvention → prix de base = 110 − 10 = <b>100</b>.</p></div>
+<h4>Les productions mesurées autrement</h4>
+<div class="scroll"><table>
+<tr><th>Qui</th><th>Production mesurée par</th><th>Exemple</th></tr>
+<tr><td>Banques : services</td><td>Prix de vente, commissions</td><td>Cartes, tenue de compte</td></tr>
+<tr><td>Banques : intermédiation (<b>SIFIM</b>)</td><td>Intérêts reçus sur les prêts − intérêts versés sur les dépôts</td><td>Dépôt 200 € à 1 % (2 €), prêt à 10 % (20 €) → 20 − 2 = <b>18</b></td></tr>
+<tr><td>Assurances</td><td>Primes reçues (+ intérêts des placements) − indemnités versées</td><td></td></tr>
+<tr><td>Commerce</td><td><b>Marge commerciale</b> = ventes HT − coût d'achat HT des marchandises</td><td>Épicier : achète 0,80, revend 1 € HT → <b>0,20</b></td></tr>
+<tr><td>Transport</td><td>Marge de transport (même logique)</td><td></td></tr>
+</table></div>
+<p>Pourquoi pas le chiffre d'affaires pour le commerce ? Le commerçant ne <b>détruit</b> pas ce qu'il achète : il le revend tel quel. Il ajoute de la valeur (mise à disposition), sans créer de nouveau produit.</p>
+<h3>3. Les importations (IM)</h3>
+<p>Biens et services fournis par des non-résidents à des résidents, évalués <mark>CAF</mark> (coût, assurance, fret : valeur à la frontière, transport jusqu'à la frontière compris, hors droits de douane). Critère de résidence : une importation ne passe pas forcément la frontière (entreprise allemande tout juste installée à Paris qui vend à un Français).</p>
+<h3>4. Les emplois</h3>
+<dl>
+<dt>Consommation intermédiaire (CI)</dt><dd>Biens (hors capital fixe) et services <b>détruits totalement</b> dans la production pendant l'année. L'usure des machines (consommation de capital fixe, l'amortissement) n'en fait pas partie. Tout dépend de l'usage : l'électricité est une DC pour un ménage, une CI pour une entreprise ou pour l'entreprise individuelle du ménage.</dd>
+<dt>Dépense de consommation finale (DC)</dt><dd>Acquisitions qui satisfont directement des besoins individuels ou collectifs. Seuls les <b>ménages, APU et ISBLSM</b> en ont. <mark>Les SNF n'ont pas de consommation finale.</mark> Les APU consomment ce qu'elles produisent gratuitement (éducation).</dd>
+<dt>Exportations (EX)</dt><dd>Fournis par des résidents à des non-résidents, évalués <mark>FAB</mark> (franco à bord). La carte postale vendue à Paris à un touriste américain est une exportation française.</dd>
+<dt>FBCF = l'investissement</dt><dd>Acquisitions d'actifs fixes utilisés <b>au moins un an</b> dans la production : machines, bâtiments, mais aussi immatériel (logiciels, prospection minière, R&amp;D). Tous les secteurs peuvent en faire. Logement des ménages = FBCF. « Brute » = on ne retire pas l'usure (CCF), car l'amortissement dépend trop de règles fiscales et n'est pas comparable entre pays.</dd>
+<dt>Variation de stocks (VS)</dt><dd>Positive = une partie des ressources n'est pas utilisée ; négative = déstockage. Toujours côté emplois, avec son signe. <b>Les ménages ne stockent pas</b> par convention.</dd>
+<dt>Objets de valeur (OV)</dt><dd>Bijoux, métaux précieux, art, détenus comme <b>réserve de valeur</b>. On compte les acquisitions <b>nettes</b> (achats − cessions). Surtout les ménages.</dd>
+</dl>
+<h3>5. Annexe : le commerce et ses marges négatives</h3>
+<p>L'industrie produit 80, le commerce revend au consommateur 100. La compta nationale ajoute la marge (20) à la ligne du produit industriel et la retire de la ligne commerce, pour ne pas compter 20 deux fois (sinon ressources 120 ≠ emplois 100) :</p>
+<div class="scroll"><table>
+<tr><th></th><th class="n">Industrie</th><th class="n">Commerce</th><th class="n">Total</th></tr>
+<tr><td>Production P</td><td class="n">80</td><td class="n">20</td><td class="n">100</td></tr>
+<tr><td>Marges commerciales MC</td><td class="n">+20</td><td class="n">−20</td><td class="n">0</td></tr>
+<tr><td>Ressources (prix d'acquisition)</td><td class="n">100</td><td class="n">0</td><td class="n">100</td></tr>
+<tr><td>Emplois (DC)</td><td class="n">100</td><td class="n">0</td><td class="n">100</td></tr>
+</table></div>
+<div class="f"><b>Prix de base</b> = prix d'acquisition − IP + SP − MC − MT</div>
+<p>Coca-Cola chez Carrefour : vendu 1 € (dont 0,10 de TVA), transport payé 0,15, acheté 0,50 à l'usine → marge = 1 − 0,5 − 0,1 − 0,15 = <b>0,25</b>, et prix de base reçu par l'usine = 1 − 0,1 − 0,15 − 0,25 = <b>0,50</b>.</p>
+<h3>6. Annexe : consommation finale effective (SEC 95)</h3>
+<p>Les ménages consomment plus que ce qu'ils paient (école, soins payés par l'État). Pour comparer les pays :</p>
+<div class="f">DC des APU = DC collective + DC individuelle<br>CE des ménages = DC des ménages + DC individuelle des APU + DC des ISBLSM<br>CE des APU = DC collective des APU</div>
+<p>Donc CE des ménages &gt; DC des ménages, d'autant plus que l'État est présent.</p>`,
+traps:["Voiture, frigo d'un ménage = DC. Logement d'un ménage = FBCF.","Même bien, classement différent selon l'usage : électricité d'un ménage = DC ; d'une entreprise ou d'une entreprise individuelle = CI.","CI = destruction <b>totale</b> dans l'année. L'usure des machines (CCF) n'est pas une CI.","Les SNF n'ont <b>aucune</b> consommation finale. Les ménages ne <b>stockent</b> pas.","Prix de base : on <b>enlève</b> les impôts sur les produits et on <b>ajoute</b> les subventions. Attention aux signes.","Importations au <b>CAF</b>, exportations au <b>FAB</b>.","Importer ou exporter ne veut pas dire passer la frontière : c'est la résidence qui compte (le touriste, l'entreprise allemande récemment installée).","Équilibre ressources-emplois au prix d'<b>acquisition</b> ; la production, elle, est au prix de <b>base</b>. La variable d'ajustement est la VS.","Une entreprise privée subventionnée à plus de 50 % reste marchande (SNF).","Production non marchande évaluée aux <b>coûts</b> de production ; autoconsommation agricole au <b>prix de marché</b>."],
+explain:[["Pourquoi le commerce a-t-il des marges commerciales négatives dans le tableau ?","Parce que sa marge (20) est déjà ajoutée à la ligne du produit vendu (l'industrie passe de 80 à 100 = ce que paie le client). Si on la gardait aussi sur la ligne commerce, on compterait 120 de ressources pour 100 d'emplois. On la retire donc de la ligne commerce."],["Pourquoi épouser sa femme de ménage fait-il baisser la production ?","Les services domestiques ne sont comptés que s'il y a un salaire. Après le mariage, le même ménage est fait gratuitement : plus de salaire, donc plus de production enregistrée."]],
+quiz:[
+{q:"Ticket de métro : prix payé 1,50 €, TVA 0,20 €, subvention 2 € par ticket. Prix de base ?",o:["3,30 €","1,30 €","−0,30 €","3,70 €"],e:"Prix de base = PA − IP + SP = 1,5 − 0,2 + 2 = 3,3."},
+{q:"Lequel est une FBCF ?",o:["Un ménage achète un appartement","Un ménage achète une voiture","Une SNF achète de l'électricité","Un ménage achète un lingot d'or"],e:"Voiture = DC ; électricité d'une SNF = CI ; lingot = objet de valeur (OV)."},
+{q:"L'électricité utilisée par un coiffeur à son compte pour son salon est…",o:["une consommation intermédiaire","une consommation finale, car il est dans les ménages","une FBCF","une variation de stocks"],e:"Il est dans le secteur des ménages, mais l'usage est productif (son entreprise individuelle) → CI."},
+{q:"Quels secteurs ont une dépense de consommation finale ?",o:["Ménages, APU, ISBLSM","Tous les secteurs","Ménages et SNF","Ménages seulement"],e:"Les SNF (et SF) n'en ont pas : leurs achats sont des CI ou de la FBCF."},
+{q:"Les importations sont évaluées…",o:["CAF","FAB","au prix de base","au prix de marché étranger"],e:"Importations CAF (coût, assurance, fret jusqu'à la frontière) ; exportations FAB."},
+{q:"Un touriste américain achète une carte postale à Paris. Pour la France, c'est…",o:["une exportation","une importation","une consommation finale des ménages français","rien, car le bien ne quitte pas le pays"],e:"Vendeur résident, acheteur non-résident → exportation, même sans passage de frontière."},
+{q:"Dans l'équilibre emplois-ressources, la variable d'ajustement est…",o:["la variation de stocks","la FBCF","les importations","la consommation intermédiaire"],e:"La VS est souvent calculée comme le résidu qui égalise ressources et emplois."},
+{q:"La production d'intermédiation d'une banque (SIFIM) : dépôts de 200 € rémunérés 1 %, prêt à 10 %. Elle vaut…",o:["18 €","20 €","2 €","22 €"],e:"Intérêts reçus 20 − intérêts versés 2 = 18."},
+{q:"La production non marchande des APU est évaluée…",o:["à la somme de ses coûts de production","au prix de base","au prix du marché","à zéro, car elle est gratuite"],e:"Pas de prix de vente significatif → on prend les coûts."},
+{q:"L'égalité emplois-ressources s'écrit…",o:["P + IM + IP − SP = CI + DC + FBCF + VS + OV + EX","P + IM = DC + FBCF + EX","P − CI = DC + FBCF + VS + EX − IM","P + IM − IP + SP = CI + DC + FBCF + VS + OV + EX"],e:"La production est au prix de base : on ajoute IP et on retire SP pour passer au prix d'acquisition, comme les emplois."},
+{q:"Un ménage propriétaire de son logement (loyer estimé 500 €/mois) : la comptabilité nationale enregistre…",o:["500 € de production pour emploi final propre et 500 € de consommation finale","rien, car aucun loyer n'est payé","500 € de revenu de la propriété","500 € de FBCF par mois"],e:"Loyers imputés : production ET consommation. S'il louait à un autre ménage → revenu de la propriété."},
+{q:"Le « B » de FBCF signifie…",o:["brute : on ne déduit pas l'usure du capital (CCF)","bancaire","de base","bénéficiaire"],e:"Brute = avant déduction de la consommation de capital fixe (l'amortissement)."},
+{q:"Dans le TES, la ligne de la branche commerce a des marges commerciales…",o:["négatives","positives","nulles","égales à sa production"],e:"Pour éviter un double comptage : +MC sur la ligne du produit, −MC sur la ligne commerce."},
+{q:"Les acquisitions d'objets de valeur sont comptées…",o:["nettes : acquisitions − cessions de la période","brutes","au coût de production","en consommation finale"],e:"Ce sont des réserves de valeur ; on enregistre directement le net."}
+]},
+{id:'d3',t:'Le TES et le PIB',s:'Dossier 3 · Le Tableau Entrées-Sorties (TES)',
+one:"Le TES croise toutes les branches : qui achète quoi à qui pour produire. On y lit la valeur ajoutée de chaque branche, et leur somme (corrigée des impôts) donne le PIB.",
+guess:{q:"Un meunier vend 40 € de farine à un boulanger, qui vend 100 € de pain au client. Quelle richesse a été créée en tout ?",o:["100 €","140 €","60 €"],e:"100 : 40 créés par le meunier + 60 ajoutés par le boulanger. Additionner 40 + 100 compterait la farine deux fois (elle est dans le pain). C'est pour ça que le PIB additionne des <b>valeurs ajoutées</b>."},
+img:"Un grand livre de recettes. Pour faire 1 € de pain, la boulangerie utilise 0,40 € de farine : c'est son <b>coefficient technique</b>. Le TES aligne les recettes de toutes les branches, ce qui permet de voir que si l'une produit plus, les autres doivent aussi produire plus.",
+lim:"Limite : une recette suppose des proportions fixes. Dans la réalité, le progrès technique et les prix changent les recettes.",
+body:`
+<h3>1. D'où il vient</h3>
+<p><b>Wassily Leontief</b> : <i>The Structure of the American Economy 1919-1929</i>, Harvard, <mark>1941</mark> (article fondateur en 1936). Son « tableau d'échanges interindustriels » montre l'interdépendance des branches. Les États-Unis l'ont utilisé après 1945 pour simuler l'effet du désarmement. Le TES est complémentaire du TEE (dossier 5).</p>
+<h3>2. Ses 5 tableaux</h3>
+<div class="scroll"><table>
+<tr><th>Tableau</th><th>Contenu</th><th>Comment le lire</th></tr>
+<tr><td><b>A</b> Ressources en produits</td><td>Production (prix de base) + importations + marges + IP − SP</td><td>Le total à droite est au prix d'acquisition</td></tr>
+<tr><td><b>B</b> Consommations intermédiaires</td><td>Le <mark>cœur du TES</mark> : les échanges entre branches</td><td><b>Ligne</b> = un produit et ses débouchés (qui l'achète). <b>Colonne</b> = une branche et ce qu'elle consomme. <b>Diagonale</b> = autoconsommation de la branche (le foin pour les vaches, les composants électroniques)</td></tr>
+<tr><td><b>C</b> Emplois finals</td><td>DC, FBCF, VS, exportations…, parfois par secteur</td><td>Total en ligne B + C = emplois totaux du produit</td></tr>
+<tr><td><b>D</b> Compte de production</td><td>VAB = production au prix de base − CI</td><td>Production lue dans A, CI lues sur la dernière ligne de B</td></tr>
+<tr><td><b>E</b> Compte d'exploitation</td><td>Partage de la VA entre travail et capital</td><td>Non détaillé dans ce dossier</td></tr>
+</table></div>
+<div class="f"><b>VAB</b> = production (au prix de base) − consommations intermédiaires</div>
+<p>Exemple du poly : agriculture 40 − 24 = <b>16</b> ; industrie 160 ; VAB totale 1 521 − 856 = <b>665</b>. Le Fournil : 100 − 40 = <b>60</b>.</p>
+<p>Lu à l'horizontale, le TES vérifie l'équilibre emplois-ressources pour chaque produit (industrie : 896 = 896) et pour l'ensemble (1 890 = 1 890).</p>
+<h3>3. Les ratios de structure</h3>
+<div class="f">Taux d'utilisation intermédiaire du produit i = CI en produit i / ressources en produit i<br>Taux d'utilisation finale du produit i = emplois finals en produit i / ressources en produit i<br>Contribution de la branche i à la VAB = VAB de la branche i / VAB totale<br>Taux de couverture global = exportations / importations (par produit : Xi / Mi)</div>
+<p>Branches <b>motrices</b> : elles achètent beaucoup aux autres et les entraînent (le <b>bâtiment</b>). Branches <b>entraînées</b> : elles consomment peu aux autres.</p>
+<h3>4. Prévoir avec les coefficients techniques</h3>
+<div class="f"><b>a<sub>i,j</sub></b> = CI du produit i par la branche j / production de la branche j</div>
+<div class="card"><h4>Exemple résolu</h4><p>La branche agriculture produit 40 et consomme 14 de produits industriels : a<sub>ind,agr</sub> = 14 / 40 = <b>0,35</b>. Pour produire 1 € de produit agricole, il faut 35 centimes de produits industriels.</p><p>Le Fournil : 40 de farine pour 100 de pain → a = 0,40.</p></div>
+<p>Tous les coefficients forment la <mark>matrice de Leontief</mark>. Si l'industrie produit 20 de plus, elle achète en plus (1re vague) : 0,667 à l'agriculture, 9,704 à elle-même, 0,148 à la construction, 3,555 aux services. Ces branches produisent alors plus et achètent à leur tour (2e vague)… et l'effet s'essouffle.</p>
+<p><b>Hypothèse centrale : les coefficients sont stables.</b> Cela suppose 4 choses discutables :</p>
+<ol><li>prix relatifs des CI stables ;</li><li>rendements d'échelle constants ;</li><li><b>pas de progrès technique</b> ;</li><li>pas de substitution entre CI et travail (« fonction de production à la Leontief »).</li></ol>
+<h3>5. Le PIB, trois approches, un seul résultat</h3>
+<p>Le PIB mesure la richesse <b>créée</b> sur une période (année, trimestre). Additionner les productions compterait les CI deux fois : on additionne donc des VA. Le PIB est au <b>prix du marché</b>, la VAB au <b>prix de base</b> : il faut corriger.</p>
+<div class="f"><b>Production</b> : PIB = VAB + IP − SP<br><b>Emplois finals</b> : PIB = DC + FBCF + VS + OV + EX − IM<br><b>Revenus</b> : vue au dossier 5</div>
+<p>Exemple du poly : 1 521 − 856 + 121 − 12 = <b>774</b> ; et (546 + 33) + 197 + 8 + (250 − 260) = <b>774</b>.</p>
+<p>L'approche par les emplois est l'approche <b>de référence</b> (la plus simple). EX − IM = solde de la balance commerciale. FBC = FBCF + VS + OV. On retrouve la formule célèbre <b>Y = C + I + G + (X − M)</b> : C = consommation des ménages, I = investissement des entreprises (et ménages), G = dépense publique (consommation et FBCF des APU).</p>`,
+traps:["La VAB est au <b>prix de base</b>, le PIB au <b>prix du marché</b> : PIB = VAB + IP − SP, pas juste P − CI.","Le PIB n'est pas la somme des productions (double comptage des CI).","Dans le PIB côté emplois, pas de CI, et on <b>retire</b> les importations.","Tableau B : <b>ligne</b> = produit (à qui il est vendu) ; <b>colonne</b> = branche (ce qu'elle achète) ; diagonale = autoconsommation.","Coefficient technique : on divise par la <b>production</b> de la branche qui achète, pas par ses CI ni sa VA.","Hypothèse de la prévision : <b>absence</b> de progrès technique, pas de substitution, rendements constants, prix relatifs stables.","Le cœur du TES = tableau B. Le compte d'exploitation (E) n'est pas détaillé ici.","Leontief : article 1936, livre 1941."],
+explain:[["Pourquoi peut-on dire que le PIB calculé par la production et par les dépenses donne forcément le même chiffre ?","Parce que ressources = emplois. Si on retire des deux côtés les CI (qui sont dans la production et dans les emplois) et qu'on passe les importations à gauche, il reste : VAB + IP − SP = DC + FBCF + VS + OV + EX − IM."],["Que veut dire « le coefficient technique de l'industrie dans l'agriculture vaut 0,35 » ?","Pour produire 1 € de produits agricoles, l'agriculture achète 0,35 € de produits industriels. Si l'agriculture produit 10 € de plus, elle achètera 3,5 € de plus à l'industrie (si le coefficient est stable)."]],
+quiz:[
+{q:"Qui a créé le Tableau Entrées-Sorties ?",o:["Wassily Leontief","François Quesnay","Simon Kuznets","Richard Stone"],e:"Leontief : article 1936, livre <i>The Structure of the American Economy 1919-1929</i> en 1941."},
+{q:"Le « cœur » du TES est…",o:["le tableau des consommations intermédiaires (B)","le tableau des ressources (A)","le tableau des emplois finals (C)","le compte d'exploitation (E)"],e:"Le tableau B montre les interdépendances entre branches."},
+{q:"Dans le tableau des CI, une colonne indique…",o:["ce qu'une branche consomme en produits des différentes branches","à qui un produit est vendu","la production d'une branche","les emplois finals d'un produit"],e:"Colonne = la branche acheteuse ; ligne = le produit et ses débouchés."},
+{q:"La branche agriculture : production 40, CI 24. Sa VAB vaut…",o:["16","64","24","40"],e:"VAB = P − CI = 40 − 24 = 16 (au prix de base)."},
+{q:"Production de l'agriculture 40, CI de produits industriels par l'agriculture 14. Le coefficient a(ind, agr) vaut…",o:["0,35","2,86","0,14","0,58"],e:"14 / 40 = 0,35 : on divise par la production de la branche qui achète."},
+{q:"Laquelle n'est PAS une hypothèse de la prévision par le TES ?",o:["Un progrès technique régulier","Des rendements d'échelle constants","Des prix relatifs des CI stables","L'absence de substitution entre CI et travail"],e:"On suppose au contraire l'<b>absence</b> de progrès technique, sinon les coefficients changeraient."},
+{q:"Le PIB par l'approche production s'écrit…",o:["VAB + IP − SP","P − CI","P − CI − IP + SP","VAB − IP + SP"],e:"VAB est au prix de base ; le PIB au prix du marché : on ajoute IP et retire SP."},
+{q:"Le PIB par les emplois finals s'écrit…",o:["DC + FBCF + VS + OV + EX − IM","CI + DC + FBCF + VS + OV + EX","DC + FBCF + EX + IM","DC + CI + EX − IM"],e:"Pas de CI (déjà incluses dans les produits finals) ; on retire les importations (produites ailleurs)."},
+{q:"Pourquoi le PIB additionne-t-il des valeurs ajoutées et pas des productions ?",o:["Pour éviter de compter deux fois les consommations intermédiaires","Parce que la production est au prix de base","Parce que les importations ne sont pas produites","Pour exclure les impôts"],e:"La farine est dans le pain : additionner les deux productions compte la farine deux fois."},
+{q:"Le taux de couverture global est…",o:["exportations / importations","importations / exportations","exportations − importations","exportations / PIB"],e:"X − M = solde commercial ; X / M = taux de couverture."},
+{q:"Une branche « motrice », c'est une branche qui…",o:["achète beaucoup de CI aux autres branches et les entraîne","consomme peu de CI","exporte beaucoup","a une forte valeur ajoutée"],e:"Exemple typique : le bâtiment."},
+{q:"Quelle approche du PIB le poly présente-t-il comme approche de référence ?",o:["Celle des emplois finals","Celle de la production","Celle des revenus","Aucune"],e:"Elle est la plus simple : les emplois finals sont déjà au prix d'acquisition."}
+]},
+{id:'d4',t:'PERRUC',s:'Dossier 4 · Les comptes des secteurs institutionnels : la séquence PERRUC',
+one:"PERRUC suit le revenu d'un secteur étape par étape : ce qu'il crée, comment c'est partagé, redistribué, consommé ou épargné, et s'il lui reste de quoi prêter ou s'il doit emprunter.",
+guess:{q:"Sur ta fiche de paie, les cotisations patronales. Pour la comptabilité nationale, qui les verse aux APU ?",o:["Le salarié (le ménage)","L'employeur"],e:"Surprise : les cotisations, même patronales, font partie de la rémunération du salarié. L'employeur verse la rémunération entière (net + cotisations) ; le ménage la reçoit, puis c'est le ménage qui verse les cotisations aux APU, dans le compte de répartition secondaire."},
+img:"Ton mois : tu travailles (tu crées de la valeur), on te paie (partage), l'État prend et redonne (impôts, cotisations, aides), tu dépenses ou tu mets de côté, et à la fin il te reste de l'argent à placer (<b>capacité de financement</b>) ou il t'en manque et tu empruntes (<b>besoin de financement</b>).",
+lim:"Limite : pour un ménage salarié, les deux premiers comptes sont vides ; ils servent surtout aux entreprises.",
+body:`
+<h3>1. La séquence à savoir réciter</h3>
+<p>Chaque compte a des emplois à gauche, des ressources à droite, et un <b>solde</b> (ressources − emplois) qui devient la <mark>première ressource du compte suivant</mark>.</p>
+<div class="scroll"><table>
+<tr><th>Lettre</th><th>Compte</th><th>Ressources</th><th>Emplois</th><th>Solde</th></tr>
+<tr><td><b>P</b></td><td>Production</td><td>Production</td><td>CI</td><td><b>VAB</b></td></tr>
+<tr><td><b>E</b></td><td>Exploitation</td><td>VAB</td><td>Rémunération des salariés ; autres impôts sur la production nets de subventions</td><td><b>EBE</b> (sociétés) ou <b>revenu mixte</b> (EI)</td></tr>
+<tr><td><b>R</b></td><td>Répartition primaire (affectation des revenus primaires)</td><td>EBE ; rémunérations reçues (ménages) ; revenus de la propriété reçus (intérêts, dividendes) ; impôts sur la production (APU)</td><td>Revenus de la propriété versés</td><td><b>SBRP</b> solde brut des revenus primaires</td></tr>
+<tr><td><b>R</b></td><td>Redistribution (répartition secondaire)</td><td>SBRP ; prestations sociales ; impôts et cotisations reçus (APU)</td><td>Impôts sur le revenu et le patrimoine ; cotisations sociales versées (ménages)</td><td><b>RDB</b> revenu disponible brut</td></tr>
+<tr><td><b>U</b></td><td>Utilisation du revenu disponible</td><td>RDB</td><td>Consommation finale</td><td><b>Épargne brute</b></td></tr>
+<tr><td><b>C</b></td><td>Capital</td><td>Épargne brute ; transferts en capital reçus</td><td>FBCF, VS, OV ; transferts en capital versés</td><td><b>Capacité (+) ou besoin (−) de financement</b></td></tr>
+</table></div>
+<p>Les 5 premiers = <b>comptes d'opérations courantes</b> (emplois / ressources). Le compte de capital et le compte financier = <b>comptes d'accumulation</b> (variations d'actifs / de passifs). L'<mark>épargne</mark> fait le lien entre les deux. Le compte financier est hors programme : une capacité de financement y devient une hausse des actifs financiers ; un besoin, une hausse des passifs.</p>
+<h3>2. Les mots exacts</h3>
+<dl>
+<dt>Rémunération des salariés (RS)</dt><dd>Le coût total du travail pour l'employeur (« super-brut ») = <mark>salaires nets + cotisations salariales + cotisations patronales</mark>.</dd>
+<dt>EBE (excédent brut d'exploitation)</dt><dd>Ce qui reste au producteur après avoir payé salariés et autres impôts sur la production : un indicateur du profit brut des SNF et SF, leur principal revenu primaire.</dd>
+<dt>Revenu primaire</dt><dd>Revenu tiré de la participation directe à la production (travail, propriété du capital), avant redistribution.</dd>
+<dt>RDB</dt><dd>Revenu après redistribution : ce que le secteur peut consommer ou épargner.</dd>
+<dt>Transferts en capital</dt><dd>3 sortes : impôts en capital (irréguliers, sur la valeur des actifs), aides à l'investissement, autres (legs, donations, grosses indemnisations, annulations de dettes).</dd>
+</dl>
+<h3>3. Exemple résolu du poly (à savoir refaire)</h3>
+<p>Un ménage reçoit 25 000 € de salaires, 2 200 € de prestations sociales, 1 500 € d'intérêts et dividendes. Il paie 2 000 € d'impôt, consomme 18 000 €, achète un logement 8 000 €.</p>
+<div class="scroll"><table>
+<tr><th>Compte</th><th>Calcul</th><th class="n">Solde</th></tr>
+<tr><td>Production, exploitation</td><td>vides pour un ménage salarié</td><td class="n">0</td></tr>
+<tr><td>Répartition primaire</td><td>25 000 + 1 500</td><td class="n">SBRP 26 500</td></tr>
+<tr><td>Redistribution</td><td>26 500 − 2 000 + 2 200</td><td class="n">RDB 26 700</td></tr>
+<tr><td>Utilisation</td><td>26 700 − 18 000</td><td class="n">EB 8 700</td></tr>
+<tr><td>Capital</td><td>8 700 − 8 000 (logement = FBCF)</td><td class="n">CF 700</td></tr>
+</table></div>
+<div class="card"><h4>Le Fournil (SNF)</h4>
+<div class="t"><div><div class="h">Emplois</div><p>CI<em>40</em></p><p class="s">VAB<em>60</em></p><p>Rémunération des salariés<em>40</em></p><p>Autres impôts sur la production<em>5</em></p><p class="s">EBE<em>15</em></p></div><div><div class="h">Ressources</div><p>Production<em>100</em></p><p>&nbsp;<em></em></p><p>VAB<em>60</em></p></div></div>
+<p>La TVA (10) n'apparaît <b>nulle part</b> en emploi chez Le Fournil : elle se lit dans l'écart entre ce que paient les ménages (110, au prix d'acquisition) et la production (100, au prix de base). Les APU reçoivent 10 + 5 = 15 d'impôts sur la production en <b>ressource de leur compte de répartition primaire</b>.</p></div>
+<div class="card"><h4>Sami, le boulanger salarié (ménage)</h4><p>Répartition primaire : reçoit RS 40 (25 net + 7 + 8) → SBRP 40. Redistribution : verse 15 de cotisations (7 + 8) et 2 d'impôt, reçoit 3 d'allocations → RDB = 40 − 15 − 2 + 3 = <b>26</b>. Utilisation : consomme 20 → épargne brute <b>6</b>. Capital : pas d'investissement → capacité de financement <b>6</b>.</p></div>
+<h3>4. Trois principes qui évitent les erreurs</h3>
+<ol>
+<li>Une <b>opération de répartition</b> est inscrite <mark>deux fois</mark>, chez deux secteurs : en emploi chez celui qui paie, en ressource chez celui qui reçoit (cotisations : emploi des ménages, ressource des APU).</li>
+<li>Une <b>opération sur les produits</b> (production, consommation…) n'apparaît <b>qu'une fois</b>, chez le secteur concerné.</li>
+<li>Les deux côtés d'une même opération peuvent être dans des <b>comptes différents</b> : un salaire est un emploi du compte d'<b>exploitation</b> des SNF et une ressource du compte de <b>répartition primaire</b> des ménages.</li>
+</ol>
+<h3>5. Les impôts sur la production : l'exemple du poly</h3>
+<p>Une SNF produit 100 (prix de base), CI 40, impôts nets sur la production 30 dont 20 sur les produits. Donc autres impôts = 10 ; VAB 60 ; EBE = 60 − 10 = <b>50</b> ; les ménages paient <b>120</b> ; les APU reçoivent <b>30</b>.</p>
+<ul><li><b>Impôts sur les produits</b> (TVA, taxe sur les sodas, TICPE) : pas de ligne en emploi chez les SNF, ils sont « en miroir » dans l'écart prix de base / prix d'acquisition.</li><li><b>Autres impôts sur la production</b> (CET qui a remplacé la taxe professionnelle, taxe foncière) : en emploi du compte d'exploitation.</li><li>Leur total : en ressource des APU, compte de répartition primaire.</li></ul>
+<p>Circuit des cotisations (annexe) : net 9 + patronales 5 + salariales 6 = RS 20 → SBRP des ménages 20 ; ils versent 11 de cotisations → RDB 9 ; les APU reçoivent 11.</p>
+<h3>6. Le reste du monde</h3>
+<ul>
+<li>On n'enregistre que ses opérations avec les résidents. Pas de compte de production ni d'exploitation.</li>
+<li><b>Compte extérieur des opérations sur biens et services</b> : vu par les <mark>résidents</mark>. Les importations françaises sont en <b>ressources</b>, les exportations françaises en <b>emplois</b>.</li>
+<li><b>Compte extérieur des revenus primaires et transferts courants</b> : vu par le <mark>reste du monde</mark>. Un salaire versé à un non-résident est une ressource du RdM.</li>
+<li>Le compte de capital demeure. Si le RdM achète plus à la France qu'il ne lui vend, il a un besoin de financement et la France une capacité : elle exporte des capitaux.</li>
+</ul>`,
+traps:["L'ordre : P-E-R-R-U-C. Soldes : VAB, EBE / revenu mixte, SBRP, RDB, épargne brute, capacité ou besoin de financement.","Rémunération des salariés = net + cotisations salariales + <b>patronales</b>.","Les cotisations sociales sont un <b>emploi des ménages</b> (compte de redistribution), pas des employeurs.","Un salaire : emploi des SNF au compte d'<b>exploitation</b>, ressource des ménages au compte de <b>répartition primaire</b>.","SNF et SF n'ont pas de consommation finale : leur RDB = leur épargne brute.","Capacité ou besoin de financement : inscrit côté <b>emplois</b> (à gauche) du compte de capital, avec un signe moins si c'est un besoin.","Achat d'un logement par un ménage = compte de <b>capital</b> (FBCF), pas compte d'utilisation.","Reste du monde : les OP sont vues par les résidents (IM = ressource) ; tout le reste est vu par le RdM.","Une opération de répartition s'écrit 2 fois ; une opération sur produits, 1 fois."],
+explain:[["Pourquoi les cotisations patronales sont-elles comptées dans le revenu du ménage puis payées par lui ?","Parce qu'elles rémunèrent son travail : elles lui ouvrent des droits (retraite, santé, chômage). Elles sont un salaire « différé » : le ménage les reçoit dans sa rémunération (répartition primaire), puis les reverse aux APU (répartition secondaire)."],["Pourquoi le compte d'utilisation ne sert à rien pour une SNF ?","Parce qu'une SNF n'a pas de consommation finale : tout son RDB est épargné. Épargne brute = RDB."]],
+quiz:[
+{q:"Quel est le solde du compte de répartition secondaire (redistribution) ?",o:["Le revenu disponible brut","Le solde brut des revenus primaires","L'épargne brute","L'EBE"],e:"P → VAB ; E → EBE ; R primaire → SBRP ; R secondaire → RDB ; U → épargne brute ; C → capacité/besoin."},
+{q:"Le solde du compte d'exploitation d'une entreprise individuelle s'appelle…",o:["le revenu mixte","l'EBE","le SBRP","la valeur ajoutée"],e:"EBE pour les sociétés (SNF, SF), revenu mixte pour les EI (travail + capital mêlés)."},
+{q:"La rémunération des salariés comprend…",o:["salaires nets + cotisations salariales + cotisations patronales","salaires nets seulement","salaires nets + cotisations salariales","salaires bruts − cotisations patronales"],e:"C'est le coût total du travail pour l'employeur, le « super-brut »."},
+{q:"Les cotisations sociales sont un emploi…",o:["des ménages, dans le compte de redistribution","des SNF, dans le compte d'exploitation","des APU","des ménages, dans le compte de répartition primaire"],e:"Elles sont reçues par les ménages dans leur rémunération, puis versées par eux aux APU (répartition secondaire)."},
+{q:"Un salaire versé par une SNF à un ménage apparaît…",o:["en emploi du compte d'exploitation des SNF et en ressource du compte de répartition primaire des ménages","en emploi et en ressource du compte d'exploitation","seulement chez les ménages","en emploi du compte de production des SNF"],e:"Opération de répartition : 2 inscriptions, dans deux comptes différents."},
+{q:"Pour une SNF…",o:["RDB = épargne brute","RDB = EBE","VAB = EBE","épargne brute = 0"],e:"Pas de consommation finale : tout le RDB est épargné."},
+{q:"Ménage : salaires 25 000, intérêts 1 500, prestations 2 200, impôt 2 000, conso 18 000, logement 8 000. Son RDB ?",o:["26 700","26 500","8 700","24 500"],e:"SBRP = 25 000 + 1 500 = 26 500 ; RDB = 26 500 − 2 000 + 2 200 = 26 700."},
+{q:"Même ménage : sa capacité de financement ?",o:["700","8 700","−7 300","26 700"],e:"EB = 26 700 − 18 000 = 8 700 ; CF = 8 700 − 8 000 = 700."},
+{q:"SNF : production 100, CI 40, impôts nets sur la production 30 dont 20 sur les produits. Son EBE ?",o:["50","30","60","40"],e:"VAB = 60. Seuls les « autres » impôts (30 − 20 = 10) sont en emploi du compte d'exploitation : EBE = 60 − 10 = 50."},
+{q:"Où se place la capacité ou le besoin de financement dans le compte de capital ?",o:["Côté emplois, avec un signe moins si c'est un besoin","Côté ressources","Côté emplois, toujours positif","Dans le compte financier"],e:"Convention du poly : toujours à gauche (emplois)."},
+{q:"Dans le compte extérieur des opérations sur biens et services du reste du monde, les importations françaises sont…",o:["en ressources (point de vue des résidents)","en emplois (point de vue du RdM)","absentes","dans le compte de capital"],e:"Pour les OP seulement, on adopte le point de vue résident : les IM sont une ressource."},
+{q:"Une opération de répartition est inscrite…",o:["deux fois, chez deux secteurs différents","une fois","trois fois","uniquement chez les APU"],e:"Ce que l'un verse (emploi), l'autre le reçoit (ressource). Une opération sur les produits n'est inscrite qu'une fois."},
+{q:"Qu'est-ce qui fait le lien entre comptes courants et comptes d'accumulation ?",o:["L'épargne brute","Le RDB","L'EBE","La FBCF"],e:"Solde du compte d'utilisation, première ressource du compte de capital."}
+]},
+{id:'d5',t:'TEE, agrégats, ratios',s:'Dossier 5 · Le Tableau Économique d\'Ensemble et l\'analyse des agrégats et des ratios',
+one:"Le TEE colle les comptes PERRUC de tous les secteurs dans un seul tableau. On en tire les agrégats (PIB, RNB, croissance) et les ratios (taux de marge, d'épargne, d'investissement…).",
+guess:{q:"Les dividendes que la filiale brésilienne de Renault verse au siège en France entrent dans…",o:["le RNB français, pas le PIB français","le PIB français","le PIB et le RNB français"],e:"La richesse a été créée au Brésil (PIB brésilien), mais le revenu est reçu par un résident français : RNB français."},
+img:"Un tableur géant : une colonne par secteur, une ligne par opération. Comme ce que l'un verse, un autre le reçoit, chaque ligne s'équilibre : total des emplois = total des ressources.",
+lim:"Limite : pour les produits (production, consommation…), l'équilibre ne se fait pas tout seul ligne par ligne ; il faut une colonne spéciale « biens et services ».",
+body:`
+<h3>1. La structure du TEE</h3>
+<p>Emplois à gauche, ressources à droite. Dans chaque moitié, les colonnes :</p>
+<div class="scroll"><table>
+<tr><th>Colonnes</th><th>Contenu</th></tr>
+<tr><td>A à E</td><td>Les 5 secteurs résidents (SNF, SF, APU, ménages, ISBLSM)</td></tr>
+<tr><td>F</td><td>Économie nationale = somme des 5</td></tr>
+<tr><td>G</td><td>Reste du monde</td></tr>
+<tr><td>H</td><td><mark>Biens et services</mark> : contrepartie des opérations sur les produits, pour équilibrer chaque ligne</td></tr>
+<tr><td>J</td><td>Total = économie nationale + reste du monde</td></tr>
+</table></div>
+<ul>
+<li><b>En colonne</b> : les comptes de secteurs (la séquence PERRUC). <b>En ligne</b> : les comptes d'opérations.</li>
+<li>Trois séries de comptes : courants, d'accumulation, de patrimoine (non étudiés).</li>
+<li><b>Compte écran</b> : une case regroupe toutes les opérations avec tous les autres secteurs (les 741 de rémunérations reçues par les ménages viennent de 438 des SNF, 157 des APU, 146 des ménages).</li>
+<li>Opérations de répartition et financières : équilibre <b>ligne à ligne</b> automatique. Opérations sur produits : grâce à la colonne biens et services.</li>
+<li>Les comptes d'exploitation et de répartition primaire sont <b>décalés</b> : la VAB de 1 499 se partage en 41 d'autres impôts, 741 de rémunérations, 717 d'EBE, qui deviennent des ressources d'autres secteurs plus bas.</li>
+</ul>
+<h3>2. Les agrégats</h3>
+<div class="f"><b>PIB</b> = VAB + IP − SP<br>= DC + FBCF + VS + OV + X − M<br>= RS + EBE + revenu mixte + impôts sur la production − subventions sur la production</div>
+<p>Usages : santé de l'économie et croissance (en <b>volume</b>), comparaisons internationales (en <b>dollars PPA</b>), ratios de déficit et de dette en Europe.</p>
+<dl>
+<dt>PIB par habitant</dt><dd>PIB / nombre d'habitants. Corrige la démographie, mais c'est une <b>moyenne</b> : ne dit rien des inégalités.</dd>
+<dt>PIB en PPA (parité de pouvoir d'achat)</dt><dd>Le taux de change ne reflète pas le niveau de vie (un dollar n'achète pas la même farine aux États-Unis et en Inde). On compare le prix d'un même <b>panier représentatif</b> (3 choux, 2 carottes) dans chaque pays. Problèmes : quel panier, quelle qualité, quelles variations de prix à l'intérieur d'un pays (verre de vin aux Champs-Élysées ou en Normandie).</dd>
+<dt>RNB (revenu national brut)</dt><dd>Revenus primaires reçus par les <mark>résidents</mark> (pas les nationaux, malgré le nom). Le PIB, lui, mesure la valeur créée sur le territoire.</dd>
+</dl>
+<div class="f"><b>RNB</b> = PIB + revenus des facteurs reçus du RdM − revenus des facteurs versés au RdM + subventions sur la production reçues du RdM − impôts sur la production versés au RdM</div>
+<p>Dividendes de Renault Brésil → RNB français, pas PIB. Salaires des frontaliers belges travaillant en France → PIB français, pas RNB. PIB &gt; RNB quand beaucoup de travailleurs ou d'entreprises étrangers sont dans le pays et rapatrient leurs revenus.</p>
+<h3>3. Croissance et contributions</h3>
+<div class="f"><b>Taux de croissance</b> = (PIB<sub>N</sub> − PIB<sub>N−1</sub>) / PIB<sub>N−1</sub> &nbsp; (calculé en volume par l'INSEE)<br><b>Contribution de X</b> = taux de croissance de X × (X<sub>N−1</sub> / PIB<sub>N−1</sub>)</div>
+<div class="card"><h4>Exemple résolu</h4><p>La consommation pèse 55 % du PIB en N−1 et augmente de 2 % : contribution = 2 % × 0,55 = <b>1,1 point</b>. Si le PIB croît de 2,2 %, la consommation en explique la moitié. Poly : contribution 0,5 % pour une croissance de 1 % → la consommation explique <b>50 %</b> de la croissance.</p><p>Les importations ont un signe moins : si elles augmentent, leur contribution est <b>négative</b>. Le taux de croissance du PIB est la moyenne des taux de croissance des composantes, pondérée par leur poids en N−1.</p></div>
+<h3>4. Les ratios : la seule question est « divisé par quoi ? »</h3>
+<div class="scroll"><table>
+<tr><th>Niveau</th><th>Ratio</th><th>Formule</th></tr>
+<tr><td rowspan="5">Nation</td><td>Taux de marge</td><td>EBE / <b>PIB</b></td></tr>
+<tr><td>Taux d'épargne</td><td>EB / PIB</td></tr>
+<tr><td>Taux d'investissement</td><td>FBCF / PIB</td></tr>
+<tr><td>Part du travail</td><td>RS / VAB totale</td></tr>
+<tr><td>Part du capital</td><td>(EBE + revenu mixte) / VAB totale</td></tr>
+<tr><td rowspan="5">SNF</td><td>Taux de valeur ajoutée</td><td>VAB / <b>production</b></td></tr>
+<tr><td>Taux de marge</td><td>EBE / <b>VAB</b></td></tr>
+<tr><td>Taux d'épargne</td><td>EB / VAB</td></tr>
+<tr><td>Taux d'investissement</td><td>FBCF / VAB</td></tr>
+<tr><td>Taux d'autofinancement</td><td>EB / <b>FBCF</b> = taux d'épargne / taux d'investissement</td></tr>
+<tr><td rowspan="4">Ménages</td><td>Propension moyenne à consommer</td><td>DC / <b>RDB</b></td></tr>
+<tr><td>Propension moyenne à épargner = taux d'épargne</td><td>EB / RDB ; PMC + PMS = 1</td></tr>
+<tr><td>Taux d'épargne non financière</td><td>FBC / RDB</td></tr>
+<tr><td>Taux d'épargne financière</td><td>capacité de financement / RDB</td></tr>
+<tr><td rowspan="5">APU</td><td>Part dans la VAB</td><td>VAB des APU / VAB totale</td></tr>
+<tr><td>Taux de prélèvements obligatoires</td><td>(impôts + cotisations) / PIB</td></tr>
+<tr><td>Taux de pression fiscale</td><td>impôts seuls / PIB</td></tr>
+<tr><td>Ratio de déficit</td><td>déficit (un flux) / PIB</td></tr>
+<tr><td>Ratio de dette</td><td>dette (un stock) / PIB</td></tr>
+</table></div>
+<p>Le Fournil : taux de VA = 60 / 100 = 60 % ; taux de marge = 15 / 60 = 25 %. Sami : PMC = 20 / 26 ≈ 77 %, PMS ≈ 23 %.</p>
+<h4>Les interprétations qui tombent</h4>
+<ul>
+<li>Si le taux d'épargne de la nation est inférieur à son taux d'investissement, l'épargne intérieure ne suffit pas : il faut <b>s'endetter auprès de l'étranger</b>.</li>
+<li>Taux de VA faible : des SNF qui assemblent en bout de chaîne, avec beaucoup de CI importées.</li>
+<li>Taux de marge = capacité à garder une part des profits avant de payer le capital. Le taux d'épargne peut évoluer autrement (il intègre intérêts, impôts, endettement).</li>
+<li>Ratios bruts : ils incluent la consommation de capital fixe. Un taux d'épargne brut positif peut cacher un taux net négatif. Mais la CCF est trop imprécise pour comparer les pays.</li>
+<li>Taux d'investissement faible → appareil productif obsolète ; il doit suivre le taux d'utilisation des capacités.</li>
+<li>Le taux d'autofinancement monte si l'épargne monte, si l'investissement baisse, ou si l'épargne monte plus vite que l'investissement.</li>
+<li>Les ménages pauvres ont une PMC plus forte : une hausse de TVA les touche davantage.</li>
+<li>Épargne non financière des ménages = FBCF (logement), objets de valeur, stocks des EI seulement.</li>
+<li><b>Cotisations</b> = logique d'assurance (financent des prestations). <b>Taxe</b> = prélèvement <b>affecté</b> à une dépense précise. <b>Impôt</b> = <b>non affecté</b> (l'IRPP finance police et école).</li>
+</ul>`,
+traps:["Taux de marge de la <b>nation</b> = EBE / PIB ; taux de marge des <b>SNF</b> = EBE / VAB des SNF.","Ratios SNF : tous divisés par la VAB, sauf taux de VA (/ production) et autofinancement (/ FBCF).","Ratios des ménages : divisés par le <b>RDB</b>. PMC + PMS = 1.","Prélèvements obligatoires = impôts <b>+ cotisations</b> ; pression fiscale = impôts <b>seuls</b>.","RNB : critère de <b>résidence</b>, pas de nationalité, malgré son nom.","Contribution à la croissance : on pondère par le poids de l'année <b>N−1</b>. Celle des importations est négative quand elles montent.","Colonne biens et services : seulement pour les opérations sur les <b>produits</b>.","Déficit = flux ; dette = stock.","Taxe = affectée ; impôt = non affecté.","PIB / habitant = moyenne, aveugle aux inégalités."],
+explain:[["Pourquoi le RNB peut-il être inférieur au PIB ?","Parce qu'une partie des revenus créés sur le territoire part à des non-résidents (frontaliers, actionnaires étrangers qui rapatrient des dividendes), et que le pays reçoit moins de revenus de l'étranger qu'il n'en verse."],["Montre que taux d'autofinancement = taux d'épargne / taux d'investissement.","EB / FBCF = (EB / VAB) / (FBCF / VAB) : on divise en haut et en bas par la VAB, ça ne change rien."]],
+quiz:[
+{q:"Dans le TEE, la colonne « biens et services » sert à…",o:["porter la contrepartie des opérations sur les produits pour équilibrer chaque ligne","additionner les 5 secteurs","enregistrer les importations","équilibrer les opérations de répartition"],e:"Les OR et OF s'équilibrent seules ligne à ligne ; les OP ont besoin de cette colonne."},
+{q:"Le PIB par l'approche des revenus s'écrit…",o:["RS + EBE + revenu mixte + impôts sur la production − subventions sur la production","RS + EBE + revenu mixte","VAB + IP − SP","RDB des ménages + EB des SNF"],e:"On additionne ce que touchent travail, capital et État au titre de la production."},
+{q:"Les salaires des frontaliers belges qui travaillent en France sont dans…",o:["le PIB français, pas le RNB français","le RNB français, pas le PIB","les deux","aucun des deux"],e:"Valeur créée en France (PIB), revenu reçu par des non-résidents (pas dans le RNB français)."},
+{q:"Le RNB repose sur le critère de…",o:["résidence","nationalité","territoire géographique","lieu de production"],e:"Malgré le mot « national »."},
+{q:"La consommation pèse 50 % du PIB en N−1 et augmente de 2 %. Sa contribution à la croissance est…",o:["1 point","2 points","0,5 point","50 %"],e:"2 % × 0,5 = 1 point."},
+{q:"Contribution de la consommation : 0,5 % ; croissance du PIB : 1 %. Donc…",o:["la consommation explique 50 % de la croissance","la consommation a augmenté de 0,5 %","la consommation explique 0,5 % de la croissance","la consommation pèse 50 % du PIB"],e:"0,5 / 1 = 50 % (exemple du poly)."},
+{q:"Le taux de marge des SNF est…",o:["EBE / VAB des SNF","EBE / PIB","EBE / production des SNF","EB / VAB des SNF"],e:"EBE / PIB = taux de marge de la nation ; EB / VAB = taux d'épargne des SNF."},
+{q:"Le taux d'autofinancement des SNF est…",o:["EB / FBCF","FBCF / EB","EB / VAB","EBE / FBCF"],e:"= taux d'épargne / taux d'investissement."},
+{q:"Le taux de valeur ajoutée des SNF est…",o:["VAB / production","VAB / PIB","EBE / VAB","production / CI"],e:"Faible pour des SNF d'assemblage qui importent beaucoup de CI."},
+{q:"Propension moyenne à consommer des ménages 0,85. Leur taux d'épargne vaut…",o:["0,15","0,85","1,85","on ne peut pas savoir"],e:"PMC + PMS = 1, car le RDB n'a que deux usages."},
+{q:"Le taux de prélèvements obligatoires est…",o:["(impôts + cotisations sociales) / PIB","impôts / PIB","cotisations / PIB","impôts / VAB des APU"],e:"Impôts seuls / PIB = taux de pression fiscale."},
+{q:"Un prélèvement obligatoire dont le produit finance une dépense précise est…",o:["une taxe (affectée)","un impôt (non affecté)","une cotisation","une subvention"],e:"Impôt = non affecté (l'IRPP finance tout le budget)."},
+{q:"Le taux d'épargne financière des ménages est…",o:["capacité de financement / RDB","FBC / RDB","EB / RDB","EB / PIB"],e:"FBC / RDB = épargne non financière ; EB / RDB = taux d'épargne global."},
+{q:"Si le taux d'épargne de la nation est inférieur à son taux d'investissement…",o:["elle doit s'endetter auprès de l'étranger","elle a une capacité de financement","ses exportations dépassent ses importations","son PIB baisse"],e:"L'épargne intérieure ne finance pas tout l'investissement : besoin de financement."},
+{q:"Pourquoi comparer les pays en PPA plutôt qu'au taux de change ?",o:["Parce que le taux de change ne reflète pas ce qu'on peut acheter avec une monnaie dans chaque pays","Parce que le taux de change est fixe","Pour corriger de la population","Pour enlever l'inflation"],e:"On compare le coût d'un même panier de biens. Corriger de la population = PIB par habitant."}
+]}
+];
+const ALL=D.flatMap(d=>d.quiz.map((q,i)=>({...q,id:d.id+'-'+i,src:d.id})));
+const store={get(k,v){try{const x=localStorage.getItem('macro-rattrapage:'+k);return x?JSON.parse(x):v}catch(e){return v}},set(k,v){try{localStorage.setItem('macro-rattrapage:'+k,JSON.stringify(v))}catch(e){}}};
+let best=store.get('best',{}),errs=store.get('errs',{});
+const $=s=>document.querySelector(s);
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function qHTML(q,k,exam){const opts=shuf(q.o.map((t,i)=>({t,ok:i===0})));return `<div class="q" data-id="${q.id}" data-k="${k}"><p>${k+1}. ${q.q}</p>${opts.map(o=>`<button class="o" data-ok="${o.ok?1:0}">${o.t}</button>`).join('')}<div class="e">${q.e}</div></div>`}
+function bindQuiz(box,qs,key,exam){
+  let done=0,good=0;
+  const upd=()=>{box.querySelector('.sc').textContent=exam?`${done} / ${qs.length} répondues`:`${good} / ${done} juste${good>1?'s':''} · ${qs.length-done} restante${qs.length-done>1?'s':''}`};
+  box.querySelectorAll('.q').forEach(el=>{
+    el.querySelectorAll('.o').forEach(b=>b.addEventListener('click',()=>{
+      if(el.classList.contains('ans')||el.classList.contains('lock'))return;
+      if(exam){if(!el.querySelector('.sel'))done++;el.querySelectorAll('.o').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');upd();return}
+      reveal(el,b);done++;if(b.dataset.ok==='1')good++;upd();
+      if(done===qs.length&&key){best[key]=Math.max(best[key]||0,Math.round(100*good/qs.length));store.set('best',best);route()}
+    }))
+  });
+  upd();
+  return ()=>{let g=0;box.querySelectorAll('.q').forEach(el=>{const s=el.querySelector('.sel');reveal(el,s);if(s&&s.dataset.ok==='1')g++});return g};
+}
+function reveal(el,b){
+  el.classList.add('ans');const id=el.dataset.id;
+  el.querySelectorAll('.o').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('good')});
+  if(b&&b.dataset.ok!=='1')b.classList.add('bad');
+  if(!b||b.dataset.ok!=='1')errs[id]=1;else delete errs[id];
+  store.set('errs',errs);
+}
+function quizBlock(qs,key,exam,title){
+  const w=document.createElement('div');
+  w.innerHTML=`<h3>${title}</h3>${qs.map((q,k)=>qHTML(q,k,exam)).join('')}<div class="score"><span class="sc"></span><span>${exam?'<button class="b" data-a="fin">Corriger</button> ':''}<button class="b" data-a="re">Recommencer</button></span></div>`;
+  return w;
+}
+function dossierView(d,n){
+  const s=document.createElement('section');s.className='view';s.id='v-'+d.id;
+  const gopts=d.guess.o.map((t,i)=>`<button class="o" data-ok="${i===0?1:0}">${t}</button>`).join('');
+  s.innerHTML=`<p class="kick">${d.s}</p><h2>${d.t}</h2><p class="one">${d.one}</p>
+<div class="q" data-id="g-${d.id}"><p>Devine d'abord, sans rien savoir : ${d.guess.q}</p>${shuf(gopts.match(/<button[^]*?<\/button>/g)).join('')}<div class="e">${d.guess.e}</div></div>
+<div class="card"><h4>L'image</h4><p style="margin:0">${d.img}</p><p class="lim">${d.lim}</p></div>
+${d.body}
+<div class="trap"><h4>Les pièges du prof</h4><ul>${d.traps.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<h3>Explique-le à voix haute</h3><p class="small">Réponds d'abord dans ta tête ou à voix haute, puis ouvre.</p>
+${d.explain.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+<div class="qz"></div>
+<p style="margin-top:24px">${n<5?`<a class="b" href="#${D[n].id}" style="display:inline-block;text-decoration:none;padding:10px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600">Dossier suivant : ${D[n].t}</a>`:`<a href="#examen" style="display:inline-block;text-decoration:none;padding:10px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600">Passer l'examen blanc</a>`}</p>`;
+  const g=s.querySelector('.q');g.querySelectorAll('.o').forEach(b=>b.addEventListener('click',()=>{if(g.classList.contains('ans'))return;g.classList.add('ans');g.querySelectorAll('.o').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('good')});if(b.dataset.ok!=='1')b.classList.add('bad')}));
+  const mount=()=>{const qs=d.quiz.map((q,i)=>({...q,id:d.id+'-'+i}));const box=quizBlock(shuf(qs),d.id,false,`Quiz du dossier ${n} · ${qs.length} questions`);s.querySelector('.qz').replaceChildren(box);bindQuiz(box,qs,d.id,false);box.querySelector('[data-a=re]').addEventListener('click',mount)};
+  mount();
+  return s;
+}
+function examView(){
+  const s=document.createElement('section');s.className='view';s.id='v-examen';
+  s.innerHTML=`<h2>Examen blanc</h2><p class="one">15 questions tirées au hasard dans les 5 dossiers, mélangées comme au vrai test. 10 minutes. Pas de correction avant la fin.</p>
+<p><button class="b" id="go">Lancer un examen</button> <button class="b g" id="redo">Refaire mes erreurs (<span id="nerr">0</span>)</button> <span id="timer" style="font:800 22px Archivo,sans-serif;margin-left:10px"></span></p><div id="ex"></div>`;
+  let tm=null;
+  const run=(qs,exam)=>{
+    clearInterval(tm);const ex=s.querySelector('#ex');
+    if(!qs.length){ex.innerHTML='<p class="card">Aucune erreur enregistrée pour l\'instant. Fais les quiz des dossiers ou un examen blanc : chaque question ratée arrive ici.</p>';return}
+    const box=quizBlock(qs,null,exam,exam?'Examen':'Tes erreurs');ex.replaceChildren(box);
+    const fin=bindQuiz(box,qs,null,exam);
+    box.querySelector('[data-a=re]').addEventListener('click',()=>run(exam?shuf(ALL).slice(0,15):qs,exam));
+    if(exam){
+      let t=600;const tEl=s.querySelector('#timer');
+      const finish=()=>{clearInterval(tm);const g=fin();box.querySelectorAll('.q').forEach(q=>q.classList.add('lock'));box.querySelector('.sc').textContent=`Note : ${g} / ${qs.length}  ≈ ${Math.round(20*g/qs.length)} / 20`;tEl.textContent='';const f=box.querySelector('[data-a=fin]');if(f)f.remove();s.querySelector('#nerr').textContent=Object.keys(errs).length};
+      box.querySelector('[data-a=fin]').addEventListener('click',finish);
+      const tick=()=>{tEl.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(t--<=0)finish()};tick();tm=setInterval(tick,1000);
+    }
+    ex.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  s.querySelector('#go').addEventListener('click',()=>run(shuf(ALL).slice(0,15),true));
+  s.querySelector('#redo').addEventListener('click',()=>{s.querySelector('#nerr').textContent=Object.keys(errs).length;run(shuf(ALL.filter(q=>errs[q.id])),false)});
+  s.refresh=()=>{s.querySelector('#nerr').textContent=Object.keys(errs).length};
+  return s;
+}
+function formulasView(){
+  const s=document.createElement('section');s.className='view';s.id='v-formules';
+  const F=[["Prix",["Prix de base = prix d'acquisition − IP + SP","Avec commerce et transport : prix de base = PA − IP + SP − MC − MT","Marge commerciale = ventes HT − coût d'achat HT des marchandises","Valeur = quantité × prix"]],
+  ["Produits (D2, D3)",["P + IM + IP − SP = CI + DC + FBCF + VS + OV + EX","VAB = P (prix de base) − CI","Coefficient technique a(i,j) = CI du produit i par la branche j / production de la branche j","Taux d'utilisation intermédiaire de i = CI en i / ressources en i","Taux d'utilisation finale de i = emplois finals en i / ressources en i","Contribution de la branche i à la VAB = VAB(i) / VAB totale","Taux de couverture = X / M","FBC = FBCF + VS + OV"]],
+  ["PIB et agrégats (D3, D5)",["PIB = VAB + IP − SP","PIB = DC + FBCF + VS + OV + X − M  (Y = C + I + G + X − M)","PIB = RS + EBE + revenu mixte + impôts sur la production − subventions sur la production","RNB = PIB + revenus des facteurs reçus du RdM − versés au RdM + subventions reçues du RdM − impôts versés au RdM","PIB / habitant = PIB / population","Croissance = (PIB N − PIB N−1) / PIB N−1","Contribution de X = croissance de X × (X N−1 / PIB N−1)"]],
+  ["PERRUC (D4)",["VAB = P − CI","EBE = VAB − RS − autres impôts nets sur la production","RS = salaires nets + cotisations salariales + patronales","SBRP = EBE + RS reçues + revenus de la propriété reçus − versés (+ impôts sur la production pour les APU)","RDB = SBRP + prestations reçues − impôts sur le revenu − cotisations versées","EB = RDB − DC  (SNF, SF : EB = RDB)","Capacité (+) / besoin (−) = EB + transferts en capital nets − FBCF − VS − OV"]],
+  ["CE (annexe D2)",["DC des APU = DC collective + DC individuelle","CE des ménages = DC des ménages + DC individuelle des APU + DC des ISBLSM","CE des APU = DC collective des APU"]],
+  ["Ratios (D5)",["Nation : taux de marge = EBE / PIB ; épargne = EB / PIB ; investissement = FBCF / PIB","Part du travail = RS / VAB ; part du capital = (EBE + RM) / VAB","SNF : taux de VA = VAB / P ; marge = EBE / VAB ; épargne = EB / VAB ; investissement = FBCF / VAB","SNF : autofinancement = EB / FBCF = taux d'épargne / taux d'investissement","Ménages : PMC = DC / RDB ; PMS = EB / RDB ; PMC + PMS = 1","Ménages : épargne non financière = FBC / RDB ; financière = capacité de financement / RDB","APU : VAB APU / VAB totale ; PO = (impôts + cotisations) / PIB ; pression fiscale = impôts / PIB","Déficit / PIB (flux) ; dette / PIB (stock)"]]];
+  s.innerHTML=`<h2>Toutes les formules</h2><p class="one">Cache la partie droite de chaque formule avec ta main et récite-la. Celles que tu rates, réécris-les une fois sur papier.</p>${F.map(([h,l])=>`<h3>${h}</h3>${l.map(x=>`<div class="f">${x.replace(/^([^=]+)=/,'<b>$1</b>=')}</div>`).join('')}`).join('')}`;
+  return s;
+}
+const main=$('#main');
+D.forEach((d,i)=>main.appendChild(dossierView(d,i+1)));
+const exV=examView();main.appendChild(exV);main.appendChild(formulasView());
+const tabs=[['carte','Carte'],...D.map((d,i)=>[d.id,'D'+(i+1)+' · '+d.t]),['examen','Examen blanc'],['formules','Formules']];
+$('#nav').innerHTML=tabs.map(([h,l])=>`<a href="#${h}" data-h="${h}">${l}</a>`).join('');
+function route(){
+  const h=(location.hash||'#carte').slice(1),ok=tabs.some(t=>t[0]===h)?h:'carte';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+ok));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.h===ok));
+  $('#route').innerHTML=D.map((d,i)=>`<button class="st${best[d.id]>=70?' done':''}${ok===d.id?' cur':''}" data-h="${d.id}" aria-label="Dossier ${i+1}"><b>${i+1}</b><span>${d.t}</span><small>${best[d.id]!=null?'quiz : '+best[d.id]+' %':'à faire'}</small></button>`).join('');
+  $('#route').querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.h}));
+  const na=document.querySelector('nav a.on');if(na)na.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(ok==='examen')exV.refresh();
+}
+
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,Math.min(window.scrollY,$('.top').offsetHeight))});
+route();
+}
+</script>
+</body>
+</html>
