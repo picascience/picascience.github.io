@@ -1,0 +1,9 @@
+{
+  "name": "99 Noms",
+  "emoji": "✨",
+  "colors": ["#120c03", "#b7791f"],
+  "category": "Coran",
+  "added": "2026-12-07",
+  "description": "Un nom d'Allah par jour, son sens, un quiz et un widget pour l'écran du téléphone",
+  "icon": "icon.svg"
+}

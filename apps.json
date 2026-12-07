@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-06T13:15:06.618Z",
+  "generated": "2026-12-07T06:47:57.137Z",
   "apps": [
+    {
+      "name": "99 Noms",
+      "emoji": "✨",
+      "colors": [
+        "#120c03",
+        "#b7791f"
+      ],
+      "category": "Coran",
+      "added": "2026-12-07",
+      "description": "Un nom d'Allah par jour, son sens, un quiz et un widget pour l'écran du téléphone",
+      "icon": "apps/99-noms/icon.svg",
+      "id": "99-noms"
+    },
     {
       "name": "Macro D1-5",
       "emoji": "🧭",
