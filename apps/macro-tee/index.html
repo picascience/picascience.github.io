@@ -281,13 +281,13 @@ qc.addEventListener('click',ev=>{
  S.done[i]=1;if(ok)delete S.wrong[i];else S.wrong[i]=1;save();
  for(const x of qc.querySelectorAll('.opt')){if(+x.dataset.k===a)x.classList.add('good');else if(x===b)x.classList.add('bad')}
  const e=qc.dataset.e;
- document.getElementById('after').innerHTML=`<div class="exp"><b class="${ok?'ok':'ko'}">${ok?'Juste.':'Faux.'}</b> ${esc(e)}</div><div class="row"><button class="btn" data-next>Suivante →</button></div>`;
- qc.querySelector('[data-next]').focus();
+ document.getElementById('after').innerHTML=`<div class="exp"><b class="${ok?'ok':'ko'}">${ok?'Juste.':'Faux.'}</b> ${ok?'':'Bonne réponse : <b>'+esc(Q[i][1][a])+'</b>. '}${esc(e)}</div><div class="row"><button class="btn" data-next>Suivante →</button></div>`;
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches)qc.querySelector('[data-next]').focus({preventScroll:true});
 });
 document.addEventListener('keydown',ev=>{
  if(document.getElementById('quiz').classList.contains('hide'))return;
  if(!answered&&/^[1-4]$/.test(ev.key)){const o=qc.querySelectorAll('.opt')[+ev.key-1];if(o)o.click()}
- else if(answered&&ev.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){pos++;render()}
+ else if(answered&&ev.key==='Enter'&&!document.activeElement.matches('[data-next]')){ev.preventDefault();pos++;render()}
 });
 start(Object.keys(S.wrong).length&&Object.keys(S.done).length===Q.length?'wrong':'all');
 

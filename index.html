@@ -252,6 +252,8 @@
         setTimeout(() => splash.classList.add("gone"), 250);
       };
       view.prepend(f);
+      // iOS : un focus() dans l'appli peut faire défiler le cadre et décaler tout l'écran — on le remet en place.
+      f.addEventListener("load", () => { view.scrollTop = 0; view.scrollLeft = 0; });
       setTimeout(() => splash.classList.add("gone"), 6000);
     } else if (LIVE) { location.href = appUrl(a); return; }
 
@@ -368,6 +370,8 @@
       fetch("apps.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => d && load(d)).catch(() => {});
   });
 })();
+  view.addEventListener("scroll", () => { if (view.scrollTop || view.scrollLeft) { view.scrollTop = 0; view.scrollLeft = 0; } });
+  window.addEventListener("scroll", () => { if (document.body.classList.contains("app-open") && (scrollX || scrollY)) scrollTo(0, 0); });
 </script>
 </body>
 </html>
