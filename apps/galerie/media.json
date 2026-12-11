@@ -1,5 +1,15 @@
 [
   {
+    "id": "nuit-du-desert",
+    "type": "image",
+    "title": "Fond d'écran MK Apps — Nuit du désert",
+    "date": "2026-12-11",
+    "file": "media/nuit-du-desert.jpg",
+    "width": 1186,
+    "height": 2576,
+    "description": "Croissant de lune, nébuleuse violette et dunes, fait avec Nano Banana 3 pour l'écran d'accueil de MK Apps."
+  },
+  {
     "id": "icones-mk-apps-coran",
     "type": "image",
     "title": "Icônes MK Apps — Coran et dîn",
