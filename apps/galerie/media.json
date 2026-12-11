@@ -1,5 +1,15 @@
 [
   {
+    "id": "icones-mk-apps-jeux",
+    "type": "image",
+    "title": "Icônes MK Apps — Jeux",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps-jeux.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Nova, Comète, Lumen, Traversée, Orbite, Galaxie, Battle Tank et Particules, faites avec Nano Banana 3."
+  },
+  {
     "id": "nuit-du-desert",
     "type": "image",
     "title": "Fond d'écran MK Apps — Nuit du désert",

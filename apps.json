@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-11T18:58:33.189Z",
+  "generated": "2026-12-11T18:58:57.635Z",
   "apps": [
     {
       "name": "99 Noms",
@@ -104,7 +104,7 @@
       "category": "Jeux",
       "added": "2026-12-01",
       "description": "Survivors spatial : 4 secteurs, 10 armes, évolutions, Boss Rush, mutateurs, succès",
-      "icon": "apps/nova/icon.svg",
+      "icon": "apps/nova/icon.jpg",
       "id": "nova"
     },
     {
@@ -209,7 +209,7 @@
       "category": "Jeux",
       "added": "2026-11-22",
       "description": "Runner infini : une orbe de lumière à travers 6 biomes — Classique, Gravité, Défi du jour, Zen + boutique d'orbes",
-      "icon": "apps/comete/icon.svg",
+      "icon": "apps/comete/icon.jpg",
       "id": "comete"
     },
     {
@@ -248,7 +248,7 @@
       "category": "Jeux",
       "added": "2026-11-22",
       "description": "Puzzle de fronde gravitationnelle : 40 niveaux, planètes, trous noirs et portails",
-      "icon": "apps/orbite/icon.svg",
+      "icon": "apps/orbite/icon.jpg",
       "id": "orbite"
     },
     {
@@ -287,7 +287,7 @@
       "category": "Jeux",
       "added": "2026-11-22",
       "description": "Fais traverser routes, rivières et rails à un petit cube — Classique, Nuit, Chrono, Express, Défi du jour + 7 cubes",
-      "icon": "apps/traversee/icon.svg",
+      "icon": "apps/traversee/icon.jpg",
       "id": "traversee"
     },
     {
@@ -573,7 +573,7 @@
       "category": "Jeux",
       "added": "2026-11-12",
       "description": "Guide une orbe de lumière d'île en île et allume les braseros",
-      "icon": "apps/lumen/icon.svg",
+      "icon": "apps/lumen/icon.jpg",
       "id": "lumen"
     },
     {
@@ -627,7 +627,7 @@
       "category": "Jeux",
       "added": "2026-11-10",
       "description": "Exploration spatiale procédurale",
-      "icon": "icons/galaxie-infinie.svg"
+      "icon": "icons/galaxie-infinie.jpg"
     },
     {
       "id": "microeconomie",
@@ -679,7 +679,7 @@
       "url": "https://picascience.github.io/battle-tank/",
       "category": "Jeux",
       "added": "2026-11-04",
-      "icon": "icons/battle-tank.svg"
+      "icon": "icons/battle-tank.jpg"
     },
     {
       "id": "demonstration",
@@ -776,7 +776,7 @@
       "url": "https://picascience.github.io/Idle-particule/",
       "category": "Jeux",
       "added": "2026-10-27",
-      "icon": "icons/idle-particule.svg"
+      "icon": "icons/idle-particule.jpg"
     }
   ]
 }
