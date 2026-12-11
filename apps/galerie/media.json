@@ -1,5 +1,15 @@
 [
   {
+    "id": "icones-mk-apps-coran",
+    "type": "image",
+    "title": "Icônes MK Apps — Coran et dîn",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps-coran.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Coran, Hifdh Coach, 500 mots, Tajweed, Adhkar, Qibla, Jannah et Racines, faites avec Nano Banana 3."
+  },
+  {
     "id": "icones-mk-apps-maths",
     "type": "image",
     "title": "Icônes MK Apps — Maths et outils",

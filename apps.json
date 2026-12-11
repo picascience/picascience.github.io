@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-11T18:55:09.227Z",
+  "generated": "2026-12-11T18:57:12.717Z",
   "apps": [
     {
       "name": "99 Noms",
@@ -196,7 +196,7 @@
       "category": "Coran",
       "added": "2026-11-22",
       "description": "Invocations authentiques du matin et du soir, compteur au toucher, série et tasbih libre",
-      "icon": "apps/adhkar/icon.svg",
+      "icon": "apps/adhkar/icon.jpg",
       "id": "adhkar"
     },
     {
@@ -274,7 +274,7 @@
       "category": "Coran",
       "added": "2026-11-22",
       "description": "Boussole de la Qibla et horaires de prière calculés en local",
-      "icon": "apps/qibla/icon.svg",
+      "icon": "apps/qibla/icon.jpg",
       "id": "qibla"
     },
     {
@@ -313,7 +313,7 @@
       "category": "Coran",
       "added": "2026-11-21",
       "description": "Un ciel 3D de 89 racines du Coran : chaque verset dessine sa constellation",
-      "icon": "apps/racines/icon.svg",
+      "icon": "apps/racines/icon.jpg",
       "id": "racines"
     },
     {
@@ -430,7 +430,7 @@
       "category": "Coran",
       "added": "2026-11-17",
       "description": "Tajweed Pas à Pas : apprendre le tajweed (Ḥafṣ ʿan ʿÂṣim) du niveau zéro à la lecture du Coran",
-      "icon": "apps/tajweed/icon.svg",
+      "icon": "apps/tajweed/icon.jpg",
       "id": "tajweed"
     },
     {
@@ -560,7 +560,7 @@
       "category": "Coran",
       "added": "2026-11-12",
       "description": "Les actes courts qui mènent au Paradis : hadiths sahîh et hasan, avec sources",
-      "icon": "apps/cles-jannah/icon.svg",
+      "icon": "apps/cles-jannah/icon.jpg",
       "id": "cles-jannah"
     },
     {
@@ -707,7 +707,7 @@
       "added": "2026-11-03",
       "dock": true,
       "description": "Lecture : arabe, Hamidullah, tafsir Ibn Kathir",
-      "icon": "icons/quran.svg"
+      "icon": "icons/quran.jpg"
     },
     {
       "id": "surchauffe-claude",
@@ -748,7 +748,7 @@
       "added": "2026-10-30",
       "dock": true,
       "description": "Récitation du Coran avec correction",
-      "icon": "icons/hifdh-coach.svg"
+      "icon": "icons/hifdh-coach.jpg"
     },
     {
       "id": "500-mots",
@@ -763,7 +763,7 @@
       "added": "2026-10-27",
       "dock": true,
       "description": "Les 500 mots les plus fréquents du Coran",
-      "icon": "icons/500-mots.svg"
+      "icon": "icons/500-mots.jpg"
     },
     {
       "id": "idle-particule",
