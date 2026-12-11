@@ -1,5 +1,35 @@
 [
   {
+    "id": "icones-mk-apps-dernieres",
+    "type": "image",
+    "title": "Icônes MK Apps — Fitra 40…",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps-dernieres.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Fitra 40, Bienvenue, Temp Claude, Temp Gemini et 4 icônes de réserve, faites avec Nano Banana 3."
+  },
+  {
+    "id": "icones-mk-apps-outils",
+    "type": "image",
+    "title": "Icônes MK Apps — Télépixel…",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps-outils.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Télépixel, Kinetic, Kinetic Pro, Harada, Patrimoine, Bon Plan, Galerie et Assets, faites avec Nano Banana 3."
+  },
+  {
+    "id": "icones-mk-apps-jeux-2",
+    "type": "image",
+    "title": "Icônes MK Apps — Rempart…",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps-jeux-2.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Rempart, Marche Unie, Citadelles, Bottle Flip, Fusion, Fusion 2.0, Quench et Neuro-Éco, faites avec Nano Banana 3."
+  },
+  {
     "id": "icones-mk-apps-jeux",
     "type": "image",
     "title": "Icônes MK Apps — Jeux",

@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-11T18:59:48.489Z",
+  "generated": "2026-12-11T19:01:42.969Z",
   "apps": [
     {
       "name": "99 Noms",
@@ -92,7 +92,7 @@
       "category": "Outils",
       "added": "2026-12-01",
       "description": "9 586 assets CC0 pour mes jeux",
-      "icon": "icons/game-assets.svg"
+      "icon": "icons/game-assets.jpg"
     },
     {
       "name": "Nova",
@@ -130,7 +130,7 @@
       "category": "Jeux",
       "added": "2026-11-26",
       "description": "Duel de tours en ligne : pose tes cartes et abats la tour de ton ami.",
-      "icon": "apps/citadelles/icon.svg",
+      "icon": "apps/citadelles/icon.jpg",
       "id": "citadelles"
     },
     {
@@ -143,7 +143,7 @@
       "category": "Outils",
       "added": "2026-11-26",
       "description": "Vidéos de fusion avec ta voix, prêtes à télécharger",
-      "icon": "apps/fusion-2/icon.svg",
+      "icon": "apps/fusion-2/icon.jpg",
       "open": "tab",
       "id": "fusion-2"
     },
@@ -157,7 +157,7 @@
       "category": "Labo",
       "added": "2026-11-26",
       "description": "Envoie une image par son, ultrason, lumière ou QR animé, sans réseau",
-      "icon": "apps/telepixel/icon.svg",
+      "icon": "apps/telepixel/icon.jpg",
       "id": "telepixel"
     },
     {
@@ -170,7 +170,7 @@
       "category": "Outils",
       "added": "2026-11-23",
       "description": "Méthode Harada pour se marier : 8 piliers, 64 actions, routine quotidienne et journal",
-      "icon": "apps/harada-mariage/icon.svg",
+      "icon": "apps/harada-mariage/icon.jpg",
       "id": "harada-mariage"
     },
     {
@@ -183,7 +183,7 @@
       "category": "Jeux",
       "added": "2026-11-23",
       "description": "Opérateur d'accélérateur face à CORTEX-9 : trie les traces, sabote juste assez, évite le quench",
-      "icon": "apps/quench/icon.svg",
+      "icon": "apps/quench/icon.jpg",
       "id": "quench"
     },
     {
@@ -261,7 +261,7 @@
       "category": "Outils",
       "added": "2026-11-22",
       "description": "Simulateur PEA halal : zakat dès le nisab et purification des dividendes",
-      "icon": "apps/patrimoine-halal/icon.svg",
+      "icon": "apps/patrimoine-halal/icon.jpg",
       "id": "patrimoine-halal"
     },
     {
@@ -326,7 +326,7 @@
       "category": "Jeux",
       "added": "2026-11-20",
       "description": "Auto-battler de formes inspiré de We March as One : peins des milliers d'unités, 25 batailles, arbre d'améliorations, 5 modes",
-      "icon": "apps/marche-unie/icon.svg",
+      "icon": "apps/marche-unie/icon.jpg",
       "id": "marche-unie"
     },
     {
@@ -339,7 +339,7 @@
       "category": "Jeux",
       "added": "2026-11-19",
       "description": "Pinball + défense de château en pixel art : 10 vagues, cartes d'amélioration, structures à poser",
-      "icon": "apps/rempart/icon.svg",
+      "icon": "apps/rempart/icon.jpg",
       "id": "rempart"
     },
     {
@@ -352,7 +352,7 @@
       "category": "Jeux",
       "added": "2026-11-18",
       "description": "Lance la bouteille d'un swipe et réussis le bottle flip : atterris debout !",
-      "icon": "apps/bottle-flip/icon.svg",
+      "icon": "apps/bottle-flip/icon.jpg",
       "id": "bottle-flip"
     },
     {
@@ -378,7 +378,7 @@
       "category": "Outils",
       "added": "2026-11-18",
       "description": "Ongles, moustache, aisselles, pubis : la date limite des 40 nuits (hadith de Muslim)",
-      "icon": "apps/fitra-40/icon.svg",
+      "icon": "apps/fitra-40/icon.jpg",
       "id": "fitra-40"
     },
     {
@@ -391,7 +391,7 @@
       "category": "Outils",
       "added": "2026-11-17",
       "description": "Colle une annonce de PC : cote des pièces, verdict, offre de négo et Duel de Silicium",
-      "icon": "apps/bon-plan-pc/icon.svg",
+      "icon": "apps/bon-plan-pc/icon.jpg",
       "id": "bon-plan-pc"
     },
     {
@@ -443,7 +443,7 @@
       "category": "Outils",
       "added": "2026-11-16",
       "description": "Toutes mes images et vidéos faites avec Claude",
-      "icon": "apps/galerie/icon.svg",
+      "icon": "apps/galerie/icon.jpg",
       "id": "galerie"
     },
     {
@@ -456,7 +456,7 @@
       "category": "Labo",
       "added": "2026-11-16",
       "description": "Économie simulée de 2 000 agents à réseaux de neurones : marché, rumeurs, espionnage, neuro-évolution",
-      "icon": "apps/neuro-economie/icon.svg",
+      "icon": "apps/neuro-economie/icon.jpg",
       "id": "neuro-economie"
     },
     {
@@ -469,7 +469,7 @@
       "category": "Labo",
       "added": "2026-11-15",
       "description": "KINETIC refait avec le skill UI/UX Pro Max (comparaison de design)",
-      "icon": "apps/kinetic-pro/icon.svg",
+      "icon": "apps/kinetic-pro/icon.jpg",
       "id": "kinetic-pro"
     },
     {
@@ -508,7 +508,7 @@
       "category": "Labo",
       "added": "2026-11-14",
       "description": "Triage tactile et sprints de focus haute vélocité",
-      "icon": "apps/kinetic/icon.svg",
+      "icon": "apps/kinetic/icon.jpg",
       "id": "kinetic"
     },
     {
@@ -599,7 +599,7 @@
       "category": "Labo",
       "added": "2026-11-11",
       "description": "Appli témoin : si tu la vois, la chaîne marche",
-      "icon": "apps/bienvenue/icon.svg",
+      "icon": "apps/bienvenue/icon.jpg",
       "id": "bienvenue"
     },
     {
@@ -612,7 +612,7 @@
       "category": "Outils",
       "added": "2026-11-11",
       "description": "Vidéos de fusion : 8 éléments qui tombent et évoluent",
-      "icon": "apps/fusion-video/icon.svg",
+      "icon": "apps/fusion-video/icon.jpg",
       "id": "fusion-video"
     },
     {
@@ -720,7 +720,7 @@
       "url": "https://picascience.github.io/surchauffe-claude/",
       "category": "Labo",
       "added": "2026-10-31",
-      "icon": "icons/surchauffe-claude.svg"
+      "icon": "icons/surchauffe-claude.jpg"
     },
     {
       "id": "surchauffe-gemini",
@@ -733,7 +733,7 @@
       "url": "https://picascience.github.io/surchauffe-gemini/",
       "category": "Labo",
       "added": "2026-10-31",
-      "icon": "icons/surchauffe-gemini.svg"
+      "icon": "icons/surchauffe-gemini.jpg"
     },
     {
       "id": "hifdh-coach",
