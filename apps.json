@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-11T18:45:33.779Z",
+  "generated": "2026-12-11T18:53:39.818Z",
   "apps": [
     {
       "name": "99 Noms",
@@ -25,7 +25,7 @@
       "category": "Dauphine",
       "added": "2026-12-06",
       "description": "Rattrapage de zéro des Dossiers 1 à 5 de compta nationale : un seul exemple (la boulangerie), pièges du prof, quiz par dossier, examen blanc chronométré",
-      "icon": "apps/macro-rattrapage/icon.svg",
+      "icon": "apps/macro-rattrapage/icon.jpg",
       "id": "macro-rattrapage"
     },
     {
@@ -38,7 +38,7 @@
       "category": "Dauphine",
       "added": "2026-12-06",
       "description": "Macro Dossier 5 : TEE, agrégats (PIB, RNB, PPA) et ratios — 80 QCM pièges, cartes formules, fiche complète",
-      "icon": "apps/macro-tee/icon.svg",
+      "icon": "apps/macro-tee/icon.jpg",
       "id": "macro-tee"
     },
     {
@@ -117,7 +117,7 @@
       "category": "Dauphine",
       "added": "2026-11-30",
       "description": "Macro Dossier 4 : séquence des comptes PERRUC — fiche, ranger les opérations, QCM, calculs illimités, questions de quiz",
-      "icon": "apps/macro-perruc/icon.svg",
+      "icon": "apps/macro-perruc/icon.jpg",
       "id": "macro-perruc"
     },
     {
@@ -235,7 +235,7 @@
       "category": "Dauphine",
       "added": "2026-11-22",
       "description": "Labo interactif de micro (chap. 2) : préférences, TMS, optimum, demande, Slutsky/Hicks + exercices type partiel",
-      "icon": "apps/micro-lab/icon.svg",
+      "icon": "apps/micro-lab/icon.jpg",
       "id": "micro-lab"
     },
     {
@@ -521,7 +521,7 @@
       "category": "Dauphine",
       "added": "2026-11-14",
       "description": "CC Raisonnement : décodeur de méthodes, rédactions à trous, speedrun annales, radar à pièges",
-      "icon": "apps/raisonnement/icon.svg",
+      "icon": "apps/raisonnement/icon.jpg",
       "id": "raisonnement"
     },
     {
@@ -534,7 +534,7 @@
       "category": "Dauphine",
       "added": "2026-11-13",
       "description": "Spécial CC : méthode des 3 tableaux, annales corrigées, cas infinis, QCM type examen, fiche express modules 3 et 4",
-      "icon": "apps/compta-fi/icon.svg",
+      "icon": "apps/compta-fi/icon.jpg",
       "id": "compta-fi"
     },
     {
@@ -547,7 +547,7 @@
       "category": "Dauphine",
       "added": "2026-11-13",
       "description": "Fiche express, QCM, cartes et pièges : comptabilité nationale, Dossiers 1 à 3, TES et PIB, quiz type et calculs illimités (L1 Dauphine)",
-      "icon": "apps/macro-s1/icon.svg",
+      "icon": "apps/macro-s1/icon.jpg",
       "id": "macro-s1"
     },
     {
@@ -586,7 +586,7 @@
       "category": "Dauphine",
       "added": "2026-11-12",
       "description": "Partiel Algèbre 1 : ce qui tombe, méthodes, démos, pièges",
-      "icon": "apps/partiel-algebre/icon.svg",
+      "icon": "apps/partiel-algebre/icon.jpg",
       "id": "partiel-algebre"
     },
     {

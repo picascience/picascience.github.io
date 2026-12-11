@@ -1,5 +1,15 @@
 [
   {
+    "id": "icones-mk-apps-dauphine",
+    "type": "image",
+    "title": "Icônes MK Apps — Dauphine",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps-dauphine.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Les nouvelles icônes des applis de révision (macro, micro, compta, raisonnement, algèbre), faites avec Nano Banana 3."
+  },
+  {
     "id": "icones-mk-apps",
     "type": "image",
     "title": "Icônes MK Apps",
