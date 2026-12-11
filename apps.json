@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-11T18:53:39.818Z",
+  "generated": "2026-12-11T18:55:09.227Z",
   "apps": [
     {
       "name": "99 Noms",
@@ -222,7 +222,7 @@
       "category": "Labo",
       "added": "2026-11-22",
       "description": "Explorateur de fractales temps réel en WebGL : zoom profond, Julia, visite guidée",
-      "icon": "apps/fractale/icon.svg",
+      "icon": "apps/fractale/icon.jpg",
       "id": "fractale"
     },
     {
@@ -417,7 +417,7 @@
       "category": "Dauphine",
       "added": "2026-11-17",
       "description": "Surface 3D de f(x, y) : curseurs x et y, rotation, dérivées partielles et plan tangent",
-      "icon": "apps/surface-3d/icon.svg",
+      "icon": "apps/surface-3d/icon.jpg",
       "id": "surface-3d"
     },
     {
@@ -482,7 +482,7 @@
       "category": "Outils",
       "added": "2026-11-15",
       "description": "Les meilleurs skills GitHub pour Claude, par catégorie et notés",
-      "icon": "apps/top-skills/icon.svg",
+      "icon": "apps/top-skills/icon.jpg",
       "id": "top-skills"
     },
     {
@@ -495,7 +495,7 @@
       "category": "Labo",
       "added": "2026-11-14",
       "description": "Mes planches techniques 3D interactives : tracé CAO, vue éclatée, pièces qui bougent",
-      "icon": "apps/cao-3d/icon.svg",
+      "icon": "apps/cao-3d/icon.jpg",
       "id": "cao-3d"
     },
     {
@@ -640,7 +640,7 @@
       "url": "https://picascience.github.io/microeconomie/",
       "category": "Dauphine",
       "added": "2026-11-09",
-      "icon": "icons/microeconomie.svg"
+      "icon": "icons/microeconomie.jpg"
     },
     {
       "id": "cours-algebre",
@@ -653,7 +653,7 @@
       "url": "https://picascience.github.io/cours-algebre/",
       "category": "Dauphine",
       "added": "2026-11-04",
-      "icon": "icons/cours-algebre.svg"
+      "icon": "icons/cours-algebre.jpg"
     },
     {
       "id": "cours-analyse",
@@ -666,7 +666,7 @@
       "url": "https://picascience.github.io/cours-analyse/",
       "category": "Dauphine",
       "added": "2026-11-04",
-      "icon": "icons/cours-analyse.svg"
+      "icon": "icons/cours-analyse.jpg"
     },
     {
       "id": "battle-tank",
@@ -692,7 +692,7 @@
       "url": "https://picascience.github.io/demonstration/",
       "category": "Dauphine",
       "added": "2026-11-04",
-      "icon": "icons/demonstration.svg"
+      "icon": "icons/demonstration.jpg"
     },
     {
       "id": "quran",
