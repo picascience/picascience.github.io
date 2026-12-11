@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-07T17:11:05.682Z",
+  "generated": "2026-12-11T18:45:33.779Z",
   "apps": [
     {
       "name": "99 Noms",
@@ -12,7 +12,7 @@
       "category": "Coran",
       "added": "2026-12-07",
       "description": "Un nom d'Allah par jour, son sens, un quiz et un widget pour l'écran du téléphone",
-      "icon": "apps/99-noms/icon.svg",
+      "icon": "apps/99-noms/icon.jpg",
       "id": "99-noms"
     },
     {
@@ -51,7 +51,7 @@
       "category": "Jeux",
       "added": "2026-12-03",
       "description": "Water TD : tower defense contre une vraie crue simulée qui érode le terrain — 5 tours, 10 évolutions, digues, 8 cartes",
-      "icon": "apps/deluge/icon.svg",
+      "icon": "apps/deluge/icon.jpg",
       "id": "deluge"
     },
     {
@@ -64,7 +64,7 @@
       "category": "Jeux",
       "added": "2026-12-02",
       "description": "Quiz de culture générale façon Abyssion : plus ta réponse est rare, plus ton sous-marin coule. Plongée du jour, duel en ligne par code, mode sans fond, skins",
-      "icon": "apps/abysses/icon.svg",
+      "icon": "apps/abysses/icon.jpg",
       "id": "abysses"
     },
     {
@@ -77,7 +77,7 @@
       "category": "Coran",
       "added": "2026-12-02",
       "description": "La vague des 5 prières autour de la Terre en direct : globe 3D et carte, avec le temps accéléré",
-      "icon": "apps/vague-priere/icon.svg",
+      "icon": "apps/vague-priere/icon.jpg",
       "id": "vague-priere"
     },
     {
@@ -300,7 +300,7 @@
       "category": "Jeux",
       "added": "2026-11-21",
       "description": "Commerce sur la route des épices, de Fès à Samarcande : moudaraba, zakat, zéro riba",
-      "icon": "apps/caravane/icon.svg",
+      "icon": "apps/caravane/icon.jpg",
       "id": "caravane"
     },
     {
@@ -365,7 +365,7 @@
       "category": "Jeux",
       "added": "2026-11-18",
       "description": "Un cristal par ligne, colonne et couleur, sans qu'ils se touchent : 200 niveaux, défi du jour, mode infini et guide stratégique illustré",
-      "icon": "apps/cristaux/icon.svg",
+      "icon": "apps/cristaux/icon.jpg",
       "id": "cristaux"
     },
     {
@@ -404,7 +404,7 @@
       "category": "Jeux",
       "added": "2026-11-17",
       "description": "Bâtis une cité-oasis d’eau et de pierre avant que la nuit ne tombe",
-      "icon": "apps/oasis/icon.svg",
+      "icon": "apps/oasis/icon.jpg",
       "id": "oasis"
     },
     {

@@ -1,5 +1,25 @@
 [
   {
+    "id": "icones-mk-apps",
+    "type": "image",
+    "title": "Icônes MK Apps",
+    "date": "2026-12-11",
+    "file": "media/icones-mk-apps.jpg",
+    "width": 2048,
+    "height": 2048,
+    "description": "Les nouvelles icônes de Vague, 99 Noms, Déluge, Abysses, Oasis, Cristaux, Caravane et MK Apps, faites avec Nano Banana 3."
+  },
+  {
+    "id": "karimonaute-studio",
+    "type": "image",
+    "title": "Karimonaute — photo studio",
+    "date": "2026-12-11",
+    "file": "media/karimonaute-studio.jpg",
+    "width": 1752,
+    "height": 2336,
+    "description": "Le porte-clés astronaute ours sur fond blanc, photo produit faite avec Nano Banana 3."
+  },
+  {
     "id": "mille-orbites",
     "type": "image",
     "title": "Mille orbites",
