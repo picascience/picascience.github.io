@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-13T09:38:00.628Z",
+  "generated": "2026-12-13T15:37:50.088Z",
   "apps": [
     {
       "name": "Fortune Mill",
@@ -14,6 +14,19 @@
       "description": "Remake de Fortune Mill : fléchettes, grattage, pachinko, sushis et gacha pour fuir le Moulin",
       "icon": "apps/fortune-mill/icon.svg",
       "id": "fortune-mill"
+    },
+    {
+      "name": "Macro D6",
+      "emoji": "📈",
+      "colors": [
+        "#032b22",
+        "#10b981"
+      ],
+      "category": "Dauphine",
+      "added": "2026-12-13",
+      "description": "Macro Dossier 6 : les taux de croissance, de zéro. Cours, détails, formules, 72 QCM, calculs sans fin, examen blanc",
+      "icon": "apps/macro-croissance/icon.svg",
+      "id": "macro-croissance"
     },
     {
       "name": "99 Noms",

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Macro D6 croissance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a patient tutor the night before a quiz, starting from zero
+   IDEA one series drawn twice: the curve that bends and its log that runs straight
+   PICTURE the live pair of charts, driven by one slider for g
+   COLOUR and TYPE paper white, ink navy, deep blue band, marker yellow, red for traps; Archivo + Source Sans 3 (same family as Macro D1-5)
+   LAYOUT blue band with charts, tab row, one 900px reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#101a36,#e8ecf7);--mut:light-dark(#4a5578,#a9b3cf);--blue:light-dark(#1b3fa8,#2a4fc0);--link:light-dark(#1b3fa8,#9db4ff);--soft:light-dark(#eef2fc,#172040);--line:light-dark(#d5dcef,#2b3658);--yel:#ffd23f;--yelbg:light-dark(#fff6cf,#3a3212);--red:light-dark(#c2261d,#ff8378);--redbg:light-dark(#fdecea,#3b1715);--ok:light-dark(#137a43,#5fd08f);--okbg:light-dark(#e5f6ec,#123222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.top{background:var(--blue);color:#fff;padding:max(clamp(22px,3vw,40px),env(safe-area-inset-top)) max(5vw,16px) clamp(20px,3vw,34px)}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:.4em 0 0;max-width:44em;color:#e3e9ff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.pair h3{font-size:17px}.fig{position:relative;height:200px;margin-top:6px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:12px;font-weight:600}
+.ctl input{flex:1 1 200px;max-width:380px;height:44px;accent-color:var(--yel)}
+.ctl span{font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+nav a.on{background:var(--blue);color:#fff}
+main{max-width:920px;margin:0 auto;padding:28px max(4vw,16px) calc(80px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}main h3{font-size:22px;margin:34px 0 8px}
+p{margin:8px 0}
+.one{font-size:19px;font-weight:600;background:var(--yelbg);padding:14px 18px;border-radius:12px;margin:10px 0 18px}
+.box{background:var(--soft);border-radius:14px;padding:12px 18px;margin:12px 0}
+.trap{background:var(--redbg);border-radius:14px;padding:10px 18px;margin:12px 0}.trap b:first-child{color:var(--red)}
+.f{font-weight:600;font-size:18px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+sub,sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.5}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 5px}
+ul,ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.b.g{background:transparent;color:var(--link)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.q>p:first-child{margin-top:0;font-weight:600;font-size:19px}
+.o{display:block;width:100%;text-align:left;font:16px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;min-height:44px;cursor:pointer}
+.o:hover,.o.sel{border-color:var(--link)}.o.sel{background:var(--soft)}
+.o.good{border-color:var(--ok);background:var(--okbg)}.o.bad{border-color:var(--red);background:var(--redbg)}
+.e{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft)}
+.y{color:var(--ok)}.n{color:var(--red)}
+.num{font:600 18px "Source Sans 3",sans-serif;width:9em;max-width:60%;height:46px;border-radius:10px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);padding:0 12px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.fc{width:100%;min-height:250px;display:grid;place-content:center;text-align:center;background:var(--soft);border:0;border-radius:14px;color:var(--ink);font:inherit;padding:20px;cursor:pointer}
+.fc b{font-size:22px}.fc .k{font-size:20px;margin-top:14px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0;font-size:18px}
+.sm{font-size:15px;color:var(--mut)}
+@media(max-width:600px){.pair{gap:12px}.pair h3{font-size:15px}.fig{height:150px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Les taux de croissance, de zéro</h1>
+<p>Dossier 6. La même série est dessinée deux fois : elle grossit toujours au même taux g. À gauche elle s'envole, à droite son logarithme monte tout droit.</p>
+<div class="pair"><div><h3>y : une exponentielle</h3><div class="fig"><svg id="c1" role="img" aria-label="Courbe exponentielle de y"></svg></div></div><div><h3>log(y) : une droite</h3><div class="fig"><svg id="c2" role="img" aria-label="Droite de log y"></svg></div></div></div>
+<div class="ctl"><label for="g">Taux g</label><input id="g" type="range" min="1" max="10" step="0.5" value="4"><span id="gt"></span></div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section class="view" id="v-cours">
+<h2>Le cours, expliqué simplement</h2>
+<p class="one">Tout le dossier tient en une question : « de combien ça a grandi ? ». On apprend à y répondre sur une période, sur plusieurs, sur un an, et quand on combine deux variables.</p>
+<p>Ton plan : ce cours (15 min), le Quiz (20 min), les Calculs (10 min), un Examen blanc (10 min). Demain matin : Formules, puis « Refaire mes erreurs ».</p>
+
+<h3>1. Les notations : y et t</h3>
+<p>On suit une série <b>y<sub>t</sub></b> : y est ce qu'on mesure (les ventes d'une boulangerie, le PIB), t est la date. Le temps est <b>discret</b> : t = 1, 2, 3… T. La première observation est t = 1, la dernière est t = T.</p>
+<p>La <b>fréquence</b> dit combien de temps passe entre deux dates. Exemple du poly, de 2000 à 2019 <b>inclus</b> (20 ans) :</p>
+<ul><li>annuelle : T = 20</li><li>trimestrielle : T = 20 × 4 = 80 (t = 1 est 2000 T1, t = 80 est 2019 T4)</li><li>mensuelle : T = 20 × 12 = 240</li></ul>
+<p>y peut être en <b>unités monétaires</b> (PIB en euros), en <b>pourcentage</b> (taux de chômage) ou en <b>indice</b> (base 1 ou 100 à une date de référence, comme l'IPC base 2015 = 100).</p>
+
+<h3>2. Taux g et facteur f</h3>
+<p>La boulangerie vend 100, puis 105. La <b>variation absolue</b> est 105 − 100 = 5. Le <b>taux de croissance</b> est la <b>variation relative</b> : 5 / 100 = 0,05 = 5 %. Le <b>facteur de croissance</b> est 105 / 100 = 1,05. On l'appelle aussi « taux de croissance brut ».</p>
+<div class="f">g = <span class="fr"><span>y<sub>VA</sub> − y<sub>VD</sub></span><span>y<sub>VD</sub></span></span> &nbsp; f = <span class="fr"><span>y<sub>VA</sub></span><span>y<sub>VD</sub></span></span> &nbsp; f = 1 + g</div>
+<p class="sm">VA = valeur d'arrivée, VD = valeur de départ.</p>
+<div class="trap"><b>Piège.</b> On divise toujours par le <b>départ</b>. De 100 à 80 : −20 %, donc f = 0,80. De 80 à 100 : +25 %.</div>
+
+<h3>3. Plusieurs périodes : on multiplie les facteurs</h3>
+<p>Les ventes font +10 %, puis −10 %. Retour au départ ? Non : 100 → 110 → 99. Donc 1,10 × 0,90 = 0,99, soit −1 %.</p>
+<div class="f">f<sub>1,T</sub> = f<sub>1,2</sub> × f<sub>2,3</sub> × … × f<sub>T−1,T</sub> &nbsp;&nbsp; et &nbsp;&nbsp; g<sub>1,T</sub> = f<sub>1,T</sub> − 1</div>
+<div class="trap"><b>Piège.</b> De 1 à T, il y a T dates mais seulement <b>T − 1</b> périodes de croissance. C'est pour ça que le produit Π va de t = 1 à T − 1.</div>
+
+<h3>4. L'astuce du logarithme</h3>
+<p>Multiplier est pénible. Le log transforme les multiplications en additions. Et près de 1, log(x) ≈ x − 1. Comme f est proche de 1 quand la croissance est faible :</p>
+<div class="f">log(f) ≈ f − 1 = g &nbsp;&nbsp; donc &nbsp;&nbsp; g ≈ log(y<sub>VA</sub>) − log(y<sub>VD</sub>)</div>
+<p>Conséquence : le taux total est <b>à peu près la somme</b> des taux de chaque période. En divisant par T − 1, le taux moyen est à peu près la moyenne des taux.</p>
+<div class="f">g<sub>1,T</sub> ≈ g<sub>1,2</sub> + g<sub>2,3</sub> + … + g<sub>T−1,T</sub></div>
+<div class="trap"><b>Piège.</b> Ça ne marche que pour <b>g proche de 0</b>. À g = 0 l'erreur est nulle. À g = 10 %, log(1,10) = 0,0953 : on se trompe d'environ 0,5 point. « log » veut dire <b>logarithme népérien</b> (ln). Dans Excel, c'est la fonction <b>LN</b>, pas LOG.</div>
+
+<h3>5. La croissance à taux constant</h3>
+<p>Si y grandit du même g à chaque période, on multiplie par (1 + g) encore et encore :</p>
+<div class="f">y<sub>t</sub> = (1 + g)<sup>t−1</sup> × y<sub>1</sub> &nbsp;&nbsp; et &nbsp;&nbsp; log(y<sub>t</sub>) ≈ (t − 1) × g + log(y<sub>1</sub>)</div>
+<p>C'est le dessin en haut de la page : y est une <b>exponentielle</b>, log(y) est une <b>droite de pente g</b>.</p>
+<p><b>Combien de temps pour multiplier y par λ ?</b></p>
+<div class="f">t − 1 ≈ <span class="fr"><span>log(λ)</span><span>g</span></span></div>
+<p>Pour doubler à 2 % : 0,693 / 0,02 ≈ 34,7 périodes. À 4 % : ≈ 17,3. Si g double, la durée est divisée par 2.</p>
+<div class="trap"><b>Piège.</b> Le <b>taux</b> est constant, mais les <b>hausses en niveau</b> sont de plus en plus grandes : +4 % de 100 font 4, +4 % de 1 000 font 40.</div>
+
+<h3>6. Comparer un trimestre et une année</h3>
+<p>Un trimestre à +1 % contre une année à +3 % : on ne peut pas comparer, car l'année cumule 4 trimestres. Le poly dit que la comparaison serait <b>biaisée en faveur de l'année</b>. Il y a deux solutions.</p>
+<p><b>Annualiser</b> : « et si ce trimestre se répétait 4 fois ? » C'est une <b>projection</b>.</p>
+<div class="f">g<sup>a</sup><sub>t−1,t</sub> = (y<sub>t</sub> / y<sub>t−1</sub>)<sup>4</sup> − 1 ≈ 4 × g<sub>t−1,t</sub></div>
+<p>Avec 1 % : 1,01<sup>4</sup> − 1 = 4,06 %, soit environ 4 %.</p>
+<p><b>Glissement annuel</b> : « de combien a-t-on vraiment grandi depuis le même trimestre de l'an dernier ? » C'est du <b>constaté</b>.</p>
+<div class="f">g<sub>t−4,t</sub> = y<sub>t</sub> / y<sub>t−4</sub> − 1 ≈ somme des 4 derniers taux trimestriels</div>
+<p>En mensuel, on remplace les 4 par des 12. Les deux taux restent <b>trimestriels</b> : ils changent de valeur à chaque trimestre.</p>
+<div class="box"><b>Le glissement annuel : 2 propriétés, 1 inconvénient</b>
+<ol><li><b>Il corrige la saisonnalité</b> : on compare Noël à Noël, l'été à l'été. Utile si la série n'est pas déjà « cvs » (corrigée des variations saisonnières).</li>
+<li><b>Il lisse</b> : les fluctuations se compensent dans la somme. On voit mieux la tendance, mais on perd de l'information.</li>
+<li><b>Inconvénient</b> : on perd des observations au début de la période (les 4 premières en trimestriel).</li></ol></div>
+
+<h3>7. Combiner deux variables</h3>
+<p><b>Addition</b>, y = c + x. Les ventes de pain (80) font +5 %, les gâteaux (20) font +10 %. Total : 5 % × 0,8 + 10 % × 0,2 = <b>6 %</b>. C'est une moyenne pondérée par le poids de chacun <b>à la période précédente</b>. Cette formule est <b>exacte</b>.</p>
+<div class="f">g<sup>y</sup> = g<sup>c</sup> × <span class="fr"><span>c<sub>t−1</sub></span><span>y<sub>t−1</sub></span></span> + g<sup>x</sup> × <span class="fr"><span>x<sub>t−1</sub></span><span>y<sub>t−1</sub></span></span></div>
+<p><b>Division</b>, y = c / x. La dette fait +5 %, le PIB +2 % : le ratio dette / PIB fait environ <b>+3 %</b>.</p>
+<div class="f">g<sup>y</sup> ≈ g<sup>c</sup> − g<sup>x</sup></div>
+<p><b>Multiplication</b>, y = c<sup>α</sup> × x<sup>β</sup> (les fonctions de production).</p>
+<div class="f">g<sup>y</sup> ≈ α × g<sup>c</sup> + β × g<sup>x</sup></div>
+<div class="trap"><b>Piège.</b> Addition : signe <b>=</b>, aucun log. Division et multiplication : signe <b>≈</b>, car on utilise log(1 + g) ≈ g.</div>
+<div class="row"><a href="#quiz"><button class="b" tabindex="-1">Passer au quiz</button></a></div>
+</section>
+
+<section class="view" id="v-fiche">
+<h2>Les petits détails du poly</h2>
+<p class="one">Ce que personne ne retient, donc ce qu'un prof précis peut demander.</p>
+<h3>Notes de bas de page et remarques</h3>
+<ul>
+<li>Le temps peut aussi être une variable <b>continue</b> : t prend alors toutes les valeurs de l'intervalle [0, T].</li>
+<li>Si la période d'observation est infinie, on remplace T par <b>∞</b>.</li>
+<li>En macro, la fréquence est mensuelle, trimestrielle ou annuelle. En <b>finance</b>, elle peut être plus élevée : chaque jour, voire chaque minute.</li>
+<li><b>R et Matlab</b> : la fonction <b>log</b> est le logarithme népérien. <b>Excel</b> : il faut <b>LN</b>, pas LOG.</li>
+<li>L'annualisation est aussi très utilisée en <b>finance</b>, pour comparer les <b>taux d'intérêt et les rendements</b>.</li>
+<li>Saisonnalité : la <b>consommation</b> est plus élevée au <b>T4</b> (Noël) ; le <b>PIB</b> est plus faible au <b>T3</b> (congés d'été).</li>
+<li>g<sub>t−1,t</sub> peut s'écrire simplement <b>g<sub>t</sub></b>.</li>
+<li>« Il n'y a pas de bon ou de mauvais calcul » du taux : chaque méthode a ses avantages et ses inconvénients.</li>
+<li>À quoi sert chaque combinaison : addition → équilibre <b>emplois-ressources</b> ; division → <b>ratios</b> comme dette / PIB ; multiplication → <b>fonctions de production</b>.</li>
+<li>La série des exercices est le <b>PIB réel français</b>, trimestriel, en millions d'euros chaînés de <b>2010</b>, corrigé des variations saisonnières.</li>
+</ul>
+<h3>Annualisé ou glissement annuel ?</h3>
+<table class="stack"><thead><tr><th></th><th>Annualisé</th><th>Glissement annuel</th></tr></thead><tbody>
+<tr><td><b>Question</b></td><td>Annualisé : et si ce trimestre se répétait 4 fois ?</td><td>Glissement : combien depuis le même trimestre de l'an dernier ?</td></tr>
+<tr><td><b>Formule exacte</b></td><td>(y<sub>t</sub> / y<sub>t−1</sub>)<sup>4</sup> − 1</td><td>y<sub>t</sub> / y<sub>t−4</sub> − 1</td></tr>
+<tr><td><b>Approximation</b></td><td>4 × le taux du trimestre</td><td>somme des 4 derniers taux</td></tr>
+<tr><td><b>Information utilisée</b></td><td>1 seul trimestre</td><td>les 4 derniers trimestres</td></tr>
+<tr><td><b>Saisonnalité</b></td><td>non corrigée</td><td>corrigée</td></tr>
+<tr><td><b>Profil</b></td><td>heurté</td><td>lissé</td></tr></tbody></table>
+<h3>Égal ou à peu près égal ?</h3>
+<table class="stack"><thead><tr><th>Exact (=)</th><th>Approché (≈), seulement si g est petit</th></tr></thead><tbody>
+<tr><td>f = 1 + g</td><td>log(f) ≈ g</td></tr>
+<tr><td>f<sub>1,T</sub> = produit des facteurs</td><td>g<sub>1,T</sub> ≈ somme des taux</td></tr>
+<tr><td>y<sub>t</sub> = (1 + g)<sup>t−1</sup> y<sub>1</sub></td><td>t − 1 ≈ log(λ) / g</td></tr>
+<tr><td>g<sup>a</sup> = f<sup>4</sup> − 1</td><td>g<sup>a</sup> ≈ 4g</td></tr>
+<tr><td>Addition : moyenne pondérée</td><td>Division : g<sup>c</sup> − g<sup>x</sup> ; produit : αg<sup>c</sup> + βg<sup>x</sup></td></tr></tbody></table>
+<h3>Questions ouvertes et démonstrations</h3>
+<p>Réponds à voix haute ou sur papier avant d'ouvrir.</p>
+<div id="open"></div>
+</section>
+
+<section class="view" id="v-formules"><h2>Formules à savoir par cœur</h2><p>Dis la formule, puis retourne la carte.</p>
+<button class="fc" id="fc"></button>
+<div class="row"><button class="b g" id="fp">Précédente</button><button class="b" id="fn">Suivante</button></div></section>
+
+<section class="view" id="v-quiz"><h2>Quiz</h2><div id="qz"></div></section>
+
+<section class="view" id="v-calculs"><h2>Calculs sans fin</h2><p>Les nombres changent à chaque fois. Prends une calculatrice. Virgule ou point, les deux marchent.</p><div id="cal"></div></section>
+
+<section class="view" id="v-examen"><h2>Examen blanc</h2><div id="ex"></div></section>
+</main>
+
+<script>
+const Q=[
+["Dans ce cours, le temps t est traité comme une variable…",["discrète, à valeurs entières","continue, sur un intervalle","aléatoire, à valeurs entières","discrète, à valeurs décimales"],0,"t = 1, 2, 3… T. La note 1 signale qu'il peut aussi être continu, sur [0, T]."],
+["La valeur t = T correspond à…",["la dernière date d'observation","la première date d'observation","la date de référence de l'indice","la durée d'une période en mois"],0,"La première est t = 1. Si la période est infinie, on remplace T par ∞."],
+["Données trimestrielles de 2000 à 2019 inclus : T =",["80","76","79","240"],0,"20 années × 4 trimestres. 2019 est inclus, donc 20 ans et pas 19."],
+["Données mensuelles de 2000 à 2019 inclus : T =",["240","228","239","80"],0,"20 × 12."],
+["Données trimestrielles de 2000 à 2019 : t = 80 correspond à…",["2019 T4","2019 T1","2020 T1","2018 T4"],0,"t = 1 est 2000 T1."],
+["Données trimestrielles débutant en 2000 T1 : t = 5 correspond à…",["2001 T1","2000 T4","2001 T2","2005 T1"],0,"Les t = 1 à 4 couvrent l'année 2000."],
+["L'unité de temps désigne…",["la période entre deux valeurs successives de t","la durée totale de la période d'observation","la date de la première valeur de la série","le nombre total d'observations de la série"],0,"Elle correspond à la fréquence d'observation."],
+["Les fréquences les plus courantes en macroéconomie sont…",["mensuelle, trimestrielle, annuelle","quotidienne, mensuelle, annuelle","quotidienne, hebdomadaire, mensuelle","trimestrielle, annuelle, décennale"],0,"Les fréquences très élevées (jour, minute) concernent la finance."],
+["Dans quel domaine la fréquence d'observation peut-elle atteindre la minute ?",["La finance","La comptabilité nationale","La démographie","Le marché du travail"],0,"Note 2 du poly : marchés financiers."],
+["Une série exprimée en indice est…",["normalisée à une date de référence","corrigée des variations saisonnières","exprimée en euros constants de l'année","mesurée en pourcentage du PIB annuel"],0,"La valeur de référence est le plus souvent 1 ou 100."],
+["Exemple du poly pour une série mesurée en pourcentage :",["le taux de chômage","l'indice des prix","le montant du PIB","la dette publique"],0,"PIB en euros = unité monétaire ; IPC base 2015 = indice."],
+["Le taux de croissance g est…",["la variation relative de la variable","la variation absolue de la variable","le rapport arrivée sur départ","la valeur d'arrivée en indice"],0,"Variation absolue divisée par la valeur de départ."],
+["La variation absolue est…",["y arrivée − y départ","y arrivée ÷ y départ","(y arrivée − y départ) ÷ y départ","y départ − y arrivée"],0,"C'est le numérateur du taux de croissance."],
+["Au dénominateur du taux de croissance, on met…",["la valeur de départ","la valeur d'arrivée","la moyenne des deux","la variation absolue"],0,""],
+["Le facteur de croissance est aussi appelé parfois…",["taux de croissance brut","taux de croissance net","taux de croissance annualisé","taux de croissance moyen"],0,""],
+["Relation exacte entre f et g :",["f = 1 + g","f = 1 − g","f = g − 1","f = log(g)"],0,"Donc g = f − 1."],
+["La série passe de 100 à 80. Son facteur de croissance est…",["0,80","−0,20","1,25","−0,80"],0,"g = −20 % et f = 1 − 0,20 = 0,80."],
+["La série passe de 80 à 100. Son taux de croissance est…",["25 %","20 %","80 %","125 %"],0,"20 / 80 = 0,25. On divise par le départ."],
+["Un facteur de croissance égal à 1 signifie que la série…",["est restée stable","a augmenté de 1 %","a doublé","a augmenté de 100 %"],0,"g = f − 1 = 0."],
+["Le facteur de croissance sur toute la période est…",["le produit des facteurs de chaque période","la somme des facteurs de chaque période","la moyenne des facteurs de chaque période","le produit des taux de chaque période"],0,"Relation (13), exacte."],
+["Dans f(1,T) = Π f(t,t+1), le produit va de t = 1 à…",["T − 1","T","T + 1","T − 4"],0,"T dates, donc T − 1 intervalles."],
+["+10 % puis −10 % donnent au total…",["−1 %","0 %","+1 %","−10 %"],0,"1,10 × 0,90 = 0,99."],
+["Deux hausses successives de 20 % donnent exactement…",["44 %","40 %","42 %","24 %"],0,"1,2² = 1,44. L'approximation dirait 40 %."],
+["g(t−1,t) est souvent noté plus simplement…",["g avec l'indice t","f avec l'indice t","g avec l'exposant a","g avec l'indice T"],0,"Pour alléger les notations."],
+["Dans ce cours, « log » désigne…",["le logarithme népérien","le logarithme décimal","le logarithme en base 2","le logarithme en base 100"],0,"Aussi noté ln, avec log(e) = 1."],
+["Dans Excel, pour obtenir le « log » du poly, il faut utiliser…",["LN","LOG","LOG10","EXP"],0,"Dans R et Matlab, la fonction s'appelle log."],
+["L'approximation centrale du cours est…",["log(x) ≈ x − 1 près de 1","log(x) ≈ x + 1 près de 1","log(x) ≈ x − 1 près de 0","log(x) ≈ x près de 1"],0,"x est le facteur de croissance, proche de 1."],
+["L'approximation log(f) ≈ g est bonne quand…",["g est proche de 0","g est proche de 1","f est proche de 0","f est proche de 10"],0,"Donc quand f est proche de 1 : variations de faible amplitude."],
+["Pour g = 10 %, log(f) vaut environ…",["9,5 %","10,5 %","10,0 %","11,0 %"],0,"log(1,10) = 0,0953. Le log est toujours en dessous de g, sauf en g = 0."],
+["L'erreur log(f) − g est nulle quand…",["g = 0 %","g = 1 %","g = 10 %","g = 100 %"],0,"log(1) = 0 : la tangente touche la courbe."],
+["L'approximation du log est obtenue en remplaçant la courbe par…",["sa tangente en 1","sa tangente en 0","sa corde entre 0 et 1","son asymptote verticale"],0,"Approximation affine en a = 1."],
+["La tangente à la fonction F au point a a pour équation…",["y = F(a) + (x − a) F′(a)","y = F(a) − (x − a) F′(a)","y = F′(a) + (x − a) F(a)","y = F(x) + (x − a) F′(x)"],0,"Équation (55)."],
+["La dérivée de log(x) est…",["1 / x","x","log(x) / x","1 / x²"],0,"En a = 1 elle vaut 1, d'où log(x) ≈ x − 1."],
+["La différence log(y arrivée) − log(y départ) est…",["une approximation du taux de croissance","la valeur exacte du taux de croissance","une approximation du facteur de croissance","la valeur exacte du facteur de croissance"],0,"Elle vaut exactement log(f), qui est proche de g."],
+["Le taux de croissance sur toute la période est approximativement…",["la somme des taux de chaque période","le produit des taux de chaque période","la moyenne des taux de chaque période","le dernier taux de la période"],0,"Pour les facteurs c'est le produit (exact), pour les taux c'est la somme (approché)."],
+["Pour obtenir le taux moyen, on divise g(1,T) par…",["T − 1","T","T + 1","4"],0,"C'est le nombre de périodes de croissance."],
+["Série à taux constant : y à la date t vaut…",["(1 + g) puissance (t − 1), fois y₁","(1 + g) puissance t, fois y₁","(1 + g) fois (t − 1), fois y₁","g puissance (t − 1), fois y₁"],0,"À t = 1, la puissance est 0 et on retrouve bien y₁."],
+["À taux constant, la courbe de y en fonction de t est…",["exponentielle","linéaire","logarithmique","horizontale"],0,""],
+["À taux constant, la courbe de log(y) en fonction de t est…",["linéaire, de pente g","linéaire, de pente f","exponentielle, de taux g","horizontale, de niveau g"],0,"log(y_t) ≈ (t − 1) g + log(y₁)."],
+["Sur la droite de log(y), la valeur en t = 1 est…",["log(y₁)","y₁","g","0"],0,"Le terme (t − 1) g est nul en t = 1."],
+["Durée nécessaire pour multiplier y par λ :",["log(λ) / g","λ / g","g / log(λ)","log(g) / λ"],0,"Elle est approchée, et elle mesure t − 1."],
+["À 2 % par an, une variable double en environ…",["35 ans","50 ans","20 ans","70 ans"],0,"0,693 / 0,02 = 34,7. Pas 50 : la croissance se cumule."],
+["Si g passe de 2 % à 4 %, la durée de doublement est…",["divisée par 2","multipliée par 2","divisée par 4","inchangée"],0,"g est au dénominateur de log(λ) / g."],
+["Pour λ = 1, la durée log(λ) / g vaut…",["0","1","1 / g","g"],0,"log(1) = 0 : on y est déjà."],
+["À taux de croissance constant et positif, la variation absolue de y…",["augmente à chaque période","est constante dans le temps","diminue à chaque période","est toujours égale à g"],0,"Le taux est constant, pas la hausse en niveau."],
+["Comparer un taux trimestriel 2024 T1 au taux annuel 2023 est…",["biaisé en faveur de 2023","biaisé en faveur de 2024","correct si la série est cvs","correct si g est proche de 0"],0,"2023 cumule 4 trimestres de croissance, contre 1 seul pour 2024 T1."],
+["Le taux annualisé répond à la question…",["et si ce trimestre se répétait 4 fois ?","combien a-t-on gagné en un an ?","quelle est la moyenne des 4 trimestres ?","quelle est la croissance hors saison ?"],0,"C'est une projection à partir d'un seul trimestre."],
+["Formule exacte du taux trimestriel annualisé :",["f puissance 4, moins 1","4 fois f, moins 1","g puissance 4, plus 1","4 fois g, plus 1"],0,"L'approximation est 4 × g."],
+["Le facteur est mis à la puissance 4 pour tenir compte…",["du cumul de la croissance","des variations saisonnières","de la hausse des prix","de la perte d'observations"],0,"Caractère cumulatif sur les 4 trimestres."],
+["Croissance de 1 % au trimestre : le taux annualisé exact est…",["4,06 %","4,00 %","4,60 %","1,04 %"],0,"1,01⁴ − 1. L'approximation donne 4 %."],
+["Pour annualiser un taux mensuel, on élève f à la puissance…",["12","4","3","30"],0,"C'est le nombre de périodes par an."],
+["L'annualisation est aussi très utilisée en finance pour…",["comparer taux d'intérêt et rendements","corriger les cours de la saisonnalité","calculer la volatilité des actions","convertir les devises entre elles"],0,"Note 4 du poly."],
+["Le taux trimestriel en glissement annuel compare t à…",["t − 4","t − 1","t − 12","t − 3"],0,"Le même trimestre de l'année précédente. En mensuel : t − 12."],
+["Le glissement annuel est approximativement égal à…",["la somme des 4 derniers taux trimestriels","la moyenne des 4 derniers taux trimestriels","4 fois le dernier taux trimestriel","le produit des 4 derniers taux trimestriels"],0,"« 4 fois le dernier », c'est l'annualisé."],
+["Pourquoi le glissement annuel corrige-t-il la saisonnalité ?",["Il compare deux mêmes trimestres","Il supprime le trimestre de Noël","Il multiplie le taux par quatre","Il utilise toujours des séries cvs"],0,"L'effet systématique de la saison est le même en t et en t − 4."],
+["« cvs » signifie…",["corrigé des variations saisonnières","calculé en valeurs saisonnières","corrigé des valeurs statistiques","croissance en variation simple"],0,""],
+["Le PIB est systématiquement plus faible que d'habitude au…",["T3","T1","T2","T4"],0,"À cause des congés d'été."],
+["Les dépenses de consommation sont systématiquement plus élevées au…",["T4","T1","T2","T3"],0,"À cause des fêtes de Noël."],
+["Lisser une série consiste à…",["atténuer ses fluctuations","retirer l'effet des prix","la passer en logarithme","la ramener en base 100"],0,"On voit mieux l'évolution, mais on perd de l'information."],
+["Le coût du lissage est…",["une perte d'information","une hausse de la saisonnalité","un taux non comparable à l'annuel","une erreur due au logarithme"],0,""],
+["Quel est l'inconvénient du glissement annuel cité à part ?",["On perd des observations au début","On perd des observations à la fin","On garde les effets de la saison","On surestime le taux annuel"],0,"Sans y en t − 4, on ne peut pas calculer les 4 premières valeurs."],
+["Le taux en glissement annuel reste « trimestriel » car…",["il change de valeur chaque trimestre","il mesure la croissance d'un trimestre","il est divisé par quatre à la fin","il est publié une fois par an"],0,"Il mesure bien la croissance sur un an."],
+["Addition y = c + x : le taux de croissance de y est…",["une moyenne pondérée des deux taux","la somme simple des deux taux","la différence entre les deux taux","le produit des deux taux"],0,"Relation exacte, sans logarithme."],
+["Dans le cas de l'addition, les poids sont ceux de la période…",["t − 1","t","t + 1","1"],0,"c(t−1) / y(t−1) et x(t−1) / y(t−1)."],
+["Conso : poids 80 %, +5 %. Investissement : poids 20 %, +10 %. Total :",["6 %","7,5 %","15 %","9 %"],0,"0,8 × 5 + 0,2 × 10 = 4 + 2."],
+["Division y = c / x : le taux de croissance de y est environ…",["gᶜ − gˣ","gᶜ + gˣ","gᶜ / gˣ","gˣ − gᶜ"],0,"Le log d'un rapport est une différence."],
+["La dette croît de 3 %, le PIB de 5 %. Le ratio dette / PIB…",["baisse d'environ 2 %","monte d'environ 2 %","monte d'environ 8 %","baisse d'environ 8 %"],0,"3 − 5 = −2."],
+["Produit y = cᵅ × xᵝ : le taux de croissance de y est environ…",["α gᶜ + β gˣ","α gᶜ × β gˣ","α gᶜ − β gˣ","(α + β)(gᶜ + gˣ)"],0,""],
+["Le cas de la multiplication sert surtout à analyser…",["les fonctions de production","les ratios comme dette / PIB","l'équilibre emplois-ressources","les indices de prix"],0,"Division → ratios ; addition → emplois-ressources."],
+["Le cas de l'addition sert surtout à analyser…",["l'équilibre emplois-ressources","les fonctions de production","les ratios comme dette / PIB","les séries saisonnières"],0,""],
+["Laquelle de ces relations est exacte, et non approchée ?",["La pondération pour y = c + x","La différence pour y = c / x","La somme pondérée pour un produit","La somme des taux sur la période"],0,"Les trois autres utilisent log(1 + g) ≈ g."],
+["y = c⁰·³ × x⁰·⁷, c croît de 4 % et x de 2 %. y croît d'environ…",["2,6 %","3,0 %","6,0 %","3,4 %"],0,"0,3 × 4 + 0,7 × 2 = 1,2 + 1,4."]
+];
+const S=s=>`<sub>${s}</sub>`,P=s=>`<sup>${s}</sup>`,F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const CARDS=[
+["Taux de croissance",`g = ${F('y'+S('VA')+' − y'+S('VD'),'y'+S('VD'))}`],
+["Facteur de croissance, et son lien avec g",`f = ${F('y'+S('VA'),'y'+S('VD'))} = 1 + g`],
+["Taux de croissance sur toute la période",`g${S('1,T')} = ${F('y'+S('T'),'y'+S('1'))} − 1 = f${S('1,T')} − 1`],
+["Facteur sur toute la période (exact)",`f${S('1,T')} = Π f${S('t,t+1')}, de t = 1 à T − 1`],
+["Approximation du log",`log(x) ≈ x − 1 près de 1, donc log(f) ≈ g`],
+["Taux de croissance avec les logs",`g ≈ log(y${S('VA')}) − log(y${S('VD')})`],
+["Taux sur toute la période (approché)",`g${S('1,T')} ≈ Σ g${S('t,t+1')}, de t = 1 à T − 1`],
+["Taux de croissance moyen",`${F('1','T − 1')} × g${S('1,T')} ≈ moyenne des taux de chaque période`],
+["y à taux constant",`y${S('t')} = (1 + g)${P('t−1')} × y${S('1')}`],
+["log(y) à taux constant",`log(y${S('t')}) ≈ (t − 1) × g + log(y${S('1')})`],
+["Durée pour multiplier y par λ",`t − 1 ≈ ${F('log(λ)','g')}`],
+["Taux trimestriel annualisé",`(y${S('t')} / y${S('t−1')})${P('4')} − 1 ≈ 4 × g${S('t−1,t')}`],
+["Glissement annuel (trimestriel)",`y${S('t')} / y${S('t−4')} − 1 ≈ somme des 4 derniers taux`],
+["Croissance de y = c + x",`g${P('y')} = g${P('c')} × ${F('c'+S('t−1'),'y'+S('t−1'))} + g${P('x')} × ${F('x'+S('t−1'),'y'+S('t−1'))}`],
+["Croissance de y = c / x",`g${P('y')} ≈ g${P('c')} − g${P('x')}`],
+[`Croissance de y = c${P('α')} × x${P('β')}`,`g${P('y')} ≈ α g${P('c')} + β g${P('x')}`],
+["Tangente à F au point a",`y = F(a) + (x − a) × F′(a)`]
+];
+const OPEN=[
+["Démontrer que log(x) ≈ x − 1 près de 1","On remplace la fonction par sa tangente en a : F(x) ≈ F(a) + (x − a) F′(a). Ici F = log, donc F′(x) = 1/x. En a = 1 : log(1) = 0 et F′(1) = 1. Il reste log(x) ≈ 0 + (x − 1) × 1 = x − 1. Plus x s'éloigne de 1, plus l'approximation est mauvaise."],
+["Démontrer que le facteur total est le produit des facteurs","On part de y<sub>T</sub> / y<sub>1</sub> et on intercale chaque date : (y<sub>T</sub> / y<sub>T−1</sub>) × (y<sub>T−1</sub> / y<sub>T−2</sub>) × … × (y<sub>2</sub> / y<sub>1</sub>). Tous les termes du milieu se simplifient. Chaque rapport est un facteur de croissance."],
+["Pourquoi le taux total est-il à peu près la somme des taux ?","On prend le log du produit des facteurs : log f<sub>1,T</sub> = somme des log f<sub>t,t+1</sub> (exact). Puis on remplace chaque log(f) par g, car log(f) ≈ g. On obtient g<sub>1,T</sub> ≈ somme des g."],
+["Démontrer la formule de la durée log(λ) / g","À taux constant, log(y<sub>t</sub>) ≈ (t − 1) g + log(y<sub>1</sub>). Donc (t − 1) g ≈ log(y<sub>t</sub>) − log(y<sub>1</sub>) = log(y<sub>t</sub> / y<sub>1</sub>) = log(λ). On divise par g."],
+["Pourquoi ne pas comparer un taux trimestriel à un taux annuel ? Quelles solutions ?","Le taux annuel cumule 4 trimestres, le taux trimestriel un seul : la comparaison est biaisée en faveur de l'année. Deux solutions : annualiser le taux trimestriel, ou calculer un glissement annuel."],
+["Citer les propriétés et l'inconvénient du glissement annuel","Il exprime la croissance sur un an, il corrige la saisonnalité (on compare le même trimestre) et il lisse la série. Le lissage supprime de l'information, et on perd les premières observations."],
+["Démontrer la formule de l'addition y = c + x","Variation absolue : Δy = Δc + Δx. On divise par y<sub>t−1</sub>. Puis on multiplie et on divise Δc par c<sub>t−1</sub>, et Δx par x<sub>t−1</sub>. On voit apparaître g<sup>c</sup> × (c<sub>t−1</sub> / y<sub>t−1</sub>) + g<sup>x</sup> × (x<sub>t−1</sub> / y<sub>t−1</sub>)."],
+["Démontrer la formule de la division y = c / x","1 + g<sup>y</sup> = (1 + g<sup>c</sup>) / (1 + g<sup>x</sup>). On prend le log : log(1 + g<sup>y</sup>) = log(1 + g<sup>c</sup>) − log(1 + g<sup>x</sup>). Avec log(1 + g) ≈ g : g<sup>y</sup> ≈ g<sup>c</sup> − g<sup>x</sup>."],
+["Exercice 3 du poly : durées pour λ = 1, 2 et 10 (ma réponse, pas un corrigé du prof)","À g = 2 % : 0 ; 34,7 ; 115,1 périodes. À g = 4 % : 0 ; 17,3 ; 57,6. La durée est bien divisée par 2, ce qui est logique puisque g est au dénominateur."],
+["Exercice 3d du poly, vrai ou faux (ma réponse, pas un corrigé du prof)","i. y croît à taux constant : vrai. ii. La croissance est de plus en plus forte : faux, le taux reste à 4 % (ce sont les hausses en niveau qui grandissent). iii. La croissance est explosive : faux, elle reste à 4 %. iv. La série y est explosive : vrai, elle tend vers l'infini quand t augmente sans limite."]
+];
+{
+const $=s=>document.querySelector(s),KEY='macro-d6:';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=(x,d=1)=>x.toFixed(d).replace('.',',').replace('-','−');
+/* courbes */
+const draw=()=>{const g=+$('#g').value/100,N=50,dbl=Math.log(2)/g;$('#gt').textContent=`${fr(g*100)} % par période : y double en environ ${fr(dbl)} périodes`;
+ [['#c1',t=>Math.pow(1+g,t-1),Math.max(4,Math.pow(1+g,N-1))],['#c2',t=>(t-1)*Math.log(1+g),Math.log(1.1)*(N-1)]].forEach(([id,fn,max])=>{const s=$(id),W=s.clientWidth,H=s.clientHeight;if(!W)return;const X=t=>8+(t-1)/(N-1)*(W-16),Y=v=>H-24-v/max*(H-36);let p='';for(let t=1;t<=N;t++)p+=(t>1?'L':'M')+X(t).toFixed(1)+' '+Y(fn(t)).toFixed(1);
+ s.innerHTML=`<path d="${p}L${X(N)} ${H-24}L8 ${H-24}Z" fill="#fff" fill-opacity=".14"/><path d="M8 ${H-24}H${W-8}" stroke="#fff" stroke-opacity=".6"/><path d="${p}" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="8" y="${H-6}" fill="#fff" font-size="13">t = 1</text><text x="${W-8}" y="${H-6}" fill="#fff" font-size="13" text-anchor="end">t = ${N}</text>`})};
+$('#g').oninput=draw;const ro=new ResizeObserver(draw);ro.observe($('#c1'));draw();
+/* onglets */
+const T=[['cours','Cours'],['fiche','Détails'],['formules','Formules'],['quiz','Quiz'],['calculs','Calculs'],['examen','Examen blanc']];
+$('#nav').innerHTML=T.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('');
+let first=true;const route=()=>{const h=location.hash.slice(1),v=T.some(t=>t[0]===h)?h:'cours';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(!first||h)$('#nav').scrollIntoView();first=false};
+addEventListener('hashchange',route);route();
+$('#open').innerHTML=OPEN.map(o=>`<details><summary>${o[0]}</summary><p>${o[1]}</p></details>`).join('');
+/* cartes */
+let ci=0,fl=false;const card=()=>{$('#fc').innerHTML=`<b>${CARDS[ci][0]}</b>${fl?`<span class="k">${CARDS[ci][1]}</span>`:'<span class="sm">Touche pour voir la formule</span>'}<span class="sm">${ci+1} / ${CARDS.length}</span>`};
+$('#fc').onclick=()=>{fl=!fl;card()};const mv=d=>{ci=(ci+d+CARDS.length)%CARDS.length;fl=false;card()};$('#fn').onclick=()=>mv(1);$('#fp').onclick=()=>mv(-1);card();
+/* quiz */
+const st=get('quiz',{ok:{},ko:{}});let deck=[],pos=0,done=false;
+const left=()=>Q.map((_,i)=>i).filter(i=>!st.ok[i]&&!st.ko[i]);
+const start=m=>{deck=shuf(m==='ko'?Object.keys(st.ko).map(Number):m==='new'?left():Q.map((_,i)=>i));pos=0;quiz()};
+const quiz=()=>{const ok=Object.keys(st.ok).length,ko=Object.keys(st.ko).length;const head=`<div class="meta"><span>Acquises ${ok} / ${Q.length}</span><span>À revoir ${ko}</span></div><div class="bar"><i style="width:${ok/Q.length*100}%"></i></div>`;
+ if(pos>=deck.length){$('#qz').innerHTML=head+`<div class="q"><p>${ko?'Série finie. Reprends tes erreurs maintenant.':ok===Q.length?'Tout est acquis. Passe à l’examen blanc.':'Série finie.'}</p><div class="row">${ko?`<button class="b" data-m="ko">Refaire mes erreurs (${ko})</button>`:''}<button class="b g" data-m="all">Tout refaire</button></div></div>`;return}
+ done=false;const [q,o]=Q[deck[pos]];$('#qz').innerHTML=head+`<div class="q"><p>${q}</p>${shuf([0,1,2,3]).map(k=>`<button class="o" data-k="${k}">${o[k]}</button>`).join('')}<div id="qa" aria-live="polite"></div></div>`+(ko?`<div class="row"><button class="b g" data-m="ko">Refaire mes erreurs (${ko})</button></div>`:'')};
+$('#qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)return start(b.dataset.m);if(b.dataset.n){pos++;return quiz()}if(done)return;done=true;const i=deck[pos],good=b.dataset.k==='0';
+ if(good){st.ok[i]=1;delete st.ko[i]}else{st.ko[i]=1;delete st.ok[i]}set('quiz',st);
+ document.querySelectorAll('#qz .o').forEach(x=>{if(x.dataset.k==='0')x.classList.add('good');else if(x===b)x.classList.add('bad')});
+ $('#qa').innerHTML=`<div class="e"><b class="${good?'y':'n'}">${good?'Juste.':'Faux.'}</b> ${Q[i][3]}</div><div class="row"><button class="b" data-n="1">Suivante</button></div>`;$('#qa button').focus({preventScroll:true})};
+start(left().length?'new':Object.keys(st.ko).length?'ko':'all');
+/* calculs */
+const R=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const GEN=[
+()=>{const a=R(80,400,20),g=R(-20,30,5)||10,b=a*(1+g/100);return{q:`Une série passe de ${a} à ${fr(b,0)===String(b)?b:fr(b,1)}. Quel est son taux de croissance ?`,u:'%',a:g,s:`(${fr(b,1)} − ${a}) / ${a} = ${fr(g/100,2)}, soit ${fr(g,0)} %.`}},
+()=>{const g=R(-30,40,5)||15;return{q:`Le taux de croissance est ${fr(g,0)} %. Quel est le facteur de croissance ?`,u:'',a:1+g/100,t:.003,d:2,s:`f = 1 + g = 1 ${g<0?'−':'+'} ${fr(Math.abs(g)/100,2)} = ${fr(1+g/100,2)}.`}},
+()=>{const a=R(5,30,5),b=R(-20,20,5)||10,x=((1+a/100)*(1+b/100)-1)*100;return{q:`Une série croît de ${a} %, puis de ${fr(b,0)} %. Taux total <b>exact</b> ?`,u:'%',a:x,s:`${fr(1+a/100,2)} × ${fr(1+b/100,2)} = ${fr(1+x/100,4)}, donc ${fr(x,2)} %. On multiplie les facteurs.`}},
+()=>{const g=[R(0,20,5)/10,R(5,25,5)/10,R(-10,10,5)/10,R(0,20,5)/10],x=g.reduce((s,v)=>s+v,0);return{q:`Les 4 derniers taux trimestriels sont ${g.map(v=>fr(v)+' %').join(' ; ')}. Glissement annuel <b>approché</b> ?`,u:'%',a:x,s:`On additionne les 4 taux : ${fr(x)} %.`}},
+()=>{const g=R(5,30,5)/10,x=(Math.pow(1+g/100,4)-1)*100;return{q:`Croissance de ${fr(g)} % sur un trimestre. Taux annualisé <b>exact</b> ?`,u:'%',a:x,t:.03,d:2,h:'à 0,01 près',s:`${fr(1+g/100,3)}⁴ − 1 = ${fr(x,2)} %. L'approximation donnerait 4 × ${fr(g)} = ${fr(4*g)} %.`}},
+()=>{const g=R(2,8)/10,m=Math.random()<.5,n=m?12:4;return{q:`Croissance de ${fr(g)} % sur un ${m?'mois':'trimestre'}. Taux annualisé <b>approché</b> ?`,u:'%',a:n*g,s:`${n} × ${fr(g)} = ${fr(n*g)} %.`}},
+()=>{const y=R(100,200,10),g=R(2,9),b=y*(1+g/100);return{q:`En 2023 T2, y = ${y}. En 2024 T1, y = ${fr(b*.99)}. En 2024 T2, y = ${fr(b)}. Glissement annuel en 2024 T2 ?`,u:'%',a:g,s:`On compare 2024 T2 à 2023 T2 : ${fr(b)} / ${y} − 1 = ${g} %. La valeur de 2024 T1 ne sert à rien.`}},
+()=>{const g=R(1,8),l=[2,3,10][R(0,2)],x=Math.log(l)/(g/100);return{q:`À ${g} % par an, en combien d'années y est-elle multipliée par ${l}, avec la formule du cours ?`,u:'ans',a:x,t:.3,s:`log(${l}) / g = ${fr(Math.log(l),3)} / ${fr(g/100,2)} = ${fr(x)} ans.`}},
+()=>{const w=R(50,90,10),a=R(1,8),b=R(-5,10)||4,x=(w*a+(100-w)*b)/100;return{q:`y = c + x. Au départ, c pèse ${w} % de y. c croît de ${a} % et x de ${fr(b,0)} %. Croissance de y ?`,u:'%',a:x,s:`${fr(w/100,1)} × ${a} + ${fr(1-w/100,1)} × (${fr(b,0)}) = ${fr(x)} %.`}},
+()=>{const a=R(1,9),b=R(1,6);return{q:`La dette croît de ${a} % et le PIB de ${b} %. Croissance <b>approchée</b> du ratio dette / PIB ?`,u:'%',a:a-b,s:`${a} − ${b} = ${fr(a-b,0)} %.`}},
+()=>{const al=R(2,5),a=R(1,8),b=R(1,6),x=(al*a+(10-al)*b)/10;return{q:`y = c<sup>0,${al}</sup> × x<sup>0,${10-al}</sup>. c croît de ${a} %, x de ${b} %. Croissance <b>approchée</b> de y ?`,u:'%',a:x,s:`0,${al} × ${a} + 0,${10-al} × ${b} = ${fr(x)} %.`}},
+()=>{const y=R(2000,2012),n=R(5,12),f=[['trimestrielles',4],['mensuelles',12]][R(0,1)];return{q:`Données ${f[0]} de ${y} à ${y+n-1} inclus. Combien vaut T ?`,u:'',a:n*f[1],d:0,t:.01,s:`${n} années × ${f[1]} = ${n*f[1]}. Les deux années extrêmes comptent.`}}
+];
+const right=(v,c)=>Math.abs(v-c.a)<=(c.t||.06);
+const parse=s=>{s=s.replace(/[−–]/g,'-').replace(',','.').replace(/[^0-9.\-]/g,'');return s===''?NaN:+s};
+const hint=c=>c.h||(c.u==='%'?'à 0,1 près':c.u==='ans'?'à 0,1 près':'');
+let cq,cs={n:0,ok:0},last=-1,cd=false;
+const calc=()=>{let k;do k=R(0,GEN.length-1);while(k===last);last=k;cq=GEN[k]();cd=false;$('#cal').innerHTML=`<div class="meta"><span>Réussis ${cs.ok} / ${cs.n}</span></div><form class="q"><p>${cq.q}</p><div class="row"><input class="num" id="cv" inputmode="text" autocomplete="off" aria-label="Ta réponse"><b>${cq.u}</b><span class="sm">${hint(cq)}</span></div><div class="row"><button class="b">Vérifier</button></div><div id="ca" aria-live="polite"></div></form>`};
+$('#cal').addEventListener('submit',e=>{e.preventDefault();if(cd){calc();$('#cv').focus();return}const v=parse($('#cv').value);if(isNaN(v)){$('#ca').innerHTML='<div class="e">Écris un nombre, par exemple 4,5 ou −2.</div>';return}cd=true;const ok=right(v,cq);cs.n++;if(ok)cs.ok++;$('#ca').innerHTML=`<div class="e"><b class="${ok?'y':'n'}">${ok?'Juste.':'Faux.'}</b> ${cq.s}</div>`;$('#cal button').textContent='Suivant'});calc();
+/* examen */
+let X=null,tm;
+const home=()=>{const b=get('best',null);$('#ex').innerHTML=`<p>15 questions en 10 minutes : 10 QCM et 5 calculs. La correction arrive à la fin, comme en vrai.</p>${b!==null?`<p>Ton meilleur score : <b>${b} / 15</b></p>`:''}<div class="row"><button class="b" data-x="go">Commencer</button></div>`};
+const go=()=>{X={q:shuf(Q.map((_,i)=>i)).slice(0,10),c:shuf(GEN).slice(0,5).map(f=>f()),a:{},end:Date.now()+6e5};
+ $('#ex').innerHTML=`<div class="meta" style="position:sticky;top:62px;background:var(--bg);padding:8px 0"><b id="tm"></b></div>`+X.q.map((i,n)=>`<div class="q" data-q="${n}"><p>${n+1}. ${Q[i][0]}</p>${shuf([0,1,2,3]).map(k=>`<button class="o" data-k="${k}">${Q[i][1][k]}</button>`).join('')}<div class="r"></div></div>`).join('')+X.c.map((c,n)=>`<div class="q" data-c="${n}"><p>${n+11}. ${c.q}</p><div class="row"><input class="num" inputmode="text" autocomplete="off" aria-label="Réponse ${n+11}"><b>${c.u}</b><span class="sm">${hint(c)}</span></div><div class="r"></div></div>`).join('')+`<div class="row" id="xe"><button class="b" data-x="end">Rendre ma copie</button></div>`;
+ clearInterval(tm);const tick=()=>{const s=Math.max(0,Math.round((X.end-Date.now())/1000));$('#tm').textContent=`Temps restant ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s)end()};tm=setInterval(tick,500);tick()};
+const end=()=>{clearInterval(tm);let n=0;X.q.forEach((i,k)=>{const d=$(`#ex [data-q="${k}"]`),ok=X.a[k]==='0';if(ok)n++;else{st.ko[i]=1;delete st.ok[i]}d.querySelectorAll('.o').forEach(o=>{if(o.dataset.k==='0')o.classList.add('good');else if(o.dataset.k===X.a[k])o.classList.add('bad');o.disabled=true});d.querySelector('.r').innerHTML=`<div class="e"><b class="${ok?'y':'n'}">${ok?'Juste.':X.a[k]?'Faux.':'Sans réponse.'}</b> ${Q[i][3]}</div>`});
+ X.c.forEach((c,k)=>{const d=$(`#ex [data-c="${k}"]`),i=d.querySelector('input'),v=parse(i.value),ok=!isNaN(v)&&right(v,c);if(ok)n++;i.disabled=true;d.querySelector('.r').innerHTML=`<div class="e"><b class="${ok?'y':'n'}">${ok?'Juste.':isNaN(v)?'Sans réponse.':'Faux.'}</b> ${c.s}</div>`});
+ set('quiz',st);const b=get('best',0);if(n>=b)set('best',n);$('#tm').textContent=`Ta note : ${n} / 15`;$('#xe').innerHTML='<button class="b" data-x="go">Refaire un examen</button><span>Les QCM ratés sont ajoutés à « Refaire mes erreurs ».</span>';start(Object.keys(st.ko).length?'ko':'all');$('#v-examen').scrollIntoView()};
+$('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x==='go'){go();$('#v-examen').scrollIntoView();return}if(b.dataset.x==='end')return end();const d=b.closest('[data-q]');if(d){X.a[d.dataset.q]=b.dataset.k;d.querySelectorAll('.o').forEach(o=>o.classList.toggle('sel',o===b))}};home();
+}
+</script>
+</body>
+</html>
