@@ -1,0 +1,9 @@
+{
+  "name": "Fortune Mill",
+  "emoji": "🎯",
+  "colors": ["#2a0f05", "#f59e0b"],
+  "category": "Jeux",
+  "added": "2026-12-13",
+  "description": "Remake de Fortune Mill : fléchettes, grattage, pachinko, sushis et gacha pour fuir le Moulin",
+  "icon": "icon.svg"
+}

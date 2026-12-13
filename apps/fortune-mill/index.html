@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1220">
+<title>Moulin Fortune</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="curRow">
+      <canvas id="curIco" width="12" height="12"></canvas>
+      <span id="curVal">0</span>
+      <span id="curRate"></span>
+      <button id="muteBtn" aria-label="Son">SON</button>
+    </div>
+    <div id="guard">
+      <canvas id="guardCv" width="40" height="40"></canvas>
+      <div class="gtxt">
+        <div id="gName"></div>
+        <div class="bar"><i id="gBar"></i></div>
+        <div id="gNeed"></div>
+      </div>
+      <button id="bribe" class="hidden">PAYER</button>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div id="roomUI"></div>
+  </main>
+  <nav id="nav">
+    <button data-p="ups"><span class="dot hidden" id="upDot"></span>AMÉLIORATIONS</button>
+    <button data-p="rooms">SALLES</button>
+    <button data-p="stats">SUCCÈS</button>
+  </nav>
+  <section id="panel" class="hidden">
+    <div class="ph"><b id="pTitle"></b><button id="pClose">FERMER</button></div>
+    <div id="pBody"></div>
+  </section>
+  <div id="toasts"></div>
+  <div id="modal" class="hidden"><div id="mBox"></div></div>
+</div>
+<script src="./core.js"></script>
+<script src="./darts.js"></script>
+<script src="./lotto.js"></script>
+<script src="./pachi.js"></script>
+<script src="./sushi.js"></script>
+<script src="./gacha.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>

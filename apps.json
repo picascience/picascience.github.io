@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-11T19:01:42.969Z",
+  "generated": "2026-12-13T09:38:00.628Z",
   "apps": [
+    {
+      "name": "Fortune Mill",
+      "emoji": "🎯",
+      "colors": [
+        "#2a0f05",
+        "#f59e0b"
+      ],
+      "category": "Jeux",
+      "added": "2026-12-13",
+      "description": "Remake de Fortune Mill : fléchettes, grattage, pachinko, sushis et gacha pour fuir le Moulin",
+      "icon": "apps/fortune-mill/icon.svg",
+      "id": "fortune-mill"
+    },
     {
       "name": "99 Noms",
       "emoji": "✨",
