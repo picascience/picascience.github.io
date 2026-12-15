@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-13T15:37:50.088Z",
+  "generated": "2026-12-15T10:36:17.593Z",
   "apps": [
+    {
+      "name": "Fondant",
+      "emoji": "🍬",
+      "colors": [
+        "#3a0f2a",
+        "#ff5470"
+      ],
+      "category": "Jeux",
+      "added": "2026-12-15",
+      "description": "Puzzle de blocs en sucre : casse une ligne, toute la couleur collée fond. Infini, 72 niveaux, défi du jour",
+      "icon": "apps/fondant/icon.svg",
+      "id": "fondant"
+    },
     {
       "name": "Fortune Mill",
       "emoji": "🎯",

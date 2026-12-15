@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a1020"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fondant</title><link rel="icon" href="./icon.svg">
+<style>
+:root{--a:#4a1a35;--b:#1c0a18;--ac:#ffb03a;--ink:#fff3e6;--mut:#fff3e6a6;--card:#ffffff14;--sat:env(safe-area-inset-top,0px);--sab:max(30px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--b);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;left:16px;right:16px;top:calc(var(--sat) + 8px);pointer-events:none;display:none}
+#hud.on{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#hud .row>*{flex:1}
+#pause{flex:0 0 44px!important;height:44px;border-radius:16px;background:var(--card);pointer-events:auto;display:grid;place-items:center}
+#score{text-align:center;font-size:44px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#rec{flex:0 0 64px!important;text-align:right;font-size:12px;color:var(--mut);line-height:1.25}#rec b{display:block;color:var(--ink);font-size:15px}
+#sub{margin-top:8px;height:30px;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:14px}
+#sub .bar{flex:1;max-width:220px;height:8px;border-radius:9px;background:#0005;overflow:hidden}#sub .bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+#sub .g{display:flex;align-items:center;gap:6px;font-size:17px}#sub .g i{width:20px;height:20px;border-radius:7px;display:block}#sub .ok{opacity:.45}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:calc(var(--sat) + 18px) 20px var(--sab);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scr.on{display:flex;animation:in .28s cubic-bezier(.2,1.3,.4,1)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.ov{background:#12060ee0;justify-content:center}
+.w{width:100%;max-width:400px}
+h1{font-size:68px;font-weight:900;letter-spacing:-3px;line-height:1}
+h1 span{display:inline-block;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) scaleY(1.05)}}
+h2{font-size:32px;font-weight:900;letter-spacing:-.8px}
+p{line-height:1.45}.mut{color:var(--mut);font-size:14px}
+.big{width:100%;padding:20px;border-radius:24px;background:var(--ac);color:#2a1020;font-weight:900;font-size:24px;box-shadow:0 6px 0 #0005;transition:transform .08s}
+.big small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.btn{flex:1;padding:15px 12px;border-radius:20px;background:var(--card);font-weight:800;font-size:16px;text-align:left;transition:transform .08s}
+.btn small{display:block;color:var(--mut);font-weight:600;font-size:13px;margin-top:2px}.c{text-align:center}
+button:active{transform:scale(.95)}
+.gap{display:flex;gap:10px;width:100%;margin-top:10px}
+.card{background:var(--card);border-radius:22px;padding:14px 16px;margin-top:10px;width:100%}
+.mi{padding:8px 0;font-size:14px;font-weight:700}.mi .l{display:flex;justify-content:space-between;gap:8px}.mi .l em{font-style:normal;color:var(--ac);white-space:nowrap}
+.mi .b{height:7px;border-radius:7px;background:#0005;margin-top:6px;overflow:hidden}.mi .b i{display:block;height:100%;background:var(--ac)}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
+#grid button{aspect-ratio:1;border-radius:18px;background:var(--card);font-weight:900;font-size:20px}#grid small{display:block;font-size:11px;letter-spacing:1px;color:var(--ac);height:13px}
+#grid .lock{opacity:.3}#grid .cur{background:var(--ac);color:#2a1020}
+.th{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border-radius:20px;margin-top:9px;font-weight:800;text-align:left;border:2px solid transparent}.th.on{border-color:#fff}
+.th .d{display:flex;gap:3px}.th .d i{width:20px;height:20px;border-radius:7px}.th em{margin-left:auto;font-style:normal;font-size:14px}
+.hd{display:flex;align-items:center;gap:12px}.hd button{width:44px;height:44px;border-radius:16px;background:var(--card);font-size:20px;font-weight:900}.hd em{margin-left:auto;font-style:normal;font-weight:900;color:var(--ac)}
+#fs{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;top:calc(var(--sat) + 8px);transform:translate(-50%,-140px);background:#fff3e6;color:#2a1020;padding:12px 18px;border-radius:18px;font-weight:800;font-size:14px;transition:transform .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none;max-width:88vw;text-align:center;z-index:9}#toast.on{transform:translate(-50%,0)}
+#hint{position:fixed;left:24px;right:24px;text-align:center;font-weight:800;font-size:16px;pointer-events:none;display:none}
+#hap{position:fixed;left:-99px;opacity:0}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="hud"><div class="row"><button id="pause" aria-label="Pause"><svg width="18" height="18"><rect x="2" width="5" height="18" rx="2.5" fill="#fff3e6"/><rect x="11" width="5" height="18" rx="2.5" fill="#fff3e6"/></svg></button><div id="score">0</div><div id="rec"></div></div><div id="sub"></div></div>
+<div id="hint"></div>
+<div class="scr on" id="home"><div class="w" style="margin:auto 0;text-align:center"><h1 id="logo"></h1><p class="mut" style="margin:8px 0 24px">Casse une ligne, toute la couleur collée fond.</p>
+<button class="big" id="play"></button><div class="gap"><button class="btn" id="bl"></button><button class="btn" id="bd"></button></div>
+<div class="card" id="mis" style="text-align:left"></div>
+<div class="gap"><button class="btn c" id="bt">Saveurs</button><button class="btn c" id="bh">Règles</button><button class="btn c" id="bs"></button></div></div></div>
+<div class="scr" id="levels"><div class="w"><div class="hd"><button data-home>‹</button><h2>Parcours</h2><em id="st"></em></div><div id="grid"></div></div></div>
+<div class="scr" id="themes"><div class="w"><div class="hd"><button data-home>‹</button><h2>Saveurs</h2><em id="gr"></em></div><p class="mut" style="margin-top:8px">Les grains se gagnent en jouant et avec les missions.</p><div id="tl"></div></div></div>
+<div class="scr" id="rules"><div class="w"><div class="hd"><button data-home>‹</button><h2>Règles</h2></div>
+<div class="card"><b>Fondre</b><p class="mut">Remplis une ligne ou une colonne. Les cases de même couleur collées à elle (jusqu'à 2 pas) fondent aussi.</p></div>
+<div class="card"><b>Combo</b><p class="mut">Chaque fonte augmente le multiplicateur. Deux coups de suite sans fonte et il retombe.</p></div>
+<div class="card"><b>Poche</b><p class="mut">Glisse une pièce dans la case en pointillés pour la garder de côté ou l'échanger.</p></div>
+<div class="card"><b>Pouvoirs</b><p class="mut">Tu les gagnes, ils ne tombent jamais au hasard. Grosse fonte (12 cases) : bulle, explose autour. 2 lignes d'un coup : éclair, vide ligne et colonne. 3 lignes : prisme, fond toute sa couleur.</p></div>
+<div class="card"><b>Ébullition</b><p class="mut">Jauge pleine : points doublés pendant 8 coups, et un Souffle qui te sauve une fois si tu es bloqué.</p></div>
+<div class="card"><b>Croûtes</b><p class="mut">Elles tombent là où la case clignote. Il faut les toucher deux fois.</p></div></div></div>
+<div class="scr ov" id="pz"><div class="w c"><h2>Pause</h2><p class="mut" style="margin:6px 0 18px">Ta partie est sauvegardée à chaque coup.</p><button class="big" id="res">Reprendre</button><div class="gap"><button class="btn c" id="snd"></button><button class="btn c" id="vib"></button></div><div class="gap"><button class="btn c" id="re">Recommencer</button><button class="btn c" id="qt">Accueil</button></div></div></div>
+<div class="scr ov" id="end"><div class="w c"><h2 id="et"></h2><div id="fs"></div><p id="em" style="font-weight:800;min-height:24px"></p><div class="card" id="ed" style="text-align:left"></div><button class="big" id="ag" style="margin-top:14px"></button><div class="gap"><button class="btn c" id="eh">Accueil</button></div></div></div>
+<div id="toast"></div><label id="hap"><input type="checkbox" switch></label>
+<script src="./engine.js"></script><script src="./levels.js"></script><script src="./game.js"></script>
+</body></html>

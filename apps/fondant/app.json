@@ -1,0 +1,9 @@
+{
+  "name": "Fondant",
+  "emoji": "🍬",
+  "colors": ["#3a0f2a", "#ff5470"],
+  "category": "Jeux",
+  "added": "2026-12-15",
+  "description": "Puzzle de blocs en sucre : casse une ligne, toute la couleur collée fond. Infini, 72 niveaux, défi du jour",
+  "icon": "icon.svg"
+}
