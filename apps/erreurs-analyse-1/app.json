@@ -1,0 +1,9 @@
+{
+  "name": "Err. Analyse",
+  "emoji": "✏️",
+  "colors": ["#3d0a1e", "#e11d62"],
+  "category": "Dauphine",
+  "added": "2026-12-17",
+  "description": "Carnet d'erreurs d'Analyse 1 par chapitre : mes fautes corrigées, test, progrès",
+  "icon": "icon.svg"
+}

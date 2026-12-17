@@ -1,0 +1,556 @@
+{
+ "matiere": "Analyse 1",
+ "maj": "2026-12-17",
+ "reflexes": [
+  "<b>∃ puis ∀ :</b> pour un maximum, le point est fixé avant le « pour tout x ».",
+  "<b>Sur quel ensemble ?</b> Chaque inégalité a son « ∀x ∈ … », et un théorème ne vaut que sur son segment.",
+  "<b>Théorème complet :</b> hypothèses, puis conclusion. « Strictement » pour l'unicité, « entre f(a) et f(b) » pour le TVI.",
+  "<b>Puissance paire :</b> √(t²) = |t| et ln(t²) = 2 ln|t|.",
+  "<b>Relis l'énoncé</b> avant ta première ligne et avant ta conclusion : signe, intervalle, nom de la fonction."
+ ],
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Nombres réels",
+   "note": "Aucune erreur notée : on n'a pas encore fait d'exercices ensemble sur ce chapitre."
+  },
+  {
+   "n": 2,
+   "titre": "Suites de nombres réels"
+  },
+  {
+   "n": 3,
+   "titre": "Limite des fonctions d'une variable réelle"
+  },
+  {
+   "n": 4,
+   "titre": "Continuité des fonctions d'une variable réelle"
+  }
+ ],
+ "erreurs": [
+  {
+   "id": "s-limite-n",
+   "chapitre": 2,
+   "source": "Exo 7.3",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Il reste des n après le passage à la limite",
+   "faux": "lim f<sub>n</sub>(x<sub>n</sub>) = 0 + 2x<sub>n</sub>² + x<sub>n</sub> − 1 = 0",
+   "juste": "2ℓ² + ℓ − 1 = 0",
+   "pourquoi": "Quand n tend vers +∞, x<sub>n</sub> devient ℓ dans tous les termes en même temps. On ne peut pas faire tendre un morceau et laisser n dans les autres. L'inconnue de l'équation est ℓ.",
+   "reflexe": "Après une limite, cherche un n qui traîne : il ne doit plus y en avoir."
+  },
+  {
+   "id": "s-egal-tend",
+   "chapitre": 2,
+   "source": "Exo 7.3 puis quiz",
+   "vue": [
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Écrire « = » à la place de « tend vers »",
+   "faux": "lim (½)<sup>n</sup> = 1/2<sup>n</sup> = 0<br>(1 − 1/n)<sup>n</sup> n'est pas égal à 0 mais à 1/e",
+   "juste": "lim (½)<sup>n</sup> = 0<br>(1 − 1/n)<sup>n</sup> tend vers 1/e",
+   "pourquoi": "1/2<sup>n</sup> ne vaut jamais 0 et (1 − 1/n)<sup>n</sup> ne vaut jamais 1/e. C'est leur limite qui vaut ça.",
+   "reflexe": "« = » se place entre lim(…) et un nombre, jamais entre un terme de la suite et sa limite."
+  },
+  {
+   "id": "s-soit-suite",
+   "chapitre": 2,
+   "source": "Exo 7.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Redéfinir une suite déjà donnée",
+   "faux": "Soit (x<sub>n</sub>) une suite",
+   "juste": "x<sub>n</sub> est le point où f<sub>n</sub> s'annule, donc f<sub>n</sub>(x<sub>n</sub>) = 0 et f<sub>n+1</sub>(x<sub>n+1</sub>) = 0",
+   "pourquoi": "Avec « soit », tu prends une suite quelconque et tu perds tout ce que tu sais d'elle. Or sa définition est justement ce qui débloque la question.",
+   "reflexe": "« Soit » sert à introduire un objet nouveau. Pour un objet de l'énoncé, réécris sa définition."
+  },
+  {
+   "id": "s-racine",
+   "chapitre": 2,
+   "source": "Exo 7.3",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Garder une limite sans passer l'inégalité à la limite",
+   "faux": "La limite est ½ car −1 &lt; 0 &lt; x<sub>n</sub> &lt; ½",
+   "juste": "0 &lt; x<sub>n</sub> &lt; ½ donne à la limite 0 ≤ ℓ ≤ ½, donc ℓ ≠ −1",
+   "pourquoi": "Ton encadrement parle de x<sub>n</sub>, alors que la conclusion porte sur ℓ. Il faut dire qu'on passe à la limite, et les inégalités strictes deviennent larges.",
+   "reflexe": "À la limite, « &lt; » devient « ≤ »."
+  },
+  {
+   "id": "s-quantif-n",
+   "chapitre": 2,
+   "source": "Exo 7.3",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Quantifier sur la suite au lieu de n",
+   "faux": "∀x<sub>n</sub> ∈ ]0, ½[",
+   "juste": "∀n ∈ ℕ*, x<sub>n</sub> ∈ ]0, ½[",
+   "pourquoi": "x<sub>n</sub> est fixé dès que n est choisi. Ce qui varie, c'est n.",
+   "reflexe": "Le « pour tout » porte sur l'indice n."
+  },
+  {
+   "id": "s-n-etoile",
+   "chapitre": 2,
+   "source": "Exo 7.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "ℕ au lieu de ℕ*",
+   "faux": "(x<sub>n</sub>)<sub>n∈ℕ</sub> est croissante",
+   "juste": "(x<sub>n</sub>)<sub>n∈ℕ*</sub> est croissante",
+   "pourquoi": "L'énoncé définit f<sub>n</sub> pour n ≥ 1 : x<sub>0</sub> n'existe pas.",
+   "reflexe": "Recopie l'ensemble d'indices de l'énoncé."
+  },
+  {
+   "id": "l-delta-dans-f",
+   "chapitre": 3,
+   "source": "Définition de la limite",
+   "vue": [
+    "2026-12-03"
+   ],
+   "grave": true,
+   "titre": "Mettre δ à l'intérieur de f",
+   "faux": "∀ε &gt; 0, ∃δ &gt; 0, ∀x ∈ ℝ, |f(x − δ) − L| &lt; ε",
+   "juste": "∀ε &gt; 0, ∃δ &gt; 0, ∀x ∈ ℝ, |x − a| &lt; δ ⇒ |f(x) − L| &lt; ε",
+   "pourquoi": "δ mesure la distance entre x et a, il ne rentre jamais dans f. Il manquait aussi la condition « si x est proche de a », qui est le cœur de la définition.",
+   "reflexe": "δ va avec x et a. ε va avec f(x) et L. Entre les deux, une flèche ⇒.",
+   "contexte": "Tu devais donner la définition de « f(x) tend vers L quand x tend vers a »."
+  },
+  {
+   "id": "l-puissance-paire",
+   "chapitre": 3,
+   "source": "Exo 2 (a) puis (b)",
+   "vue": [
+    "2026-12-08",
+    "2026-12-08"
+   ],
+   "grave": true,
+   "titre": "Oublier la valeur absolue après une puissance paire",
+   "faux": "(x − 2)⁴ &lt; −1/A, donc x − 2 &lt; ⁴√(−1/A)<br>ln((x − 2)²) = 2 ln(x − 2)",
+   "juste": "|x − 2| &lt; ⁴√(−1/A)<br>ln((x − 2)²) = 2 ln|x − 2|",
+   "pourquoi": "Une puissance paire efface le signe. Avec x − 2 = −10, ta première inégalité est vraie alors que (x − 2)⁴ = 10 000. Et avec x = 1, ln(x − 2) n'existe même pas.",
+   "reflexe": "√(t²) = |t| et ln(t²) = 2 ln|t|. Teste avec un nombre négatif."
+  },
+  {
+   "id": "l-lecture-h",
+   "chapitre": 3,
+   "source": "Exo 2 (c)",
+   "vue": [
+    "2026-12-08"
+   ],
+   "grave": true,
+   "titre": "Mal lire l'énoncé : le −1 placé dans l'exposant",
+   "faux": "h(x) lue avec le −1 dans l'exposant de e",
+   "juste": "h(x) = 1 / ( e<sup>−(x−2)²</sup> − 1 )",
+   "pourquoi": "Avec ta lecture, h était toujours positive, donc elle ne pouvait pas tendre vers −∞. Le résultat demandé était impossible : c'était le signal.",
+   "reflexe": "Si ce qu'on te demande semble impossible, relis l'énoncé avant de continuer.",
+   "question": "Comment savoir que tu avais mal lu ?",
+   "contexte": "On demande de montrer que h(x) tend vers −∞ quand x tend vers 2."
+  },
+  {
+   "id": "l-nom-fonction",
+   "chapitre": 3,
+   "source": "Exo 2 (b)",
+   "vue": [
+    "2026-12-08"
+   ],
+   "grave": false,
+   "titre": "Écrire f alors que la question parle de g",
+   "faux": "f(x)",
+   "juste": "g(x)",
+   "pourquoi": "Dans la question (b), la fonction s'appelle g.",
+   "reflexe": "Vérifie le nom de la fonction à chaque nouvelle question."
+  },
+  {
+   "id": "c-ordre-quantif",
+   "chapitre": 4,
+   "source": "Exo 13.1",
+   "vue": [
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Inverser ∃ et ∀ pour un maximum",
+   "faux": "∀x ∈ ℝ⁺, ∃x<sub>0</sub> ∈ ℝ⁺, f(x) ≤ f(x<sub>0</sub>)",
+   "juste": "∃x<sub>0</sub> ∈ ℝ⁺, ∀x ∈ ℝ⁺, f(x) ≤ f(x<sub>0</sub>)",
+   "pourquoi": "Un maximum, c'est le même x<sub>0</sub> pour tous les x. Dans l'autre ordre, x<sub>0</sub> peut changer avec x : il suffit de prendre x<sub>0</sub> = x, donc la phrase est vraie pour toutes les fonctions.",
+   "reflexe": "L'objet fixé d'abord, « pour tout » ensuite.",
+   "contexte": "Tu voulais conclure : « f admet un maximum »."
+  },
+  {
+   "id": "c-tba-trop-loin",
+   "chapitre": 4,
+   "source": "Exo 13.1 puis 13.2",
+   "vue": [
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Faire dire au TBA plus que ce qu'il dit",
+   "faux": "D'après le TBA, ∃x<sub>0</sub> ∈ [0, A] tel que ∀x ∈ ℝ⁺, f(x) ≤ f(x<sub>0</sub>)",
+   "juste": "D'après le TBA, ∃x<sub>0</sub> ∈ [0, A] tel que ∀x ∈ [0, A], f(x) ≤ f(x<sub>0</sub>).<br>Si x ≥ A, f(x) &lt; f(c) ≤ f(x<sub>0</sub>) car c ∈ [0, A].<br>Donc ∀x ∈ ℝ⁺, f(x) ≤ f(x<sub>0</sub>).",
+   "pourquoi": "Le TBA ne parle que du segment. Le résultat sur ℝ⁺ est ce qu'on doit démontrer. Écrire « car f(x<sub>0</sub>) est un max global » pour le justifier tourne en rond.",
+   "reflexe": "Après un théorème, vérifie que l'ensemble est bien celui du théorème."
+  },
+  {
+   "id": "c-tba-enonce",
+   "chapitre": 4,
+   "source": "Exo 13 puis quiz",
+   "vue": [
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Énoncé du TBA incomplet",
+   "faux": "Il faut a &lt; b et f continue sur l'intervalle ab. C'est tout.",
+   "juste": "Si f est continue sur un segment [a, b], alors f est bornée et atteint son minimum et son maximum sur [a, b].",
+   "pourquoi": "Il manquait que l'intervalle est fermé et borné, et surtout la conclusion. Sur ℝ⁺, le théorème ne s'applique pas directement.",
+   "reflexe": "Un théorème, c'est des hypothèses et une conclusion. Récite toujours les deux.",
+   "question": "Que manque-t-il ?"
+  },
+  {
+   "id": "c-tvi-entre",
+   "chapitre": 4,
+   "source": "Exo 6 puis quiz",
+   "vue": [
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "TVI : « dans l'ensemble d'arrivée » au lieu de « entre f(a) et f(b) »",
+   "faux": "Il faut que l'élément cherché appartienne à l'intervalle d'arrivée",
+   "juste": "La valeur cherchée doit être entre f(a) et f(b). Pour 0 : f(a) × f(b) ≤ 0.",
+   "pourquoi": "x² + 1 sur [−1, 1] a ℝ comme ensemble d'arrivée, qui contient 0, et pourtant elle ne s'annule pas. Ce sont les valeurs aux deux bouts qui comptent.",
+   "reflexe": "TVI : continue, et valeur entre f(a) et f(b)."
+  },
+  {
+   "id": "c-tvi-monotonie",
+   "chapitre": 4,
+   "source": "Exo 6",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Croire que le TVI demande la monotonie",
+   "faux": "Hypothèses du TVI : monotonie et continuité",
+   "juste": "Continuité, et 0 compris entre h(a) et h(b)",
+   "pourquoi": "La monotonie ne sert pas à l'existence. x³ − x sur [−2, 2] n'est pas monotone et s'annule trois fois.",
+   "reflexe": "Continuité → il existe. Stricte monotonie → unique."
+  },
+  {
+   "id": "c-stricte",
+   "chapitre": 4,
+   "source": "Quiz",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Oublier « stricte » pour l'unicité",
+   "faux": "Pour obtenir l'unicité, il faut la monotonie",
+   "juste": "Pour l'unicité, il faut la <b>stricte</b> monotonie",
+   "pourquoi": "La fonction constante égale à 0 est monotone, et elle s'annule partout.",
+   "reflexe": "Unicité = strictement."
+  },
+  {
+   "id": "c-domaine-inegalite",
+   "chapitre": 4,
+   "source": "Exo 13.1",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Une inégalité sans dire pour quels x",
+   "faux": "On pose ε = f(0)/2. f(x) &lt; f(0)",
+   "juste": "∀x ≥ A, f(x) &lt; f(0)",
+   "pourquoi": "Sans précision, la phrase est fausse : en x = 0, elle donne f(0) &lt; f(0).",
+   "reflexe": "Chaque inégalité en x a son « pour tout x dans… »."
+  },
+  {
+   "id": "c-un-point-max",
+   "chapitre": 4,
+   "source": "Exo 13.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Prendre un point positif pour le maximum",
+   "faux": "∃c tel que f(c) &gt; 0, donc ∀x ∈ ℝ⁺, f(x) ≤ f(c)",
+   "juste": "c est juste un point où f est positive. Le maximum est donné par le TBA sur [0, A], et f(c) sert à choisir ε = f(c)/2.",
+   "pourquoi": "Sur une bosse de hauteur 5, c peut être sur la pente, à hauteur 1.",
+   "reflexe": "« Il existe c » ne donne que la propriété écrite, rien de plus."
+  },
+  {
+   "id": "c-mauvais-point",
+   "chapitre": 4,
+   "source": "Exo 13.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Utiliser A à la place de 0",
+   "faux": "f(A) est le max car f(A) ≥ 0 et f(A) ≤ 0",
+   "juste": "f(0) est le max car f(0) ≥ 0 (énoncé) et f(0) ≤ 0, donc f(0) = 0 ≥ f(x)",
+   "pourquoi": "L'énoncé donne f(0) ≥ 0. Il ne dit rien de f(A).",
+   "reflexe": "Pour chaque affirmation, retrouve la ligne de l'énoncé d'où elle vient.",
+   "contexte": "Cas où f(x) ≤ 0 pour tout x, avec f(0) ≥ 0."
+  },
+  {
+   "id": "c-existe-epsilon",
+   "chapitre": 4,
+   "source": "Exo 13.1",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "« Il existe un ε » au lieu de « pour tout ε »",
+   "faux": "Il existe un ε tel que, pour x très grand, |f(x) − 0| est inférieur à ε",
+   "juste": "Pour tout ε &gt; 0, il existe A tel que ∀x ≥ A, |f(x)| ≤ ε. Je choisis ε = f(0)/2.",
+   "pourquoi": "La limite est vraie pour tous les ε : c'est pour ça que tu as le droit de choisir celui qui t'arrange. Ce qui existe, c'est A.",
+   "reflexe": "ε : je le choisis. A : on me le donne."
+  },
+  {
+   "id": "c-majoree-limite",
+   "chapitre": 4,
+   "source": "Exo 13.1",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Confondre « tend vers 0 » et « est majorée »",
+   "faux": "f → 0 : ∃A ∈ ℝ, ∀x ∈ ℝ⁺, f(x) &lt; A",
+   "juste": "∀ε &gt; 0, ∃A ∈ ℝ⁺, ∀x ≥ A, |f(x)| ≤ ε",
+   "pourquoi": "Ta ligne dit que f est majorée par A. Dans la limite, A est un seuil sur x, pas sur f(x).",
+   "reflexe": "Le seuil A se compare à x, ε se compare à f(x)."
+  },
+  {
+   "id": "c-sans-preuve",
+   "chapitre": 4,
+   "source": "Exo 13.4",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Affirmer sans prouver",
+   "faux": "Mais g n'a pas de max",
+   "juste": "g est strictement croissante, donc ∀x<sub>0</sub> ∈ ℝ⁺, g(x<sub>0</sub> + 1) &gt; g(x<sub>0</sub>) : aucun x<sub>0</sub> n'est un maximum.",
+   "pourquoi": "Le contre-exemple était bon, mais c'est la preuve qui rapporte les points.",
+   "reflexe": "Un contre-exemple = vérifier les hypothèses + prouver que la conclusion est fausse.",
+   "contexte": "g(x) = −1/(x + 1) sur ℝ⁺.",
+   "question": "Que manque-t-il ?"
+  },
+  {
+   "id": "c-mauvais-intervalle",
+   "chapitre": 4,
+   "source": "Exo 7.1",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Conclure sur le mauvais intervalle",
+   "faux": "D'après le TVI, ∃! x<sub>n</sub> ∈ [0, 1] tel que f<sub>n</sub>(x<sub>n</sub>) = 0",
+   "juste": "∃! x<sub>n</sub> ∈ ]0, ½[ tel que f<sub>n</sub>(x<sub>n</sub>) = 0",
+   "pourquoi": "L'énoncé demandait ]0, ½[ et tu avais tout calculé en 0 et ½. Les bords sont exclus car f<sub>n</sub>(0) = −1 et f<sub>n</sub>(½) = 1/2<sup>n</sup> ne sont pas nuls.",
+   "reflexe": "Relis la question juste avant d'écrire la conclusion."
+  },
+  {
+   "id": "c-signe",
+   "chapitre": 4,
+   "source": "Exo 6.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Erreur de signe en changeant de côté",
+   "faux": "x<sub>0</sub>¹² − x<sub>0</sub>¹¹ − 1 = 0, donc x<sub>0</sub>¹² = x<sub>0</sub>¹¹ − 1",
+   "juste": "x<sub>0</sub>¹² = x<sub>0</sub>¹¹ + 1",
+   "pourquoi": "Le −1 change de signe quand il passe de l'autre côté.",
+   "reflexe": "La dernière ligne doit être exactement l'équation de l'énoncé."
+  },
+  {
+   "id": "c-recopie",
+   "chapitre": 4,
+   "source": "Exo 6.1",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Mal recopier l'hypothèse",
+   "faux": "Soit (f(a) − g(a))(f(b) − g(b)) = 0",
+   "juste": "(f(a) − g(a))(f(b) − g(b)) ≤ 0",
+   "pourquoi": "L'énoncé dit ≤ 0. Avec = 0, tu ne traites qu'un cas particulier.",
+   "reflexe": "Compare ta première ligne à l'énoncé, symbole par symbole."
+  },
+  {
+   "id": "c-dapres-tvi",
+   "chapitre": 4,
+   "source": "Exo 6.1",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Attribuer une hypothèse au théorème",
+   "faux": "D'après le TVI, h(a) × h(b) ≤ 0",
+   "juste": "h(a) × h(b) ≤ 0 d'après l'énoncé. Donc, d'après le TVI, ∃x<sub>0</sub> ∈ [a, b] tel que h(x<sub>0</sub>) = 0.",
+   "pourquoi": "Le signe vient de l'énoncé. Le TVI donne l'existence de x<sub>0</sub>.",
+   "reflexe": "« D'après le théorème » se place devant sa conclusion."
+  },
+  {
+   "id": "c-non-definie",
+   "chapitre": 4,
+   "source": "Exo 13.3",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": true,
+   "titre": "Oublier de définir la fonction partout",
+   "faux": "On prend la fonction 1/x. Elle n'est pas continue en 0.",
+   "juste": "f(0) = 0 et f(x) = 1/x si x &gt; 0",
+   "pourquoi": "1/x n'existe pas en 0, alors que f doit être définie sur tout ℝ⁺, avec f(0) ≥ 0. L'idée était très bonne, il manquait une valeur en 0.",
+   "reflexe": "Pour un contre-exemple, donne la valeur en chaque point de l'ensemble.",
+   "contexte": "On cherche f définie sur ℝ⁺, non continue, avec f(0) ≥ 0, sans maximum."
+  },
+  {
+   "id": "c-inutile",
+   "chapitre": 4,
+   "source": "Exos 6.1, 7.2 et 13.1",
+   "vue": [
+    "2026-12-17",
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Garder des lignes qui ne servent pas",
+   "faux": "f continue, f(A) &lt; f(0)",
+   "juste": "(rien : la ligne n'est jamais utilisée)",
+   "pourquoi": "Même vraies, ces lignes font douter le correcteur et te font perdre le fil.",
+   "reflexe": "À la fin, barre chaque ligne dont tu ne te sers pas plus bas.",
+   "question": "Cette ligne sert-elle ?"
+  },
+  {
+   "id": "c-max-unique",
+   "chapitre": 4,
+   "source": "Quiz",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Croire que le point du maximum est unique",
+   "faux": "Il existe un seul grand x<sub>0</sub>",
+   "juste": "Il existe au moins un x<sub>0</sub>",
+   "pourquoi": "La valeur du maximum est unique, mais elle peut être atteinte en plusieurs points. Pour la fonction nulle, c'est partout.",
+   "reflexe": "« ∃ » veut dire au moins un. « Un seul » s'écrit ∃!."
+  },
+  {
+   "id": "c-large-strict",
+   "chapitre": 4,
+   "source": "Exo 7.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Écrire &gt; 0 au lieu de ≥ 0",
+   "faux": "x<sup>n</sup> &gt; 0 sur [0, 1]",
+   "juste": "x<sup>n</sup> ≥ 0 sur [0, 1]",
+   "pourquoi": "En x = 0, x<sup>n</sup> vaut 0.",
+   "reflexe": "Avant un « strictement », teste les bords."
+  },
+  {
+   "id": "c-depart",
+   "chapitre": 4,
+   "source": "Exo 7.2",
+   "vue": [
+    "2026-12-17"
+   ],
+   "grave": false,
+   "titre": "Mauvais ensemble de départ, argument oublié",
+   "faux": "g : ℝ → ℝ, x ↦ f<sub>n</sub>(x) − f<sub>n+1</sub>(x)<br>f<sub>n</sub>(x) ≥ f<sub>n+1</sub>",
+   "juste": "g : [0, 1] → ℝ<br>f<sub>n</sub>(x) ≥ f<sub>n+1</sub>(x)",
+   "pourquoi": "f<sub>n</sub> n'est définie que sur [0, 1], donc g aussi. Et on compare deux nombres, pas un nombre et une fonction.",
+   "reflexe": "f est une fonction, f(x) est un nombre."
+  }
+ ],
+ "progres": [
+  {
+   "date": "2026-12-17",
+   "source": "Exo 13.3",
+   "avant": "Pour le TVI, tu as commencé la séance en demandant un indice.",
+   "apres": "Tu as trouvé seul un contre-exemple différent de celui que je te soufflais : 1/x."
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Exo 13.2",
+   "avant": "Tu pensais que n'importe quel point positif pouvait être le maximum.",
+   "apres": "Avec un plan en 6 lignes, tu as bien mené le raisonnement par l'absurde qui montre que c ∈ [0, A]."
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Quiz",
+   "avant": "Le piège « x<sub>n</sub> &lt; 1 donc x<sub>n</sub><sup>n</sup> → 0 » était resté sans réponse.",
+   "apres": "Une heure après, tu l'as démonté de mémoire avec (1 − 1/n)<sup>n</sup>."
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Quiz",
+   "avant": "Tu inversais ∃ et ∀ dans la 13.1.",
+   "apres": "Tu sais expliquer la différence avec tes mots. Il reste à l'écrire du premier coup."
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Exo 7.2",
+   "avant": "Pour montrer que la suite est croissante, il t'a fallu le plan.",
+   "apres": "La convergence (croissante et majorée par ½), tu l'as trouvée sans indice."
+  },
+  {
+   "date": "2026-12-17",
+   "source": "Exo 6.2",
+   "avant": "Exo 6.1 fait en suivant un plan en 4 lignes.",
+   "apres": "Exo 6.2 rédigé seul, avec le bon choix de 1 et 2."
+  },
+  {
+   "date": "2026-12-08",
+   "source": "Exo 2",
+   "avant": "Tu disais ne rien comprendre au chapitre sur les limites.",
+   "apres": "Tu as trouvé seul l'idée de la définition d'une limite égale à −∞, puis δ = ⁴√(−1/A) et δ = e<sup>A/2</sup>."
+  },
+  {
+   "date": "2026-12-03",
+   "source": "Définition de la limite",
+   "avant": "Tu mettais δ dans f.",
+   "apres": "Au deuxième essai, la définition complète était juste."
+  }
+ ],
+ "a_reprendre": [
+  {
+   "quoi": "Réécrire de mémoire les énoncés complets du TVI et du TBA, hypothèses et conclusion.",
+   "quand": "Vendredi 18 décembre"
+  },
+  {
+   "quoi": "Refaire l'exo 13.1 seul, sur feuille blanche.",
+   "quand": "Dimanche 20 décembre, puis jeudi 24"
+  },
+  {
+   "quoi": "Exo 2 (a) et (b) sur les limites : rédiger la preuve dans le bon sens, de δ vers f(x) &lt; A. Tu avais le brouillon, pas la rédaction.",
+   "quand": "Resté ouvert le 8 décembre"
+  },
+  {
+   "quoi": "Exo 2 (c) : trouver le signe de e<sup>−(x−2)²</sup> − 1, puis δ.",
+   "quand": "Resté ouvert le 8 décembre"
+  },
+  {
+   "quoi": "Exo 1 (a) : factoriser |−x³ + 1| par |x − 1|, majorer le reste, choisir δ.",
+   "quand": "Resté ouvert le 3 décembre"
+  }
+ ]
+}
