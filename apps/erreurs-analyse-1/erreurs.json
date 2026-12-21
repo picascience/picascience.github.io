@@ -1,18 +1,17 @@
 {
  "matiere": "Analyse 1",
- "maj": "2026-12-17",
+ "maj": "2026-12-21",
  "reflexes": [
   "<b>∃ puis ∀ :</b> pour un maximum, le point est fixé avant le « pour tout x ».",
-  "<b>Sur quel ensemble ?</b> Chaque inégalité a son « ∀x ∈ … », et un théorème ne vaut que sur son segment.",
-  "<b>Théorème complet :</b> hypothèses, puis conclusion. « Strictement » pour l'unicité, « entre f(a) et f(b) » pour le TVI.",
-  "<b>Puissance paire :</b> √(t²) = |t| et ln(t²) = 2 ln|t|.",
+  "<b>Sur quel ensemble ?</b> Chaque inégalité a son « ∀x ∈ … », et chaque élément construit doit être dans l'ensemble.",
+  "<b>Théorème complet :</b> hypothèses exactes, puis conclusion. Archimède : a &gt; 0 suffit. TVI : « entre f(a) et f(b) ».",
+  "<b>Sup en 2 étapes :</b> majorant, puis ε. Au brouillon on remonte, sur la copie on redescend.",
   "<b>Relis l'énoncé</b> avant ta première ligne et avant ta conclusion : signe, intervalle, nom de la fonction."
  ],
  "chapitres": [
   {
    "n": 1,
-   "titre": "Nombres réels",
-   "note": "Aucune erreur notée : on n'a pas encore fait d'exercices ensemble sur ce chapitre."
+   "titre": "Nombres réels"
   },
   {
    "n": 2,
@@ -28,6 +27,113 @@
   }
  ],
  "erreurs": [
+  {
+   "id": "r-archimede",
+   "chapitre": 1,
+   "source": "sup C, sup E, inf D",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Mal énoncer Archimède",
+   "faux": "Il existe un couple (a, b)…<br>Pour tous a, b avec 0 &lt; a &lt; b, il existe n tel que na &gt; b",
+   "juste": "∀a &gt; 0, ∀b ∈ ℝ, ∃n ∈ ℕ*, na &gt; b",
+   "pourquoi": "La seule condition est a &gt; 0. Avec « a &lt; b », la preuve de sup E = 2 casse : pour ε = 1, a = 1 et b = 1/ε − 1 = 0.",
+   "reflexe": "Archimède : a &gt; 0, et b est n'importe quel réel."
+  },
+  {
+   "id": "r-etape-majorant",
+   "chapitre": 1,
+   "source": "sup C",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Oublier de montrer que S est un majorant",
+   "faux": "Soit S la borne supérieure de C. Pour tout x ∈ C, x &lt; S.",
+   "juste": "Soit x ∈ C. Il existe n ∈ ℕ* tel que x = 1 − 1/n. Or 1/n &gt; 0, donc x ≤ 1 : 1 est un majorant de C.",
+   "pourquoi": "Sans cette étape, la partie avec ε marcherait aussi pour ½, qui n'est pas le sup. Et partir de « S est la borne sup » ne dit rien sur 1.",
+   "reflexe": "sup = 2 étapes : majorant, puis ε.",
+   "contexte": "Montrer que sup C = 1, avec C = { 1 − 1/n, n ∈ ℕ* }."
+  },
+  {
+   "id": "r-part-conclusion",
+   "chapitre": 1,
+   "source": "sup C puis sup E",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Partir de ce qu'il faut démontrer",
+   "faux": "On a donc 1 − ε &lt; 1 − 1/n, ce qui équivaut à n &gt; 1/ε",
+   "juste": "Soit ε &gt; 0. On cherche n tel que 1 − ε &lt; 1 − 1/n. D'après Archimède, il existe n tel que nε &gt; 1, donc 1/n &lt; ε, donc 1 − 1/n &gt; 1 − ε.",
+   "pourquoi": "« On a donc » affirme ce que tu cherches. Tes calculs étaient bons, mais c'était le brouillon.",
+   "reflexe": "Au brouillon on remonte, sur la copie on redescend."
+  },
+  {
+   "id": "r-hors-ensemble",
+   "chapitre": 1,
+   "source": "[0, 1[",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Construire un élément sans vérifier qu'il est dans l'ensemble",
+   "faux": "Soit M &lt; 1. On pose m<sub>0</sub> = (1 + M)/2 : m<sub>0</sub> &gt; M, donc M n'est pas un majorant.",
+   "juste": "Si M &lt; 0 : ½ ∈ [0, 1[ et ½ &gt; M.<br>Si 0 ≤ M &lt; 1 : m<sub>0</sub> = (1 + M)/2 ∈ [0, 1[ et m<sub>0</sub> &gt; M.",
+   "pourquoi": "Avec M = −3, m<sub>0</sub> = −1, qui n'est pas dans [0, 1[. Il faut un x plus grand que M et qui soit dans A.",
+   "reflexe": "Dès que je construis un élément, je vérifie qu'il est dans l'ensemble.",
+   "contexte": "Montrer qu'aucun M &lt; 1 n'est un majorant de [0, 1[."
+  },
+  {
+   "id": "r-majorant-def",
+   "chapitre": 1,
+   "source": "Définition du majorant",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Confondre « M est un majorant » et « A est majoré »",
+   "faux": "M est un majorant de A : il existe M ∈ ℝ tel que ∀x ∈ A, M ≥ x",
+   "juste": "M ∈ ℝ est un majorant de A si ∀x ∈ A, x ≤ M",
+   "pourquoi": "« Il existe M » est la définition de « A est majoré ». Quand on parle de M, il est déjà donné.",
+   "reflexe": "M est donné : pas de « il existe M »."
+  },
+  {
+   "id": "r-max-min-sans-preuve",
+   "chapitre": 1,
+   "source": "sup E",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Donner le max et le min sans justifier",
+   "faux": "E n'a pas de max et son min est 1.",
+   "juste": "∀x ∈ E, x &lt; 2 = sup E, donc 2 ∉ E : pas de max.<br>2n + 1 ≥ n + 1, donc x ≥ 1, et 1 ∈ E pour n = 0 : min E = 1.",
+   "pourquoi": "Si un max existe, il est égal au sup. Il suffit donc de regarder si le sup est dans l'ensemble.",
+   "reflexe": "Sup trouvé, puis je regarde s'il est dans l'ensemble.",
+   "contexte": "E = { (2n + 1)/(n + 1), n ∈ ℕ }.",
+   "question": "Que manque-t-il ?"
+  },
+  {
+   "id": "r-calcul-n1",
+   "chapitre": 1,
+   "source": "sup E",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Se tromper en remplaçant n par n + 1",
+   "faux": "n<sub>1</sub> = n<sub>0</sub> + 1, donc n<sub>1</sub> + 1 = n<sub>0</sub> + 3",
+   "juste": "n<sub>1</sub> + 1 = n<sub>0</sub> + 2",
+   "pourquoi": "(n<sub>0</sub> + 1) + 1 = n<sub>0</sub> + 2.",
+   "reflexe": "Remplace n par (n + 1) avec des parenthèses."
+  },
   {
    "id": "s-limite-n",
    "chapitre": 2,
@@ -483,6 +589,24 @@
  ],
  "progres": [
   {
+   "date": "2026-12-21",
+   "source": "sup C puis sup E",
+   "avant": "Pour sup C = 1, il a fallu te montrer la rédaction de l'étape « majorant ».",
+   "apres": "Juste après, tu as trouvé et démontré seul que sup E = 2."
+  },
+  {
+   "date": "2026-12-21",
+   "source": "Quiz",
+   "avant": "Ta définition du majorant avait un « il existe » de trop.",
+   "apres": "Tu as démontré seul que A ⊂ B donne sup A ≤ sup B, avec « le plus petit des majorants »."
+  },
+  {
+   "date": "2026-12-21",
+   "source": "[0, 1[",
+   "avant": "Tu disais « il existe un delta » sans le donner.",
+   "apres": "Tu as construit δ = (1 − x<sub>0</sub>)/2, puis séparé les cas M &lt; 0 et 0 ≤ M &lt; 1."
+  },
+  {
    "date": "2026-12-17",
    "source": "Exo 13.3",
    "avant": "Pour le TVI, tu as commencé la séance en demandant un indice.",
@@ -532,6 +656,14 @@
   }
  ],
  "a_reprendre": [
+  {
+   "quoi": "Chapitre 1 : écrire de mémoire Archimède et la caractérisation de la borne sup, puis refaire la preuve de sup C = 1.",
+   "quand": "Mardi 22 décembre, puis jeudi 24"
+  },
+  {
+   "quoi": "Chapitre 1 : √2 irrationnel et segments emboîtés, pas encore vus ensemble.",
+   "quand": "À caser cette semaine"
+  },
   {
    "quoi": "Réécrire de mémoire les énoncés complets du TVI et du TBA, hypothèses et conclusion.",
    "quand": "Vendredi 18 décembre"
