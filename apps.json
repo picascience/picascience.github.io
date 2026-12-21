@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-21T17:31:59.419Z",
+  "generated": "2026-12-21T22:16:06.533Z",
   "apps": [
+    {
+      "name": "Err. Algèbre",
+      "emoji": "✏️",
+      "colors": [
+        "#0b1446",
+        "#3b82f6"
+      ],
+      "category": "Dauphine",
+      "added": "2026-12-21",
+      "description": "Carnet d'erreurs d'Algèbre 1 par chapitre : mes fautes corrigées, test, progrès",
+      "icon": "apps/erreurs-algebre-1/icon.svg",
+      "id": "erreurs-algebre-1"
+    },
     {
       "name": "Err. Algo",
       "emoji": "✏️",

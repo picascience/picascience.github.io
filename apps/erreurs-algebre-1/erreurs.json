@@ -1,0 +1,273 @@
+{
+ "matiere": "Algèbre 1",
+ "maj": "2026-12-21",
+ "reflexes": [
+  "<b>+ 2kπ avant de diviser :</b> j'écris la ligne nθ = … + 2kπ, k ∈ ℤ, puis je divise tout.",
+  "<b>0 n'est pas solution :</b> je l'écris avant de poser z = ρe<sup>iθ</sup> avec ρ &gt; 0.",
+  "<b>Angle moitié :</b> avec un + c'est 2cos, avec un − c'est 2i sin. Je regarde l'ordre, puis j'ajoute l'argument de i : π/2.",
+  "<b>Coefficients réels :</b> une racine non réelle vient avec sa conjuguée. Je multiplie les deux facteurs et le i disparaît.",
+  "<b>Je vérifie</b> en remplaçant dans l'équation de départ, recopiée en entier."
+ ],
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Applications"
+  },
+  {
+   "n": 2,
+   "titre": "Relations, ensembles finis et dénombrement"
+  },
+  {
+   "n": 3,
+   "titre": "Nombres complexes"
+  },
+  {
+   "n": 4,
+   "titre": "Fonctions polynomiales"
+  }
+ ],
+ "erreurs": [
+  {
+   "id": "c-2kpi",
+   "chapitre": 3,
+   "source": "z³ = 8i",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Ajouter 2kπ après avoir divisé",
+   "contexte": "Résoudre z³ = 8i dans ℂ.",
+   "faux": "3θ = π/2, donc θ = π/6 + 2kπ",
+   "juste": "3θ = π/2 + 2kπ, k ∈ ℤ, donc θ = π/6 + 2kπ/3",
+   "pourquoi": "C'est l'angle 3θ qui est connu à un tour près. En ajoutant 2kπ à la fin, on retombe toujours sur le même point : une seule solution au lieu de trois.",
+   "reflexe": "nθ = … + 2kπ d'abord, je divise ensuite."
+  },
+  {
+   "id": "c-zero",
+   "chapitre": 3,
+   "source": "z³ = 8i, puis z³ = −8",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Oublier de dire que 0 n'est pas solution",
+   "contexte": "Résoudre z³ = 8i, puis z³ = −8.",
+   "faux": "z = ρe<sup>iθ</sup> avec ρ &gt; 0, directement",
+   "juste": "0³ = 0 ≠ 8i, donc 0 n'est pas solution. On pose alors z = ρe<sup>iθ</sup>, ρ &gt; 0.",
+   "pourquoi": "L'écriture ρe<sup>iθ</sup> avec ρ &gt; 0 n'existe que pour z non nul.",
+   "reflexe": "Première ligne : « 0 n'est pas solution »."
+  },
+  {
+   "id": "c-deux-theta",
+   "chapitre": 3,
+   "source": "z⁴ = −8 + 8i√3",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Utiliser θ pour deux angles différents",
+   "contexte": "Résoudre z⁴ = −8 + 8i√3.",
+   "faux": "θ = 2π/3, puis θ = π/6 + kπ/2",
+   "juste": "−8 + 8i√3 = 16e<sup>i2π/3</sup>, donc 4θ = 2π/3 + 2kπ, donc θ = π/6 + kπ/2",
+   "pourquoi": "2π/3 est l'argument du second membre, pas celui de z.",
+   "reflexe": "θ, c'est l'argument de z et rien d'autre."
+  },
+  {
+   "id": "c-cos-exp",
+   "chapitre": 3,
+   "source": "1 + e<sup>iπ/3</sup>",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Remplacer un cosinus par une exponentielle",
+   "contexte": "Écrire 1 + e<sup>iπ/3</sup> sous forme exponentielle.",
+   "faux": "2cos(π/6) e<sup>iπ/6</sup> = 2e<sup>iπ/6</sup> e<sup>iπ/6</sup> = 2e<sup>iπ/3</sup>",
+   "juste": "2cos(π/6) e<sup>iπ/6</sup> = √3 e<sup>iπ/6</sup>",
+   "pourquoi": "e<sup>iθ</sup> = cos θ + i sin θ : le cosinus n'en est qu'un morceau. Ici, 2cos(π/6) est juste un nombre positif : c'est le module.",
+   "reflexe": "Réel positif × e<sup>iθ</sup> : c'est fini, je m'arrête."
+  },
+  {
+   "id": "c-ordre-sin",
+   "chapitre": 3,
+   "source": "−iz + 1 = e<sup>iπ/3</sup>",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Se tromper de signe dans la formule du sinus",
+   "faux": "e<sup>−iπ/6</sup> − e<sup>iπ/6</sup> = 2i sin(π/6)",
+   "juste": "e<sup>−iπ/6</sup> − e<sup>iπ/6</sup> = −2i sin(π/6)",
+   "pourquoi": "La formule est e<sup>iθ</sup> − e<sup>−iθ</sup> = 2i sin θ. Dans l'autre ordre, il y a un moins.",
+   "reflexe": "Le + iθ est-il en premier ? Sinon, je mets un moins."
+  },
+  {
+   "id": "c-argument-i",
+   "chapitre": 3,
+   "source": "−iz + 1 = e<sup>iπ/3</sup>",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Mal ajouter l'argument de i",
+   "faux": "i × e<sup>iπ/6</sup> = e<sup>iπ/3</sup>",
+   "juste": "i × e<sup>iπ/6</sup> = e<sup>i(π/2 + π/6)</sup> = e<sup>i2π/3</sup>",
+   "pourquoi": "i = e<sup>iπ/2</sup>, et les arguments s'additionnent : 3π/6 + π/6 = 4π/6.",
+   "reflexe": "Multiplier par i : j'ajoute π/2."
+  },
+  {
+   "id": "c-recopie-i",
+   "chapitre": 3,
+   "source": "−iz + 1 = e<sup>iπ/3</sup>",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Perdre un i en recopiant l'équation",
+   "contexte": "Résoudre −iz + 1 = e<sup>iπ/3</sup>.",
+   "faux": "−z + 1 = e<sup>iπ/3</sup>",
+   "juste": "−iz = e<sup>iπ/3</sup> − 1",
+   "pourquoi": "Le i a disparu, donc tout le calcul répondait à une autre équation. Remplacer z à la fin l'aurait montré.",
+   "reflexe": "Je relis l'énoncé après ma première ligne, et je vérifie à la fin."
+  },
+  {
+   "id": "p-conjuguee",
+   "chapitre": 4,
+   "source": "Racine j, puis quiz",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Ne pas savoir pourquoi la conjuguée est racine",
+   "contexte": "P est à coefficients réels et a est une racine non réelle.",
+   "faux": "« Aucune idée », puis « ça, je ne sais pas »",
+   "juste": "On conjugue P(a) = 0. Comme les coefficients sont réels, ils ne changent pas, et on obtient P(ā) = 0.",
+   "pourquoi": "Le conjugué d'une somme est la somme des conjugués, pareil pour un produit, et un réel est son propre conjugué. Avec X − j, le coefficient n'est pas réel et ça ne marche plus.",
+   "reflexe": "Coefficients réels : je conjugue toute l'égalité P(a) = 0."
+  },
+  {
+   "id": "p-un-facteur",
+   "chapitre": 4,
+   "source": "Q = X³ − X² + 2",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "S'arrêter à un seul facteur complexe",
+   "contexte": "1 + i est racine de Q(X) = X³ − X² + 2. Factoriser dans ℝ[X].",
+   "faux": "Q = (…)(X − 1 − i), bloqué dans ℂ[X]",
+   "juste": "(X − 1 − i)(X − 1 + i) = X² − 2X + 2, donc Q = (X + 1)(X² − 2X + 2)",
+   "pourquoi": "Un facteur seul contient un i. Multiplié par celui de la racine conjuguée, il donne un polynôme réel.",
+   "reflexe": "Racine non réelle : je prends la paire."
+  },
+  {
+   "id": "p-produit-nul",
+   "chapitre": 4,
+   "source": "1 + j + j² = 0",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Oublier la conclusion après un produit nul",
+   "contexte": "Montrer que 1 + j + j² = 0.",
+   "faux": "(1 − j)(1 + j + j²) = 0, et je m'arrête",
+   "juste": "(1 − j)(1 + j + j²) = 1 − j³ = 0, or 1 − j ≠ 0, donc 1 + j + j² = 0",
+   "pourquoi": "Un produit nul dit seulement qu'un des deux facteurs est nul. Il faut écarter l'autre.",
+   "reflexe": "Produit nul : j'écris quel facteur n'est pas nul."
+  },
+  {
+   "id": "p-reste-nul",
+   "chapitre": 4,
+   "source": "Division de P par X² + X + 1",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Confondre la forme du reste et sa valeur",
+   "contexte": "j et j² sont racines de P. Quel est le reste de la division de P par X² + X + 1 ?",
+   "faux": "Le reste va être 2X + 2",
+   "juste": "Le reste est 0",
+   "pourquoi": "Le degré dit seulement que le reste est de la forme aX + b. Mais X² + X + 1 divise P, et ça veut dire que le reste est nul.",
+   "reflexe": "B divise P = reste 0."
+  },
+  {
+   "id": "p-constante",
+   "chapitre": 4,
+   "source": "Q = X³ − X² + 2",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Se tromper dans le terme constant",
+   "faux": "(aX + b)(X² − 2X + 2) = … + b, donc b = 1",
+   "juste": "(aX + b)(X² − 2X + 2) = … + 2b, donc 2b = 2 et b = 1",
+   "pourquoi": "Le terme constant est b × 2. Avec b tout seul, on aurait trouvé b = 2.",
+   "reflexe": "Terme constant = produit des deux constantes."
+  },
+  {
+   "id": "p-nom",
+   "chapitre": 4,
+   "source": "Q = X³ − X² + 2",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Réutiliser une lettre déjà prise par l'énoncé",
+   "contexte": "L'énoncé a déjà défini P(X) = X⁵ + X² + 2X + 2.",
+   "faux": "Q = P × (X² − 2X + 2)",
+   "juste": "Q = S × (X² − 2X + 2), avec S de degré 1",
+   "pourquoi": "P désigne déjà un autre polynôme de l'exercice.",
+   "reflexe": "Nouvel objet : nouvelle lettre."
+  },
+  {
+   "id": "p-delta",
+   "chapitre": 4,
+   "source": "X² − 2X + 2",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Conclure à l'envers avec Δ &lt; 0",
+   "faux": "Δ = −4 &lt; 0 : on ne peut pas s'arrêter dans ℝ[X]",
+   "juste": "Δ = −4 &lt; 0 : pas de racine réelle, donc on s'arrête dans ℝ[X]",
+   "pourquoi": "Pour découper un degré 2 dans ℝ[X], il faut une racine réelle. Sans racine réelle, il est irréductible.",
+   "reflexe": "Δ &lt; 0 : stop dans ℝ[X], je continue dans ℂ[X]."
+  }
+ ],
+ "progres": [
+  {
+   "date": "2026-12-21",
+   "source": "Racines n-ièmes",
+   "avant": "Tu trouvais une seule solution à z³ = 8i.",
+   "apres": "Tu as trouvé les quatre solutions de z⁴ = −8 + 8i√3, puis les trois de z³ = −8 au quiz."
+  },
+  {
+   "date": "2026-12-21",
+   "source": "Angle moitié",
+   "avant": "Tu avais oublié les formules d'Euler.",
+   "apres": "Au quiz, tu as écrit seul 1 − e<sup>iπ/5</sup> sous forme exponentielle, signe et module justifiés."
+  },
+  {
+   "date": "2026-12-21",
+   "source": "Factorisation",
+   "avant": "Tu restais bloqué dans ℂ[X] avec un seul facteur.",
+   "apres": "Au quiz, tu as reconstruit seul (X² + 4)(X − 5) à partir des racines 2i et 5."
+  }
+ ],
+ "a_reprendre": [
+  {
+   "quoi": "Expliquer à voix haute, sans notes, pourquoi la conjuguée d'une racine est aussi racine.",
+   "quand": "Mardi 22 décembre"
+  },
+  {
+   "quoi": "Refaire seul, sur feuille blanche, l'exercice 1 de l'examen de janvier 2025.",
+   "quand": "Jeudi 24 décembre"
+  },
+  {
+   "quoi": "Une équation zⁿ = w et une forme 1 ± e<sup>iθ</sup>, de mémoire.",
+   "quand": "Lundi 28 décembre"
+  }
+ ]
+}

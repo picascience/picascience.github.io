@@ -1,0 +1,9 @@
+{
+  "name": "Err. Algèbre",
+  "emoji": "✏️",
+  "colors": ["#0b1446", "#3b82f6"],
+  "category": "Dauphine",
+  "added": "2026-12-21",
+  "description": "Carnet d'erreurs d'Algèbre 1 par chapitre : mes fautes corrigées, test, progrès",
+  "icon": "icon.svg"
+}
