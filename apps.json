@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-21T15:01:16.687Z",
+  "generated": "2026-12-21T17:31:59.419Z",
   "apps": [
+    {
+      "name": "Err. Algo",
+      "emoji": "✏️",
+      "colors": [
+        "#04231f",
+        "#10b981"
+      ],
+      "category": "Dauphine",
+      "added": "2026-12-21",
+      "description": "Carnet d'erreurs d'Algo par chapitre : mes fautes corrigées, test, progrès",
+      "icon": "apps/erreurs-algo/icon.svg",
+      "id": "erreurs-algo"
+    },
     {
       "name": "Err. Analyse",
       "emoji": "✏️",

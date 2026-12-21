@@ -1,0 +1,241 @@
+{
+ "matiere": "Algo et programmation 1",
+ "maj": "2026-12-21",
+ "reflexes": [
+  "<b>Souligne le verbe :</b> « renvoie » = return, « affiche » = print.",
+  "<b>return arrête tout :</b> une seule valeur, et la fonction est finie. Sans return, elle renvoie None.",
+  "<b>Après la boucle,</b> demande-toi ce que valent les variables : elles ont changé.",
+  "<b>Pseudo-code :</b> ← pour affecter, types déclarés, conditions entre parenthèses, pas de deux-points après while et else.",
+  "<b>Déroule ton code</b> sur l'exemple de l'énoncé, puis sur 0 et 1, avant de rendre."
+ ],
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Algorithmes et premières instructions"
+  },
+  {
+   "n": 2,
+   "titre": "Boucle répétitive (while)"
+  },
+  {
+   "n": 3,
+   "titre": "Fonctions"
+  },
+  {
+   "n": 4,
+   "titre": "Séquences, tableaux et boucle for"
+  },
+  {
+   "n": 5,
+   "titre": "Chaînes de caractères"
+  },
+  {
+   "n": 6,
+   "titre": "Listes"
+  },
+  {
+   "n": 7,
+   "titre": "Listes : notions avancées"
+  },
+  {
+   "n": 8,
+   "titre": "Portée des variables"
+  },
+  {
+   "n": 9,
+   "titre": "Récursivité"
+  },
+  {
+   "n": 10,
+   "titre": "Tuples, dictionnaires, ensembles"
+  }
+ ],
+ "erreurs": [
+  {
+   "id": "a-fleche",
+   "chapitre": 1,
+   "source": "TD 3.4, PGCD",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Écrire = au lieu de ← en pseudo-code",
+   "faux": "<code>r = 1</code>",
+   "juste": "<code>r ← 1</code>",
+   "pourquoi": "En pseudo-code, l'affectation s'écrit avec une flèche. Le = vient de Python.",
+   "reflexe": "Pseudo-code : je cherche les = tout seuls et je les remplace par ←."
+  },
+  {
+   "id": "a-python-dans-pseudo",
+   "chapitre": 1,
+   "source": "TD 2.4, nombres parfaits",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Laisser du Python dans le pseudo-code",
+   "faux": "<code>while c &lt; n :<br>else :<br>print c \" est parfait\"</code>",
+   "juste": "<code>while (c &lt; n)<br>else<br>print c, \" est parfait\"</code>",
+   "pourquoi": "L'aide-mémoire du cours met la condition entre parenthèses, sans deux-points. Et il faut une virgule entre deux choses à afficher.",
+   "reflexe": "Parenthèses autour des conditions, pas de deux-points après while et else."
+  },
+  {
+   "id": "a-apres-boucle",
+   "chapitre": 2,
+   "source": "contient, puis PGCD",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Oublier que la boucle a changé les variables",
+   "faux": "<code>while (r != 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;r ← a % b<br>&nbsp;&nbsp;&nbsp;&nbsp;a ← b<br>&nbsp;&nbsp;&nbsp;&nbsp;b ← r<br>return b</code>",
+   "juste": "<code>return a</code>",
+   "pourquoi": "À la sortie, r = 0 et b vient de prendre la valeur de r, donc b = 0. Le PGCD est passé dans a. Même piège dans contient : après la boucle, n vaut 0, plus 472.",
+   "reflexe": "Je déroule le dernier tour avant d'écrire la ligne qui suit la boucle.",
+   "contexte": "PGCD de 60 et 36 par Euclide : la fonction doit renvoyer 12."
+  },
+  {
+   "id": "a-compter-sommer",
+   "chapitre": 2,
+   "source": "TD 2.4, nombres parfaits",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Compter au lieu d'additionner",
+   "faux": "<code>if ((n % c) == 0) then<br>&nbsp;&nbsp;&nbsp;&nbsp;s ← s + 1</code>",
+   "juste": "<code>if ((n % c) == 0) then<br>&nbsp;&nbsp;&nbsp;&nbsp;s ← s + c</code>",
+   "pourquoi": "s + 1 compte les diviseurs : 3 pour n = 6. On voulait leur somme : 1 + 2 + 3 = 6.",
+   "reflexe": "Compter : + 1. Additionner : + la valeur.",
+   "contexte": "Somme des diviseurs stricts de n."
+  },
+  {
+   "id": "a-boucle-infinie",
+   "chapitre": 2,
+   "source": "mystere",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Croire qu'une boucle infinie affiche une erreur",
+   "faux": "Il y a une erreur ou un truc du genre",
+   "juste": "C'est une boucle infinie : le programme tourne sans s'arrêter et n'affiche aucune erreur.",
+   "pourquoi": "n ne change plus, donc la condition n &gt; 0 reste toujours vraie. Python fait ce qu'on lui demande, sans fin.",
+   "reflexe": "Dans chaque while, je cherche la ligne qui fait avancer vers l'arrêt.",
+   "contexte": "On oublie la ligne n = n // 10 dans la boucle while n &gt; 0."
+  },
+  {
+   "id": "a-print-return",
+   "chapitre": 3,
+   "source": "f(5), g(4), nb_premiers",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Confondre print et return",
+   "faux": "<code>def nb_premiers(N):<br>&nbsp;&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&nbsp;print(s)</code>",
+   "juste": "<code>def nb_premiers(N):<br>&nbsp;&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&nbsp;return s</code>",
+   "pourquoi": "print montre une valeur à l'écran. return la donne à celui qui a appelé la fonction. Avec print, nb_premiers(10) + 1 plante.",
+   "reflexe": "« Renvoie » = return. « Affiche » = print.",
+   "contexte": "L'énoncé demande une fonction qui renvoie le nombre de nombres premiers."
+  },
+  {
+   "id": "a-return-arrete",
+   "chapitre": 3,
+   "source": "contient2",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Croire que la fonction continue après un return",
+   "faux": "contient2(472, 2) renvoie True, False, False",
+   "juste": "contient2(472, 2) renvoie True, et c'est fini.",
+   "pourquoi": "Au premier return rencontré, la fonction s'arrête et renvoie une seule valeur. C'est pour ça qu'un return False dans la boucle est un piège : les autres chiffres ne sont jamais regardés.",
+   "reflexe": "True dès que je trouve, False seulement après la boucle."
+  },
+  {
+   "id": "a-none",
+   "chapitre": 3,
+   "source": "contient2(0, 0), puis g(4)",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Oublier que sans return, on récupère None",
+   "faux": "a = g(4), puis print(a) : ça affiche 5",
+   "juste": "Ça affiche 5, puis None.",
+   "pourquoi": "g affiche 5 mais ne renvoie rien, donc a vaut None. Pareil pour contient2(0, 0) : la boucle ne démarre pas, aucun return n'est atteint, et il n'y a pas d'erreur.",
+   "reflexe": "Pas de return atteint = None.",
+   "contexte": "<code>def g(x):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(x + 1)</code>"
+  },
+  {
+   "id": "a-cas-0-1",
+   "chapitre": 3,
+   "source": "est_premier",
+   "vue": [
+    "2026-12-21"
+   ],
+   "grave": true,
+   "titre": "Une condition qui ne filtre rien",
+   "faux": "<code>if n // 1 == n and n // n == 1:</code>",
+   "juste": "<code>if n &lt; 2:<br>&nbsp;&nbsp;&nbsp;&nbsp;return False</code>",
+   "pourquoi": "Tous les entiers à partir de 1 passent ton test, donc 1 était déclaré premier. Et pour n = 0, n // n plante (division par zéro).",
+   "reflexe": "Je teste ma fonction sur 0 et sur 1.",
+   "contexte": "est_premier(n) renvoie True si n est premier."
+  },
+  {
+   "id": "a-declarations",
+   "chapitre": 3,
+   "source": "TD 3.4 et 2.4",
+   "vue": [
+    "2026-12-21",
+    "2026-12-21"
+   ],
+   "grave": false,
+   "titre": "Déclarer des variables en trop",
+   "faux": "<code>function pgcdParEuclide(a : int, b : int) : int<br>&nbsp;&nbsp;&nbsp;&nbsp;a, b, r : int</code>",
+   "juste": "<code>function pgcdParEuclide(a : int, b : int) : int<br>&nbsp;&nbsp;&nbsp;&nbsp;r : int</code>",
+   "pourquoi": "a et b sont déjà déclarés dans les parenthèses. Avant Begin, on ne met que les variables nouvelles, et seulement si on s'en sert.",
+   "reflexe": "Arguments : déjà déclarés. Avant Begin : seulement les nouvelles variables utilisées.",
+   "question": "Qu'est-ce qui est en trop ?"
+  }
+ ],
+ "progres": [
+  {
+   "date": "2026-12-21",
+   "source": "TD 2.4",
+   "avant": "Tu écrivais print là où l'énoncé disait « renvoie ».",
+   "apres": "Sur ta copie des nombres parfaits, chaque return et chaque print est à sa place."
+  },
+  {
+   "date": "2026-12-21",
+   "source": "TD 2.4",
+   "avant": "Tu n'avais pas encore écrit de pseudo-code dans la séance.",
+   "apres": "Une heure plus tard : deux fonctions qui s'appellent et un programme principal, bien construits."
+  },
+  {
+   "date": "2026-12-21",
+   "source": "mystere",
+   "avant": "Tu avais un doute sur % et //.",
+   "apres": "Tu as écrit seul nb_chiffres, avec le bon départ pour que ça marche aussi avec 0."
+  }
+ ],
+ "a_reprendre": [
+  {
+   "quoi": "Sur feuille blanche : pgcdParEuclide en pseudo-code, puis le dérouler sur (60, 36).",
+   "quand": "Mercredi 23 décembre"
+  },
+  {
+   "quoi": "Traduire est_premier en pseudo-code.",
+   "quand": "Mardi 22 décembre"
+  },
+  {
+   "quoi": "TD 2.6 (deux boucles emboîtées) et TD 2.8 (refuser les valeurs négatives).",
+   "quand": "Cette semaine"
+  }
+ ]
+}
