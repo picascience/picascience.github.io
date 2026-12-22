@@ -1,12 +1,12 @@
 {
  "matiere": "Algèbre 1",
- "maj": "2026-12-21",
+ "maj": "2026-12-22",
  "reflexes": [
-  "<b>+ 2kπ avant de diviser :</b> j'écris la ligne nθ = … + 2kπ, k ∈ ℤ, puis je divise tout.",
-  "<b>0 n'est pas solution :</b> je l'écris avant de poser z = ρe<sup>iθ</sup> avec ρ &gt; 0.",
-  "<b>Angle moitié :</b> avec un + c'est 2cos, avec un − c'est 2i sin. Je regarde l'ordre, puis j'ajoute l'argument de i : π/2.",
-  "<b>Coefficients réels :</b> une racine non réelle vient avec sa conjuguée. Je multiplie les deux facteurs et le i disparaît.",
-  "<b>Je vérifie</b> en remplaçant dans l'équation de départ, recopiée en entier."
+  "<b>Surjectivité :</b> je pose x₀, je vérifie qu'il est dans l'ensemble de départ, puis je calcule f(x₀).",
+  "<b>y ∈ f(A) :</b> j'écris tout de suite « il existe a ∈ A tel que y = f(a) ».",
+  "<b>f<sup>−1</sup>(B) :</b> tous les x du départ avec f(x) ∈ B. Je résous, je n'applique pas une racine carrée.",
+  "<b>+ 2kπ avant de diviser :</b> j'écris la ligne nθ = … + 2kπ, k ∈ ℤ, puis je divise tout. Et avant tout ça : 0 n'est pas solution.",
+  "<b>Coefficients réels :</b> je conjugue toute l'égalité P(a) = 0, les réels ne bougent pas, donc P(ā) = 0."
  ],
  "chapitres": [
   {
@@ -27,6 +27,158 @@
   }
  ],
  "erreurs": [
+  {
+   "id": "a-definition",
+   "chapitre": 1,
+   "source": "Définitions",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Dire « injective » et « surjective » avec les mauvais mots",
+   "contexte": "Définir injective et surjective avec des mots.",
+   "faux": "Injective : chaque antécédent a une unique image. Surjective : chaque image a au moins un antécédent.",
+   "juste": "Injective : chaque élément de l'ensemble d'arrivée a <b>au plus un</b> antécédent. Surjective : il en a <b>au moins un</b>.",
+   "pourquoi": "Les deux phrases fausses sont vraies pour toute application, même x² sur ℝ. Il faut parler de l'ensemble d'arrivée.",
+   "reflexe": "Je commence par « chaque élément de l'arrivée… »."
+  },
+  {
+   "id": "a-depart",
+   "chapitre": 1,
+   "source": "x² sur ℝ₊, puis (x + 1)/(x − 1)",
+   "vue": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Oublier de vérifier que x₀ est dans l'ensemble de départ",
+   "contexte": "Montrer que g : ℝ₊ → ℝ₊, g(x) = x² est surjective.",
+   "faux": "On pose x₀ = √y, g(x₀) = y, donc g est surjective.",
+   "juste": "Comme y ≥ 0, x₀ = √y existe et <b>x₀ ∈ ℝ₊</b>. De plus g(x₀) = y, donc g est surjective.",
+   "pourquoi": "Un antécédent hors de l'ensemble de départ ne compte pas. Pour (x + 1)/(x − 1), il faut de même vérifier que x₀ ≠ 1.",
+   "reflexe": "Je pose x₀, je vérifie x₀ ∈ E, je calcule f(x₀)."
+  },
+  {
+   "id": "a-ensembles-compo",
+   "chapitre": 1,
+   "source": "g∘f injective",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": false,
+   "titre": "Composer avec des ensembles qui ne collent pas",
+   "contexte": "Trouver f et g avec g∘f injective et g non injective.",
+   "faux": "f : ℝ₊ → ℝ₊ et g : ℝ → ℝ, x ↦ x² pour les deux",
+   "juste": "f : ℝ₊ → ℝ et g : ℝ → ℝ, x ↦ x² pour les deux",
+   "pourquoi": "L'arrivée de f doit être le départ de g. Avec ℝ₊ des deux côtés, g deviendrait injective et le contre-exemple tomberait.",
+   "reflexe": "Arrivée de f = départ de g."
+  },
+  {
+   "id": "a-conclusion-avant",
+   "chapitre": 1,
+   "source": "g∘f surjective",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": false,
+   "titre": "Écrire la conclusion avant de l'avoir prouvée",
+   "contexte": "g∘f est surjective. Montrer que g est surjective.",
+   "faux": "« Il existe x' ∈ F tel que y = g(x') », avant d'avoir construit x'",
+   "juste": "Soit z ∈ G. Il existe x ∈ E tel que g(f(x)) = z. On pose y = f(x) ∈ F : g(y) = z.",
+   "pourquoi": "C'est exactement ce qu'on doit prouver. Il faut partir de l'hypothèse sur g∘f et construire l'antécédent.",
+   "reflexe": "« Il existe » : je dis d'où il vient."
+  },
+  {
+   "id": "a-reciproque-racine",
+   "chapitre": 1,
+   "source": "f(x) = x²",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Oublier les négatifs dans une image réciproque",
+   "contexte": "f : ℝ → ℝ, f(x) = x². Calculer f<sup>−1</sup>([1, 4]).",
+   "faux": "f<sup>−1</sup>([1, 4]) = [1, 2]",
+   "juste": "f<sup>−1</sup>([1, 4]) = [−2, −1] ∪ [1, 2]",
+   "pourquoi": "f<sup>−1</sup>(B) est l'ensemble de tous les x tels que f(x) ∈ B. Il n'y a pas de fonction réciproque ici : on résout 1 ≤ x² ≤ 4.",
+   "reflexe": "Je résous f(x) ∈ B dans tout l'ensemble de départ."
+  },
+  {
+   "id": "a-reciproque-vide",
+   "chapitre": 1,
+   "source": "Quiz",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Répondre ∅ parce que B contient des négatifs",
+   "contexte": "f : ℝ → ℝ, f(x) = x². Calculer f<sup>−1</sup>([−1, 9]).",
+   "faux": "f<sup>−1</sup>([−1, 9]) = ∅",
+   "juste": "f<sup>−1</sup>([−1, 9]) = [−3, 3]",
+   "pourquoi": "−1 ≤ x² est toujours vrai, il reste x² ≤ 9. L'image réciproque n'est vide que si aucun élément de B n'est atteint, comme pour [−3, −1].",
+   "reflexe": "Avant d'écrire ∅, je teste une valeur."
+  },
+  {
+   "id": "a-f-de-a",
+   "chapitre": 1,
+   "source": "A ⊂ f<sup>−1</sup>(f(A))",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Confondre f(A) et F",
+   "contexte": "Montrer que A ⊂ f<sup>−1</sup>(f(A)).",
+   "faux": "f(x) ∈ F, donc f<sup>−1</sup>(f(A)) = E",
+   "juste": "Soit x ∈ A. Alors f(x) ∈ f(A), donc x ∈ f<sup>−1</sup>(f(A)).",
+   "pourquoi": "f(x) ∈ F est vrai pour tous les x. L'information utile, c'est f(x) ∈ f(A). Avec x² et A = [0, 2], on trouve [−2, 2] et pas ℝ.",
+   "reflexe": "Je prends l'ensemble le plus précis : f(A), pas F."
+  },
+  {
+   "id": "a-existe-a",
+   "chapitre": 1,
+   "source": "f injective ⇒ f<sup>−1</sup>(f(A)) = A",
+   "vue": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Sauter le « il existe a ∈ A »",
+   "contexte": "f est injective. Montrer que f<sup>−1</sup>(f(A)) ⊂ A.",
+   "faux": "f(x) ∈ f(A) et il n'y a qu'un antécédent, donc x ∈ A",
+   "juste": "f(x) ∈ f(A), donc il existe a ∈ A tel que f(x) = f(a). Par injectivité x = a, donc x ∈ A.",
+   "pourquoi": "L'injectivité dit qu'il y a un seul antécédent, pas qu'il est dans A. C'est a qui fait le lien.",
+   "reflexe": "y ∈ f(A) : il existe a ∈ A tel que y = f(a)."
+  },
+  {
+   "id": "a-division-zero",
+   "chapitre": 1,
+   "source": "Quiz",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Diviser par une expression qui peut être nulle",
+   "contexte": "f : ℝ∖{1} → ℝ, f(x) = (x + 1)/(x − 1). f est-elle surjective ?",
+   "faux": "x = (−y − 1)/(1 − y), donc f est surjective",
+   "juste": "Pour y = 1 : x + 1 = x − 1 est impossible, donc 1 n'a pas d'antécédent et f n'est pas surjective. Elle est bijective vers ℝ∖{1}.",
+   "pourquoi": "On ne peut diviser par 1 − y que si y ≠ 1. C'est justement cette valeur qui casse la surjectivité.",
+   "reflexe": "Je divise par une lettre : je traite à part le cas où ça vaut 0."
+  },
+  {
+   "id": "a-equivalence",
+   "chapitre": 1,
+   "source": "Quiz",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": false,
+   "titre": "Mettre ⇔ à la place de ⇒",
+   "contexte": "Quel lien entre g∘f injective et f injective ?",
+   "faux": "g∘f injective ⇔ f injective, et g∘f surjective ⇔ g surjective",
+   "juste": "g∘f injective ⇒ f injective, et g∘f surjective ⇒ g surjective",
+   "pourquoi": "f injective ne suffit pas : si g écrase tout sur 0, g∘f n'est pas injective.",
+   "reflexe": "Avant ⇔, je teste le retour."
+  },
   {
    "id": "c-2kpi",
    "chapitre": 3,
@@ -238,6 +390,18 @@
  ],
  "progres": [
   {
+   "date": "2026-12-22",
+   "source": "Injection, surjection",
+   "avant": "Tu définissais injective et surjective avec des phrases vraies pour toute application.",
+   "apres": "Tu as prouvé seul que x² est bijective de ℝ₊ dans ℝ₊, et écrit sans faute les deux négations au quiz."
+  },
+  {
+   "date": "2026-12-22",
+   "source": "Double inclusion",
+   "avant": "Tu étais perdu sur A ⊂ f<sup>−1</sup>(f(A)).",
+   "apres": "Tu as montré seul que f(f<sup>−1</sup>(B)) = B quand f est surjective."
+  },
+  {
    "date": "2026-12-21",
    "source": "Racines n-ièmes",
    "avant": "Tu trouvais une seule solution à z³ = 8i.",
@@ -260,6 +424,14 @@
   {
    "quoi": "Expliquer à voix haute, sans notes, pourquoi la conjuguée d'une racine est aussi racine.",
    "quand": "Mardi 22 décembre"
+  },
+  {
+   "quoi": "Refaire sur feuille blanche : si f est injective, f<sup>−1</sup>(f(A)) = A.",
+   "quand": "Mercredi 23 décembre"
+  },
+  {
+   "quoi": "Une image réciproque et une surjectivité, avec la vérification x₀ ∈ E.",
+   "quand": "Vendredi 25 décembre"
   },
   {
    "quoi": "Refaire seul, sur feuille blanche, l'exercice 1 de l'examen de janvier 2025.",
