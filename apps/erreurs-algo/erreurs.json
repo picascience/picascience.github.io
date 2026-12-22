@@ -1,12 +1,12 @@
 {
  "matiere": "Algo et programmation 1",
- "maj": "2026-12-21",
+ "maj": "2026-12-22",
  "reflexes": [
-  "<b>Souligne le verbe :</b> « renvoie » = return, « affiche » = print.",
-  "<b>return arrête tout :</b> une seule valeur, et la fonction est finie. Sans return, elle renvoie None.",
-  "<b>Après la boucle,</b> demande-toi ce que valent les variables : elles ont changé.",
-  "<b>Pseudo-code :</b> ← pour affecter, types déclarés, conditions entre parenthèses, pas de deux-points après while et else.",
-  "<b>Déroule ton code</b> sur l'exemple de l'énoncé, puis sur 0 et 1, avant de rendre."
+  "<b>return ou print ?</b> « Renvoie » = return, « affiche » = print. Un return arrête la fonction ; sans return, None.",
+  "<b>Pseudo-code :</b> ← pour affecter, for i ← 4 to 10 (10 inclus), pas de range ni de deux-points.",
+  "<b>Avant la boucle :</b> chaque variable a une valeur de départ. Un max part de a[0], pas de 0.",
+  "<b>Tableau d'exécution :</b> une ligne par tour, et je change seulement ce que la ligne modifie.",
+  "<b>Teste les petits cas :</b> 0, 1, nombres négatifs, avant de rendre."
  ],
  "chapitres": [
   {
@@ -68,15 +68,16 @@
   {
    "id": "a-python-dans-pseudo",
    "chapitre": 1,
-   "source": "TD 2.4, nombres parfaits",
+   "source": "TD 2.4, nombres parfaits, afficher de 4 à 10",
    "vue": [
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
    "grave": false,
    "titre": "Laisser du Python dans le pseudo-code",
-   "faux": "<code>while c &lt; n :<br>else :<br>print c \" est parfait\"</code>",
-   "juste": "<code>while (c &lt; n)<br>else<br>print c, \" est parfait\"</code>",
-   "pourquoi": "L'aide-mémoire du cours met la condition entre parenthèses, sans deux-points. Et il faut une virgule entre deux choses à afficher.",
+   "faux": "<code>while c &lt; n :<br>else :<br>print c \" est parfait\"</code><br><code>for i in range(4, 11)</code>",
+   "juste": "<code>while (c &lt; n)<br>else<br>print c, \" est parfait\"</code><br><code>for i ← 4 to 10</code>",
+   "pourquoi": "L'aide-mémoire du cours met la condition entre parenthèses, sans deux-points. Et il faut une virgule entre deux choses à afficher. Pour le for, la borne de fin est incluse en pseudo-code, exclue dans range.",
    "reflexe": "Parenthèses autour des conditions, pas de deux-points après while et else."
   },
   {
@@ -202,6 +203,122 @@
    "pourquoi": "a et b sont déjà déclarés dans les parenthèses. Avant Begin, on ne met que les variables nouvelles, et seulement si on s'en sert.",
    "reflexe": "Arguments : déjà déclarés. Avant Begin : seulement les nouvelles variables utilisées.",
    "question": "Qu'est-ce qui est en trop ?"
+  },
+  {
+   "id": "a-max-compare",
+   "chapitre": 4,
+   "source": "Maximum d'un tableau",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Comparer un nombre à lui-même",
+   "faux": "<code>p ← i<br>if (p => i) then<br>&nbsp;&nbsp;&nbsp;&nbsp;max ← p<br>else<br>&nbsp;&nbsp;&nbsp;&nbsp;max ← i</code>",
+   "juste": "<code>if (nax &lt; a[k]) then<br>&nbsp;&nbsp;&nbsp;&nbsp;nax ← a[k]</code>",
+   "pourquoi": "p vient de recevoir i, donc le test est toujours vrai et la fonction renvoie le dernier élément : 5 pour [3, 8, 5]. Et on écrit >=, pas =>.",
+   "reflexe": "Je compare le nouvel élément au meilleur vu jusqu'ici.",
+   "contexte": "Fonction qui renvoie le maximum d'un tableau d'entiers."
+  },
+  {
+   "id": "a-max-zero",
+   "chapitre": 4,
+   "source": "Maximum d'un tableau",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Faire partir un maximum de 0",
+   "faux": "<code>max ← 0</code>",
+   "juste": "<code>nax ← a[0]</code>",
+   "pourquoi": "Si tous les nombres sont négatifs, 0 reste le plus grand alors qu'il n'est pas dans le tableau.",
+   "reflexe": "Max ou min : je pars d'un élément du tableau."
+  },
+  {
+   "id": "a-init-avant-if",
+   "chapitre": 4,
+   "source": "Position du maximum",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": false,
+   "titre": "Ne pas initialiser une variable remplie dans un if",
+   "faux": "<code>if (nax &lt; i) then<br>&nbsp;&nbsp;&nbsp;&nbsp;indice_nax ← p<br>return indice_nax</code>",
+   "juste": "<code>indice_nax ← 0</code> avant la boucle",
+   "pourquoi": "Pour [8, 3, 5], on n'entre jamais dans le if : indice_nax n'a aucune valeur au moment du return.",
+   "reflexe": "Et si on n'entre jamais dans le if ?"
+  },
+  {
+   "id": "a-append-valeur",
+   "chapitre": 6,
+   "source": "Examen 2026, ex. 1",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Ajouter i au lieu de x avec append",
+   "faux": "L = [0], puis [0, 1], puis [0, 1, 2]…",
+   "juste": "L = [8], puis [8, 16], puis [8, 16, 32]…",
+   "pourquoi": "append(x) ajoute la valeur de x à ce moment-là. i ne sert qu'à compter les tours.",
+   "reflexe": "Je lis ce qu'il y a entre les parenthèses de append.",
+   "contexte": "<code>x = 8<br>for i in range(4):<br>&nbsp;&nbsp;&nbsp;&nbsp;L.append(x)<br>&nbsp;&nbsp;&nbsp;&nbsp;x *= 2</code>"
+  },
+  {
+   "id": "a-pop-renvoie",
+   "chapitre": 6,
+   "source": "Examen 2026, ex. 1",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Croire que pop renvoie le reste de la liste",
+   "faux": "L.pop(0) = [1, 2, 3], donc L.append(L.pop(0)) donne [1, 2, 3, 1, 2, 3]",
+   "juste": "L.pop(0) enlève l'élément d'indice 0 et renvoie cet élément. Avec L = [10, 20, 30], on obtient [20, 30, 10].",
+   "pourquoi": "pop(k) renvoie un seul élément. Un sort, un rentre : la longueur ne change pas.",
+   "reflexe": "L.append(L.pop(k)) : l'élément passe à la fin, même longueur."
+  },
+  {
+   "id": "a-global-parametre",
+   "chapitre": 8,
+   "source": "Examen 2026, ex. 1",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Ne pas voir qu'un paramètre est aussi global",
+   "faux": "Dérouler tout le programme",
+   "juste": "SyntaxError : le programme ne s'exécute pas.",
+   "pourquoi": "Python interdit qu'un même nom soit paramètre et global dans la même fonction.",
+   "reflexe": "Avant de dérouler, je compare la ligne global et les paramètres.",
+   "contexte": "<code>def f(x):<br>&nbsp;&nbsp;&nbsp;&nbsp;global x</code>"
+  },
+  {
+   "id": "a-rec-zero",
+   "chapitre": 9,
+   "source": "factoriel",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Oublier 0 dans le cas d'arrêt",
+   "faux": "<code>if n == 1:<br>&nbsp;&nbsp;&nbsp;&nbsp;return 1</code>",
+   "juste": "<code>if n &lt;= 1:<br>&nbsp;&nbsp;&nbsp;&nbsp;return 1</code>",
+   "pourquoi": "factoriel(0) appelle factoriel(-1), puis -2… jusqu'à une RecursionError. Or 0! = 1.",
+   "reflexe": "Fonction récursive finie : je teste la plus petite valeur autorisée."
+  },
+  {
+   "id": "a-dico-cle",
+   "chapitre": 10,
+   "source": "Examen 2026, ex. 1",
+   "vue": [
+    "2026-12-22"
+   ],
+   "grave": true,
+   "titre": "Modifier une clé ou plusieurs paires d'un dictionnaire",
+   "faux": "d = {1: 1, 1: 2, 2: 1}, puis {1: 2, 1: 3, 3: 1}",
+   "juste": "d[1] += 1 change une seule valeur : celle rangée sous la clé 1.",
+   "pourquoi": "Dans clé : valeur, la clé est à gauche, elle est unique et ne bouge pas. Ici, la paire 0: 2 avait aussi été recopiée 1: 2.",
+   "reflexe": "Un seul d[…] += 1 = une seule valeur change.",
+   "contexte": "<code>d = {1: 1, 0: 2, 2: 0}<br>for i in range(len(d)):<br>&nbsp;&nbsp;&nbsp;&nbsp;d[d[i]] += 1</code>"
   }
  ],
  "progres": [
@@ -222,6 +339,24 @@
    "source": "mystere",
    "avant": "Tu avais un doute sur % et //.",
    "apres": "Tu as écrit seul nb_chiffres, avec le bon départ pour que ça marche aussi avec 0."
+  },
+  {
+   "date": "2026-12-22",
+   "source": "Maximum d'un tableau",
+   "avant": "Ta fonction renvoyait le dernier élément.",
+   "apres": "Tu as écrit seul la version qui donne la position du maximum, et expliqué la différence entre &lt; et &lt;=."
+  },
+  {
+   "date": "2026-12-22",
+   "source": "Examen 2026, ex. 1",
+   "avant": "Tu ne savais pas comment marche global.",
+   "apres": "Tu as trouvé 7 2 sans aide, avec le bon ordre des appels."
+  },
+  {
+   "date": "2026-12-22",
+   "source": "Récursivité",
+   "avant": "Tu ne connaissais pas la lettre E.",
+   "apres": "Tu as classé f3 et f4 et trouvé un contre-exemple pour chacune."
   }
  ],
  "a_reprendre": [
@@ -236,6 +371,14 @@
   {
    "quoi": "TD 2.6 (deux boucles emboîtées) et TD 2.8 (refuser les valeurs négatives).",
    "quand": "Cette semaine"
+  },
+  {
+   "quoi": "Examen 2026, ex. 1 : finir le dictionnaire (i = 1, i = 2), puis la liste avec append et pop, sans la ligne global x.",
+   "quand": "Mercredi 23 décembre"
+  },
+  {
+   "quoi": "Examen 2026 : question 5 de l'ex. 1, puis les exercices 2 à 5.",
+   "quand": "Avant le mardi 5 janvier"
   }
  ]
 }
