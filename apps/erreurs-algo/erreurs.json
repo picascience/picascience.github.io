@@ -1,12 +1,12 @@
 {
  "matiere": "Algo et programmation 1",
- "maj": "2026-12-22",
+ "maj": "2026-12-23",
  "reflexes": [
+  "<b>Valeur ou indice ?</b> <code>for x in L</code> donne des valeurs. Si j'écris L[i], il me faut range(len(L)).",
   "<b>return ou print ?</b> « Renvoie » = return, « affiche » = print. Un return arrête la fonction ; sans return, None.",
   "<b>Pseudo-code :</b> ← pour affecter, for i ← 4 to 10 (10 inclus), pas de range ni de deux-points.",
-  "<b>Avant la boucle :</b> chaque variable a une valeur de départ. Un max part de a[0], pas de 0.",
-  "<b>Tableau d'exécution :</b> une ligne par tour, et je change seulement ce que la ligne modifie.",
-  "<b>Teste les petits cas :</b> 0, 1, nombres négatifs, avant de rendre."
+  "<b>Avant la boucle :</b> chaque variable a une valeur de départ. Un max part de L[0], une nouvelle liste part de [].",
+  "<b>Déroule avant de rendre :</b> un tableau, une ligne par tour, et les petits cas : liste vide, 0, 1, négatifs."
  ],
  "chapitres": [
   {
@@ -252,7 +252,8 @@
    "chapitre": 6,
    "source": "Examen 2026, ex. 1",
    "vue": [
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
    "grave": true,
    "titre": "Ajouter i au lieu de x avec append",
@@ -275,6 +276,111 @@
    "juste": "L.pop(0) enlève l'élément d'indice 0 et renvoie cet élément. Avec L = [10, 20, 30], on obtient [20, 30, 10].",
    "pourquoi": "pop(k) renvoie un seul élément. Un sort, un rentre : la longueur ne change pas.",
    "reflexe": "L.append(L.pop(k)) : l'élément passe à la fin, même longueur."
+  },
+  {
+   "id": "a-valeur-indice",
+   "chapitre": 6,
+   "source": "3 fonctions sur les listes",
+   "vue": [
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Utiliser une valeur de la liste comme indice",
+   "faux": "<code>for i in L:<br>&nbsp;&nbsp;&nbsp;&nbsp;if L[i] == x:</code>",
+   "juste": "<code>for i in range(len(L)):<br>&nbsp;&nbsp;&nbsp;&nbsp;if L[i] == x:</code>",
+   "pourquoi": "Avec for i in L, i prend les valeurs de L. Pour L = [4, 4, 1, 4], le premier tour demande L[4] : IndexError.",
+   "reflexe": "Si j'écris L[i], il me faut range(len(L))."
+  },
+  {
+   "id": "a-copie-alias",
+   "chapitre": 6,
+   "source": "sans_doublons",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Croire que C = L fait une copie",
+   "faux": "<code>C = L</code>, puis <code>C.pop(k)</code>",
+   "juste": "<code>C = []</code>, puis on ajoute les éléments voulus avec append",
+   "pourquoi": "C et L sont deux noms pour la même liste : modifier C modifie aussi L.",
+   "reflexe": "Nouvelle liste demandée : je pars de []."
+  },
+  {
+   "id": "a-pop-boucle",
+   "chapitre": 6,
+   "source": "supprimer_tous",
+   "vue": [
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Supprimer des éléments en avançant quand même",
+   "contexte": "Enlever tous les 4 de L = [4, 4, 1, 4], en modifiant L.",
+   "faux": "<code>for i in range(len(L)):<br>&nbsp;&nbsp;&nbsp;&nbsp;if L[i] == x:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L.pop(i)</code>",
+   "juste": "<code>while i &lt; len(L):<br>&nbsp;&nbsp;&nbsp;&nbsp;if L[i] == x:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L.pop(i)<br>&nbsp;&nbsp;&nbsp;&nbsp;else:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i += 1</code>",
+   "pourquoi": "Après un pop, l'élément suivant prend la place i : si i avance, on le saute. Et la liste raccourcit, alors que range ne change pas.",
+   "reflexe": "pop dans une boucle : while, et i avance seulement dans le else."
+  },
+  {
+   "id": "a-range-liste",
+   "chapitre": 6,
+   "source": "sans_doublons",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Donner une liste à range",
+   "faux": "<code>range(i+1, C)</code>",
+   "juste": "<code>range(i+1, len(C))</code>",
+   "pourquoi": "range veut des nombres entiers : avec une liste, c'est un TypeError.",
+   "reflexe": "Dans range, je mets len(L)."
+  },
+  {
+   "id": "a-premiere-apparition",
+   "chapitre": 6,
+   "source": "sans_doublons",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Garder la dernière apparition au lieu de la première",
+   "contexte": "sans_doublons([3, 1, 3, 2, 1]) doit renvoyer [3, 1, 2].",
+   "faux": "<code>for k in range(i+1, len(L))</code> : donne [3, 2, 1]",
+   "juste": "<code>for k in range(i)</code>, ou plus court : <code>if L[i] not in C:</code>",
+   "pourquoi": "Regarder après i élimine les premiers et garde le dernier. Pour garder le premier, on regarde ce qui est avant.",
+   "reflexe": "Garder le premier = regarder avant."
+  },
+  {
+   "id": "a-pop-modulo",
+   "chapitre": 6,
+   "source": "Examen 2026, ex. 1",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Ne pas calculer l'indice donné à pop",
+   "contexte": "L = [8, 16, 32, 64], puis 4 tours de L.append(L.pop(i%2)).",
+   "faux": "[8, 16, 32, 64] : j'ai enlevé l'indice 0 à chaque tour",
+   "juste": "[64, 32, 16, 8]",
+   "pourquoi": "i%2 vaut 0, 1, 0, 1 : aux tours 1 et 3, on enlève l'élément d'indice 1.",
+   "reflexe": "Dans le tableau d'exécution, une colonne pour l'indice calculé."
+  },
+  {
+   "id": "a-deux-points",
+   "chapitre": 6,
+   "source": "sans_doublons, supprimer_tous",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Oublier les deux-points en Python",
+   "faux": "<code>def sans_doublons(L)</code>",
+   "juste": "<code>def sans_doublons(L):</code>",
+   "pourquoi": "Sans les deux-points, c'est une SyntaxError : rien ne s'exécute.",
+   "reflexe": "def, for, while, if, else : la ligne finit par « : »."
   },
   {
    "id": "a-global-parametre",
@@ -323,6 +429,18 @@
  ],
  "progres": [
   {
+   "date": "2026-12-23",
+   "source": "append et pop",
+   "avant": "Tu croyais que pop renvoyait le reste de la liste.",
+   "apres": "Tu as déroulé seul L.append(L.pop(i)) sur 3 tours, sans faute."
+  },
+  {
+   "date": "2026-12-23",
+   "source": "supprimer_tous",
+   "avant": "Deux versions qui plantaient : les indices se décalaient après chaque pop.",
+   "apres": "Après correction, tu l'as réécrite de mémoire, déroulée sans faute, et tu as trouvé ce qui se passe si i avance toujours."
+  },
+  {
    "date": "2026-12-21",
    "source": "TD 2.4",
    "avant": "Tu écrivais print là où l'énoncé disait « renvoie ».",
@@ -360,6 +478,14 @@
   }
  ],
  "a_reprendre": [
+  {
+   "quoi": "Sur feuille blanche : indice_max, sans_doublons et supprimer_tous, puis les tester en Python.",
+   "quand": "Jeudi 24 décembre, puis lundi 28"
+  },
+  {
+   "quoi": "Examen 2026, ex. 1 : refaire le tableau de L.append(L.pop(i%2)).",
+   "quand": "Jeudi 24 décembre"
+  },
   {
    "quoi": "Sur feuille blanche : pgcdParEuclide en pseudo-code, puis le dérouler sur (60, 36).",
    "quand": "Mercredi 23 décembre"
