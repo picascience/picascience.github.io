@@ -1,12 +1,12 @@
 {
  "matiere": "Analyse 1",
- "maj": "2026-12-21",
+ "maj": "2026-12-23",
  "reflexes": [
-  "<b>∃ puis ∀ :</b> pour un maximum, le point est fixé avant le « pour tout x ».",
-  "<b>Sur quel ensemble ?</b> Chaque inégalité a son « ∀x ∈ … », et chaque élément construit doit être dans l'ensemble.",
-  "<b>Théorème complet :</b> hypothèses exactes, puis conclusion. Archimède : a &gt; 0 suffit. TVI : « entre f(a) et f(b) ».",
-  "<b>Sup en 2 étapes :</b> majorant, puis ε. Au brouillon on remonte, sur la copie on redescend.",
-  "<b>Relis l'énoncé</b> avant ta première ligne et avant ta conclusion : signe, intervalle, nom de la fonction."
+  "<b>Teste avec n = 1 :</b> après chaque calcul et chaque majoration, et compare ta conclusion aux premiers termes.",
+  "<b>Ne pars pas de la conclusion :</b> « … &lt; ε » arrive à la dernière ligne. Transformer, majorer, puis Archimède.",
+  "<b>Valeur absolue et sens :</b> la chaîne commence par |u<sub>n</sub> − ℓ|, et majorer une fraction = minorer son dénominateur.",
+  "<b>∃ puis ∀ :</b> pour un maximum, le point est fixé avant le « pour tout x ». Et chaque élément construit doit être dans l'ensemble.",
+  "<b>Définition et théorème complets :</b> hypothèses exactes, puis conclusion, sans mélanger les deux. TVI : « entre f(a) et f(b) »."
  ],
  "chapitres": [
   {
@@ -65,7 +65,10 @@
    "source": "sup C puis sup E",
    "vue": [
     "2026-12-21",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-23"
    ],
    "grave": true,
    "titre": "Partir de ce qu'il faut démontrer",
@@ -125,7 +128,9 @@
    "chapitre": 1,
    "source": "sup E",
    "vue": [
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-23",
+    "2026-12-23"
    ],
    "grave": false,
    "titre": "Se tromper en remplaçant n par n + 1",
@@ -154,7 +159,8 @@
    "source": "Exo 7.3 puis quiz",
    "vue": [
     "2026-12-17",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-23"
    ],
    "grave": false,
    "titre": "Écrire « = » à la place de « tend vers »",
@@ -218,6 +224,121 @@
    "juste": "(x<sub>n</sub>)<sub>n∈ℕ*</sub> est croissante",
    "pourquoi": "L'énoncé définit f<sub>n</sub> pour n ≥ 1 : x<sub>0</sub> n'existe pas.",
    "reflexe": "Recopie l'ensemble d'indices de l'énoncé."
+  },
+  {
+   "id": "s-valeur-absolue",
+   "chapitre": 2,
+   "source": "Limite avec ε",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Majorer uₙ − ℓ sans la valeur absolue",
+   "contexte": "w<sub>n</sub> = (n² + (−1)<sup>n</sup>)/(n² + 1). Montrer que la limite est 1.",
+   "faux": "w<sub>n</sub> − 1 ≤ 0 &lt; ε, donc w<sub>n</sub> converge vers 1",
+   "juste": "|w<sub>n</sub> − 1| = |(−1)<sup>n</sup> − 1|/(n² + 1) ≤ 2/(n² + 1) &lt; 2/N &lt; ε",
+   "pourquoi": "Être négatif ne veut pas dire être proche de 0. Avec ce raisonnement, w<sub>n</sub> convergerait aussi vers 1000.",
+   "reflexe": "Ma dernière ligne commence par |u<sub>n</sub> − ℓ|."
+  },
+  {
+   "id": "s-archimede-b",
+   "chapitre": 2,
+   "source": "Limite avec ε",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Appliquer Archimède avec un b qui n'apprend rien",
+   "faux": "Archimède avec a = ε et b = 0 : Nε &gt; 0. Puis j'utilise 1/N &lt; ε.",
+   "juste": "|w<sub>n</sub> − 1| ≤ 2/(n² + 1), donc b = 2 : Nε &gt; 2, donc 2/N &lt; ε",
+   "pourquoi": "Nε &gt; 0 est toujours vrai. Le b se lit à la fin du brouillon : c'est le numérateur du majorant.",
+   "reflexe": "b = le numérateur de mon majorant."
+  },
+  {
+   "id": "s-inverse-ordre",
+   "chapitre": 2,
+   "source": "√(n+1) − √n",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Majorer le dénominateur pour majorer une fraction",
+   "faux": "√n ≤ n et √(n+1) ≤ n + 1, donc 1/(√(n+1) + √n) ≤ 1/(2n + 1)",
+   "juste": "√(n+1) + √n &gt; √n, donc 1/(√(n+1) + √n) &lt; 1/√n",
+   "pourquoi": "Passer à l'inverse retourne l'ordre. Test avec n = 1 : 0,414 ≤ 0,333 est faux.",
+   "reflexe": "Majorer une fraction positive = minorer son dénominateur."
+  },
+  {
+   "id": "s-somme-terme",
+   "chapitre": 2,
+   "source": "Encadrement",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Faire tendre un terme vers 0 en oubliant la somme",
+   "contexte": "u<sub>n</sub> = somme de k = 1 à n de n/(n² + k).",
+   "faux": "1/(n+1) tend vers 0, donc la somme des n termes tend vers 0",
+   "juste": "La somme de k = 1 à n de 1/(n+1) vaut n/(n+1), qui tend vers 1",
+   "pourquoi": "Chaque terme tend vers 0, mais il y en a n. Un terme qui ne dépend pas de k se multiplie par le nombre de termes.",
+   "reflexe": "Terme sans k : somme = nombre de termes × terme."
+  },
+  {
+   "id": "s-adjacentes-def",
+   "chapitre": 2,
+   "source": "Suites adjacentes",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": true,
+   "titre": "Mettre la conclusion du théorème dans la définition des suites adjacentes",
+   "faux": "u<sub>n</sub> ≤ v<sub>n</sub>, (u<sub>n</sub>) croissante, (v<sub>n</sub>) décroissante et elles convergent vers la même limite",
+   "juste": "Définition : (u<sub>n</sub>) croissante, (v<sub>n</sub>) décroissante, v<sub>n</sub> − u<sub>n</sub> → 0.<br>Théorème : elles convergent alors vers la même limite.",
+   "pourquoi": "La convergence est ce que le théorème donne. Si elle était dans la définition, il faudrait déjà la prouver.",
+   "reflexe": "Définition = ce que je vérifie. Théorème = ce que je gagne."
+  },
+  {
+   "id": "s-somme-fractions",
+   "chapitre": 2,
+   "source": "Sₙ croissante",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Mal additionner deux fractions",
+   "faux": "1/(2n+2) + 1/(2n) = (4n² + 4n + 4n² + 4n)/(4n² + 4)",
+   "juste": "1/a + 1/b = (a + b)/(ab)<br>Ici, mieux : 1/(n+1) = 2/(2n+2), donc S<sub>n+1</sub> − S<sub>n</sub> = 1/(2n+1) − 1/(2n+2)",
+   "pourquoi": "Le numérateur est une somme, pas un produit. Et 2n(2n + 2) = 4n² + 4n.",
+   "reflexe": "Avant de développer, je cherche un dénominateur commun."
+  },
+  {
+   "id": "s-changement-indice",
+   "chapitre": 2,
+   "source": "Sₙ croissante",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Changer les bornes d'une somme sans changer le terme",
+   "faux": "Somme de k = n+1 à 2n de 1/k = somme de k = 1 à n de 1/k",
+   "juste": "Somme de k = n+1 à 2n de 1/k = somme de k = 1 à n de 1/(n + k)",
+   "pourquoi": "Pour n = 2 : 1/3 + 1/4 n'est pas 1 + 1/2.",
+   "reflexe": "Je change les bornes, donc je change le terme. Test avec n = 2."
+  },
+  {
+   "id": "s-factorisation",
+   "chapitre": 2,
+   "source": "Limite avec ε",
+   "vue": [
+    "2026-12-23"
+   ],
+   "grave": false,
+   "titre": "Mal factoriser le dénominateur",
+   "contexte": "v<sub>n</sub> = (3n + 2)/(2n + 1), calcul de v<sub>n</sub> − 3/2.",
+   "faux": "4n + 2 = 2(n + 1)",
+   "juste": "4n + 2 = 2(2n + 1)",
+   "pourquoi": "Test avec n = 0 : v<sub>0</sub> − 3/2 = 1/2, et 1/(4×0 + 2) = 1/2.",
+   "reflexe": "Je teste mon calcul avec n = 0 ou n = 1."
   },
   {
    "id": "l-delta-dans-f",
@@ -589,6 +710,30 @@
  ],
  "progres": [
   {
+   "date": "2026-12-23",
+   "source": "Archimède",
+   "avant": "Lundi, tu l'avais mal énoncé trois fois.",
+   "apres": "Juste du premier coup, avec a &gt; 0 comme seule condition."
+  },
+  {
+   "date": "2026-12-23",
+   "source": "Limite avec ε",
+   "avant": "Ta première preuve supposait ce qu'il fallait démontrer.",
+   "apres": "En fin de séance, tu as rédigé seul et sans faute la preuve que (5n − 2)/(3n + 4) tend vers 5/3."
+  },
+  {
+   "date": "2026-12-23",
+   "source": "√(n+1) − √n",
+   "avant": "Ta majoration allait dans le mauvais sens.",
+   "apres": "Avec des indices, tu as corrigé, et tu as eu seul l'idée de prendre N² comme rang."
+  },
+  {
+   "date": "2026-12-23",
+   "source": "Suites adjacentes",
+   "avant": "Tu mélangeais la définition et le théorème.",
+   "apres": "Tu as vérifié les trois points un par un sur S<sub>n</sub> et S<sub>n</sub> + 1/n, sans faute de calcul."
+  },
+  {
    "date": "2026-12-21",
    "source": "sup C puis sup E",
    "avant": "Pour sup C = 1, il a fallu te montrer la rédaction de l'étape « majorant ».",
@@ -657,8 +802,12 @@
  ],
  "a_reprendre": [
   {
-   "quoi": "Chapitre 1 : écrire de mémoire Archimède et la caractérisation de la borne sup, puis refaire la preuve de sup C = 1.",
-   "quand": "Mardi 22 décembre, puis jeudi 24"
+   "quoi": "Chapitre 2 : refaire seul, sur feuille blanche, la preuve que √(n+1) − √n tend vers 0 et S<sub>n+1</sub> − S<sub>n</sub>.",
+   "quand": "Vendredi 25 décembre, puis mercredi 30"
+  },
+  {
+   "quoi": "Chapitre 1 : écrire de mémoire la caractérisation de la borne sup, puis refaire la preuve de sup C = 1. (Archimède : fait le 23.)",
+   "quand": "Jeudi 24 décembre"
   },
   {
    "quoi": "Chapitre 1 : √2 irrationnel et segments emboîtés, pas encore vus ensemble.",
