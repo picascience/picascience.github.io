@@ -1,12 +1,12 @@
 {
  "matiere": "Algo et programmation 1",
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "reflexes": [
+  "<b>Même liste ou nouvelle liste ?</b> append, L[i] = … et += modifient la liste d'origine. L = … crée une nouvelle flèche.",
   "<b>Valeur ou indice ?</b> <code>for x in L</code> donne des valeurs. Si j'écris L[i], il me faut range(len(L)).",
   "<b>return ou print ?</b> « Renvoie » = return, « affiche » = print. Un return arrête la fonction ; sans return, None.",
-  "<b>Pseudo-code :</b> ← pour affecter, for i ← 4 to 10 (10 inclus), pas de range ni de deux-points.",
-  "<b>Avant la boucle :</b> chaque variable a une valeur de départ. Un max part de L[0], une nouvelle liste part de [].",
-  "<b>Déroule avant de rendre :</b> un tableau, une ligne par tour, et les petits cas : liste vide, 0, 1, négatifs."
+  "<b>Avant la boucle :</b> compteur, indice et nouvelle liste ont une valeur de départ. Un max part de L[0].",
+  "<b>Avant de rendre :</b> les deux-points, les parenthèses, le nom exact de la fonction, puis un petit cas déroulé à la main."
  ],
  "chapitres": [
   {
@@ -127,6 +127,21 @@
    "contexte": "On oublie la ligne n = n // 10 dans la boucle while n &gt; 0."
   },
   {
+   "id": "a-compteur-dans-while",
+   "chapitre": 2,
+   "source": "supprimer_tous",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Mettre les départs au mauvais endroit",
+   "contexte": "Compter les éléments supprimés dans L = [4, 4, 1, 4].",
+   "faux": "<code>while i &lt; len(L):<br>&nbsp;&nbsp;&nbsp;&nbsp;c = 0<br>&nbsp;&nbsp;&nbsp;&nbsp;...</code>",
+   "juste": "<code>c = 0<br>i = 0<br>while i &lt; len(L):<br>&nbsp;&nbsp;&nbsp;&nbsp;...</code>",
+   "pourquoi": "i n'avait aucune valeur avant le while : ça plante. Et c = 0 dans la boucle remet le compteur à zéro à chaque tour : 1 au lieu de 3.",
+   "reflexe": "Compteur et indice : je les initialise avant le while."
+  },
+  {
    "id": "a-print-return",
    "chapitre": 3,
    "source": "f(5), g(4), nb_premiers",
@@ -163,7 +178,8 @@
    "source": "contient2(0, 0), puis g(4)",
    "vue": [
     "2026-12-21",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-24"
    ],
    "grave": true,
    "titre": "Oublier que sans return, on récupère None",
@@ -203,6 +219,23 @@
    "pourquoi": "a et b sont déjà déclarés dans les parenthèses. Avant Begin, on ne met que les variables nouvelles, et seulement si on s'en sert.",
    "reflexe": "Arguments : déjà déclarés. Avant Begin : seulement les nouvelles variables utilisées.",
    "question": "Qu'est-ce qui est en trop ?"
+  },
+  {
+   "id": "a-nom-fonction",
+   "chapitre": 3,
+   "source": "supprimer_tous, transposee, indice_max",
+   "vue": [
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Changer le nom de la fonction demandée",
+   "faux": "<code>def sup_tout(L, x):</code>, <code>def transpose(M):</code>, <code>def indice max(L):</code>",
+   "juste": "<code>def supprimer_tous(L, x):</code>, <code>def transposee(M):</code>, <code>def indice_max(L):</code>",
+   "pourquoi": "Si un autre programme appelle la fonction avec le nom de l'énoncé, il ne la trouve pas. Et une espace dans un nom est une erreur de syntaxe.",
+   "reflexe": "Je recopie le nom exact de l'énoncé, avec les _."
   },
   {
    "id": "a-max-compare",
@@ -298,7 +331,8 @@
    "chapitre": 6,
    "source": "sans_doublons",
    "vue": [
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "grave": true,
    "titre": "Croire que C = L fait une copie",
@@ -373,7 +407,10 @@
    "chapitre": 6,
    "source": "sans_doublons, supprimer_tous",
    "vue": [
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24"
    ],
    "grave": false,
    "titre": "Oublier les deux-points en Python",
@@ -381,6 +418,152 @@
    "juste": "<code>def sans_doublons(L):</code>",
    "pourquoi": "Sans les deux-points, c'est une SyntaxError : rien ne s'exécute.",
    "reflexe": "def, for, while, if, else : la ligne finit par « : »."
+  },
+  {
+   "id": "a-plus-emboite",
+   "chapitre": 6,
+   "source": "Listes et fonctions",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Croire que + emboîte les listes",
+   "faux": "[1] + [4] = [[1], [4]]",
+   "juste": "[1] + [4] = [1, 4]",
+   "pourquoi": "+ colle les éléments bout à bout. C'est append([4]) qui met une liste dans la liste : [1, [4]].",
+   "reflexe": "+ colle, append([…]) emboîte."
+  },
+  {
+   "id": "a-copie-tranche",
+   "chapitre": 6,
+   "source": "Listes de listes",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Oublier que L[:] est une copie",
+   "contexte": "<code>L = [1, 2]<br>M = [L, L[:], L]<br>L.append(3)<br>M[1][0] = 9<br>M[2] = [7]</code>",
+   "faux": "M = [[1, 2, 3], [9, 2, 3], [7]]",
+   "juste": "M = [[1, 2, 3], [9, 2], [7]]",
+   "pourquoi": "M[0] est L elle-même, donc elle reçoit le 3. M[1] est une copie faite avant : elle ne bouge pas.",
+   "reflexe": "L[:] : je dessine une nouvelle liste."
+  },
+  {
+   "id": "a-print-incomplet",
+   "chapitre": 6,
+   "source": "Listes de listes",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Oublier une des valeurs du print",
+   "faux": "print(M, L) : seulement M",
+   "juste": "M, puis L, sur la même ligne",
+   "pourquoi": "Chaque argument de print est affiché, séparé par une espace.",
+   "reflexe": "Je compte les virgules dans le print."
+  },
+  {
+   "id": "a-fois-liste",
+   "chapitre": 7,
+   "source": "Listes de listes",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Croire que [[0] * 3] * 2 crée deux lignes",
+   "contexte": "<code>M = [[0] * 3] * 2<br>M[0][1] = 5</code>",
+   "faux": "[[0, 5, 0], [0, 0, 0]]",
+   "juste": "[[0, 5, 0], [0, 5, 0]]",
+   "pourquoi": "* 2 met deux fois la même ligne : changer l'une change l'autre.",
+   "reflexe": "Vraie matrice : <code>[[0] * p for i in range(n)]</code>"
+  },
+  {
+   "id": "a-range-oublie",
+   "chapitre": 7,
+   "source": "Afficher une colonne",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Oublier range devant len",
+   "faux": "<code>for i in len(M):</code>",
+   "juste": "<code>for i in range(len(M)):</code>",
+   "pourquoi": "len(M) est un nombre, et on ne peut pas parcourir un nombre : TypeError.",
+   "reflexe": "for i in range(len(…)) : les deux ensemble."
+  },
+  {
+   "id": "a-transposee-bornes",
+   "chapitre": 7,
+   "source": "transposee",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Mélanger lignes et colonnes",
+   "contexte": "Transposer une matrice qui n'est pas carrée.",
+   "faux": "<code>for i in range(len(M)):<br>&nbsp;&nbsp;&nbsp;&nbsp;for j in range(len(M[0])):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;... M[j][i]</code>",
+   "juste": "<code>for i in range(len(M[0])):<br>&nbsp;&nbsp;&nbsp;&nbsp;for j in range(len(M)):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;... M[j][i]</code>",
+   "pourquoi": "Le premier indice est la ligne : il va jusqu'à len(M). Sur une matrice 2 × 3, ta version demande une ligne 2 qui n'existe pas : IndexError.",
+   "reflexe": "Premier crochet : len(M). Deuxième : len(M[0])."
+  },
+  {
+   "id": "a-ligne-par-case",
+   "chapitre": 7,
+   "source": "transposee",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Ajouter une ligne pour chaque case",
+   "contexte": "Transposer [[1, 2], [3, 4]].",
+   "faux": "<code>K.append([M[j][i]])</code> dans les deux boucles : [[1], [3], [2], [4]]",
+   "juste": "<code>ligne = []</code> avant la boucle sur j, <code>K.append(ligne)</code> après : [[1, 3], [2, 4]]",
+   "pourquoi": "On remplit une ligne entière, puis on la range une seule fois.",
+   "reflexe": "Ligne vide, je remplis, je range."
+  },
+  {
+   "id": "a-voisins-formule",
+   "chapitre": 7,
+   "source": "somme_voisins",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Écrire les 8 voisins à la main",
+   "faux": "M[i+1][j] compté deux fois, M[i][j-1] et M[i][j+1] oubliés",
+   "juste": "Deux boucles : a de i-1 à i+1, b de j-1 à j+1",
+   "pourquoi": "Avec 8 termes écrits à la main, on en oublie ou on en double : 38 au lieu de 40 au centre.",
+   "reflexe": "Voisinage = deux boucles, range(i-1, i+2)."
+  },
+  {
+   "id": "a-voisins-bords",
+   "chapitre": 7,
+   "source": "somme_voisins",
+   "vue": [
+    "2026-12-24",
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Mal gérer les cases hors de la matrice",
+   "contexte": "Somme des voisins de la case (0, 0) dans [[1, 2, 3], [4, 5, 6], [7, 8, 9]].",
+   "faux": "<code>if a &lt; 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;a += 1</code>",
+   "juste": "<code>if a in range(len(M)) and b in range(len(M[0])):<br>&nbsp;&nbsp;&nbsp;&nbsp;s += M[a][b]</code>",
+   "pourquoi": "Décaler a fait compter une autre case à la place : 26 au lieu de 11 dans le coin. Et sans test, M[-1] ne plante pas : Python prend la dernière ligne.",
+   "reflexe": "Une case dehors, je l'ignore, je ne la remplace pas."
+  },
+  {
+   "id": "a-indice-illisible",
+   "chapitre": 7,
+   "source": "transposee",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Corriger un indice par-dessus l'ancien",
+   "faux": "Un i écrit par-dessus un j dans M[j][?]",
+   "juste": "Barrer, puis réécrire à côté",
+   "pourquoi": "M[j][i] est juste, M[j][j] est faux : si on ne peut pas lire, la réponse peut être comptée fausse.",
+   "reflexe": "Je barre et je réécris à côté."
   },
   {
    "id": "a-global-parametre",
@@ -396,6 +579,24 @@
    "pourquoi": "Python interdit qu'un même nom soit paramètre et global dans la même fonction.",
    "reflexe": "Avant de dérouler, je compare la ligne global et les paramètres.",
    "contexte": "<code>def f(x):<br>&nbsp;&nbsp;&nbsp;&nbsp;global x</code>"
+  },
+  {
+   "id": "a-egal-recolle",
+   "chapitre": 8,
+   "source": "Listes et fonctions",
+   "vue": [
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Croire que L = … modifie la liste d'origine",
+   "contexte": "<code>def f(L, M):<br>&nbsp;&nbsp;&nbsp;&nbsp;L.append([0])<br>&nbsp;&nbsp;&nbsp;&nbsp;M = M + [0]<br>&nbsp;&nbsp;&nbsp;&nbsp;M[0] = 9<br>&nbsp;&nbsp;&nbsp;&nbsp;return M<br><br>L = [1]<br>M = [2]<br>print(f(L, M), L, M)</code>",
+   "faux": "[9, 0] [1, [0]] [9, 0]",
+   "juste": "[9, 0] [1, [0]] [2]",
+   "pourquoi": "M = M + [0] crée une nouvelle liste, connue seulement dans la fonction. Le 9 va dans celle-là, et le M de dehors ne bouge pas.",
+   "reflexe": "Juste le nom avant = : nouvelle flèche. append, L[i] = … et += : la liste d'origine change."
   },
   {
    "id": "a-rec-zero",
@@ -428,6 +629,30 @@
   }
  ],
  "progres": [
+  {
+   "date": "2026-12-24",
+   "source": "indice_max et sans_doublons",
+   "avant": "La veille, les deux plantaient ou donnaient un mauvais résultat.",
+   "apres": "Réécrites sur feuille blanche, sans indice : justes sur tous les tests."
+  },
+  {
+   "date": "2026-12-24",
+   "source": "pop(i%2)",
+   "avant": "Tu enlevais l'indice 0 à chaque tour.",
+   "apres": "Tableau d'exécution complet et juste : [64, 32, 16, 8]."
+  },
+  {
+   "date": "2026-12-24",
+   "source": "transposee",
+   "avant": "IndexError, et une ligne par case.",
+   "apres": "Après l'explication, les deux boucles et la ligne sont à la bonne place. À refaire sans aide."
+  },
+  {
+   "date": "2026-12-24",
+   "source": "somme_voisins",
+   "avant": "8 termes écrits à la main, faux au centre et dans les coins.",
+   "apres": "Deux boucles et une seule condition : juste sur les 9 cases. À refaire sans aide."
+  },
   {
    "date": "2026-12-23",
    "source": "append et pop",
@@ -479,12 +704,16 @@
  ],
  "a_reprendre": [
   {
-   "quoi": "Sur feuille blanche : indice_max, sans_doublons et supprimer_tous, puis les tester en Python.",
-   "quand": "Jeudi 24 décembre, puis lundi 28"
+   "quoi": "Sur feuille blanche, sans aide : transposee et somme_voisins.",
+   "quand": "Samedi 26 décembre, puis lundi 28"
   },
   {
-   "quoi": "Examen 2026, ex. 1 : refaire le tableau de L.append(L.pop(i%2)).",
-   "quand": "Jeudi 24 décembre"
+   "quoi": "Refaire le programme avec M = M + [0] et M[0] = 9, en dessinant les flèches.",
+   "quand": "Samedi 26 décembre"
+  },
+  {
+   "quoi": "Sur feuille blanche : indice_max, sans_doublons et supprimer_tous.",
+   "quand": "Lundi 28 décembre"
   },
   {
    "quoi": "Sur feuille blanche : pgcdParEuclide en pseudo-code, puis le dérouler sur (60, 36).",
@@ -499,7 +728,7 @@
    "quand": "Cette semaine"
   },
   {
-   "quoi": "Examen 2026, ex. 1 : finir le dictionnaire (i = 1, i = 2), puis la liste avec append et pop, sans la ligne global x.",
+   "quoi": "Examen 2026, ex. 1 : finir le dictionnaire (i = 1, i = 2).",
    "quand": "Mercredi 23 décembre"
   },
   {
