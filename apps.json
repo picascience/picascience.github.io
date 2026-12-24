@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-24T00:25:02.093Z",
+  "generated": "2026-12-24T00:26:48.729Z",
   "apps": [
+    {
+      "name": "Ma Police",
+      "emoji": "✍️",
+      "colors": [
+        "#0b1f4b",
+        "#2f6bff"
+      ],
+      "category": "Outils",
+      "added": "2026-12-24",
+      "description": "Écris avec ta propre écriture, enregistre en image et installe la police sur l'iPhone",
+      "icon": "apps/ma-police/icon.svg",
+      "id": "ma-police"
+    },
     {
       "name": "Ouvre-Tout",
       "emoji": "🗝️",

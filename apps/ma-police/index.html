@@ -1,0 +1,70 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ma Police</title>
+<style>
+@font-face{font-family:"KM";src:url(karim-manuscrit.ttf);font-display:block}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#e9edf6;color:#16203a;font:16px/1.4 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+nav{display:flex;gap:4px;margin:12px 16px;background:#d6ddee;border-radius:12px;padding:3px;flex:none}
+nav button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:15px;color:#465274}
+nav button[aria-selected=true]{background:#fff;color:#1b3a9c}
+section{flex:1;min-height:0;display:none;flex-direction:column}section.on{display:flex}
+#txt{flex:1;min-height:0;width:100%;border:0;outline:0;resize:none;border-radius:0;padding:0 18px 20px 58px;font-family:"KM",cursive;font-feature-settings:"calt";-webkit-appearance:none;caret-color:#d23}
+.bar{flex:none;background:#fff;padding:10px 16px calc(34px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:8px}
+.ink{width:44px;height:44px;padding:8px;flex:none}.ink i{display:block;width:28px;height:28px;border-radius:50%;background:var(--c)}
+.ink[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:#1b46b8}
+.go{flex:1;min-height:48px;border-radius:13px;background:#1b46b8;color:#fff;font-weight:600}.alt{flex:none;min-height:48px;padding:0 16px;border-radius:13px;background:#e4eaf8;color:#1b3a9c;font-weight:600}
+.scroll{overflow:auto;padding:4px 16px 60px;-webkit-overflow-scrolling:touch}
+h2{font-size:16px;margin:18px 0 8px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.gl button{background:#fff;border-radius:10px;height:76px;font:31px/1.5 "KM";color:#1b3a9c;position:relative;overflow:hidden;padding:0 0 10px}
+.gl small{position:absolute;left:7px;top:4px;font:12px/1 -apple-system,system-ui,sans-serif;color:#66718f}
+.card{background:#fff;border-radius:16px;padding:18px;margin-top:6px}.card p{margin:0 0 14px}.card .go{width:100%;margin-bottom:8px}.card .alt{width:100%}
+ol{margin:0 0 16px;padding-left:22px}li{margin:7px 0}
+#ov{position:fixed;inset:0;background:#0b1430ee;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 20px 44px;color:#fff;text-align:center}#ov.on{display:flex}#ov img{max-width:100%;max-height:68vh;border-radius:8px}#ov .r{display:flex;gap:10px;width:100%;max-width:420px}
+:focus-visible{outline:3px solid #6f97ff;outline-offset:2px}#txt:focus-visible{outline:0}
+</style></head><body>
+<nav role="tablist"><button role="tab" data-t="ecrire" aria-selected="true">Écrire</button><button role="tab" data-t="lettres" aria-selected="false">Lettres</button><button role="tab" data-t="installer" aria-selected="false">Installer</button></nav>
+<section id="ecrire" class="on"><textarea id="txt" aria-label="Ton texte" autocapitalize="sentences" spellcheck="false" placeholder="Écris ici…"></textarea>
+<div class="bar"><div class="row" id="inks"></div><div class="row"><span style="font-size:14px">A</span><input id="sz" type="range" min="22" max="80" aria-label="Taille"><span style="font-size:24px">A</span></div>
+<div class="row"><button class="alt" id="clr">Effacer</button><button class="alt" id="pap">Page blanche</button><button class="go" id="img">Image</button></div></div></section>
+<section id="lettres"><div class="scroll" id="gl"></div></section>
+<section id="installer"><div class="scroll"><h2>Sur l'iPhone, gratuitement</h2><div class="card"><ol><li>Touche « Ouvrir dans Safari ».</li><li>Dans Safari, touche « Installer sur l'iPhone », puis Autoriser.</li><li>Ouvre Réglages, touche « Profil téléchargé », puis Installer.</li></ol><button class="go" id="saf">Ouvrir dans Safari</button><button class="alt" id="cp">Copier le lien</button></div>
+<h2>Où elle marche</h2><div class="card"><p style="margin:0">Dans les applis qui laissent choisir une police installée, comme Pages ou Keynote. Dans WhatsApp ou les SMS, on ne peut pas changer la police : utilise plutôt « Image » dans l'onglet Écrire.</p></div></div></section>
+<div id="ov"><img alt="Ton texte en image"><div>Appuie longtemps sur l'image pour l'enregistrer.</div><div class="r"><button class="alt" id="fer">Fermer</button><button class="go" id="par">Partager</button></div></div>
+<script>
+const $=s=>document.querySelector(s),K='ma-police:';
+const st={txt:"Salam, moi c'est Karim !\nÇa, c'est ma vraie écriture.",sz:38,ink:'#1b2f8f',pap:1};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K+'etat')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K+'etat',JSON.stringify(st))}catch(e){}};
+const T=$('#txt'),inks={Bleu:'#1b2f8f',Noir:'#1d1d22',Rouge:'#c0262d',Vert:'#14703f',Violet:'#6b2fa0'};
+const LH=()=>Math.round(st.sz*1.6/4)*4, BL=()=>(LH()-1.42*st.sz)/2+st.sz;
+for(const[n,c]of Object.entries(inks)){const b=document.createElement('button');b.className='ink';b.style.setProperty('--c',c);b.setAttribute('aria-label','Encre '+n);b.dataset.c=c;b.innerHTML='<i></i>';b.onclick=()=>{st.ink=c;draw()};$('#inks').append(b)}
+function draw(){const L=LH(),y=BL();T.style.fontSize=st.sz+'px';T.style.lineHeight=L+'px';T.style.color=st.ink;
+ T.style.backgroundColor='#fdfdfb';T.style.backgroundAttachment='local,local,local';
+ T.style.backgroundImage=st.pap?`linear-gradient(90deg,transparent 45px,#e58a94 45px,#e58a94 46.5px,transparent 46.5px),linear-gradient(#a79bd0 1.4px,transparent 1.4px),linear-gradient(#cfdcf2 1px,transparent 1px)`:'none';
+ T.style.backgroundSize=`100% 100%,100% ${L}px,100% ${L/4}px`;T.style.backgroundPosition=`0 0,0 ${y}px,0 ${y}px`;T.style.backgroundRepeat='repeat-y,repeat,repeat';
+ $('#pap').textContent=st.pap?'Page blanche':'Page cahier';document.querySelectorAll('.ink').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.ink));save()}
+T.value=st.txt;$('#sz').value=st.sz;T.oninput=()=>{st.txt=T.value;save()};$('#sz').oninput=e=>{st.sz=+e.target.value;draw()};
+$('#clr').onclick=()=>{T.value=st.txt='';save();T.focus()};$('#pap').onclick=()=>{st.pap=st.pap?0:1;draw()};
+function tab(n){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===n));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===n))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+for(const[h,s]of[['Minuscules','abcdefghijklmnopqrstuvwxyz'],['Majuscules','ABCDEFGHIJKLMNOPQRSTUVWXYZ'],['Accents','éèêëàâçùûîïôœÉÈÀÇ'],['Chiffres','0123456789'],['Signes','.,;:!?\'"()-+=×/%€@#*<>«»→']]){
+ const t=document.createElement('h2');t.textContent=h;const g=document.createElement('div');g.className='gl';
+ for(const c of s){const b=document.createElement('button');const m=document.createElement('small');m.textContent=c;b.append(c,m);b.setAttribute('aria-label','Ajouter '+c);b.onclick=()=>{T.value=st.txt=T.value+c;save();b.animate([{background:'#cfdcff'},{background:'#fff'}],400)};g.append(b)}$('#gl').append(t,g)}
+let blob;
+async function image(){await document.fonts.load('40px KM');const W=T.clientWidth,L=LH(),S=3,c=document.createElement('canvas'),x=c.getContext('2d'),f=st.sz+'px KM',ml=st.pap?58:24,mw=W-ml-18;x.font=f;const out=[];
+ for(const p of(T.value||' ').split('\n')){let l='';for(let w of p.split(/(?<= )/)){if(l&&x.measureText((l+w).trimEnd()).width>mw){out.push(l);l=''}while(x.measureText(w.trimEnd()).width>mw&&w.length>1){let n=w.length-1;while(n>1&&x.measureText(w.slice(0,n)).width>mw)n--;out.push(w.slice(0,n));w=w.slice(n)}l+=w}out.push(l)}
+ const H=(out.length+1)*L,s=Math.min(S,Math.sqrt(16e6/(W*H)));c.width=W*s;c.height=H*s;x.scale(s,s);x.fillStyle='#fdfdfb';x.fillRect(0,0,W,H);
+ if(st.pap){for(let i=-4;i*L/4+BL()<H;i++){const y=BL()+i*L/4;x.fillStyle=i%4?'#cfdcf2':'#a79bd0';x.fillRect(0,y,W,i%4?1:1.4)}x.fillStyle='#e58a94';x.fillRect(45,0,1.5,H)}
+ x.font=f;x.fillStyle=st.ink;out.forEach((l,i)=>x.fillText(l,ml,i*L+BL()));
+ blob=await new Promise(r=>c.toBlob(r,'image/png'));$('#ov img').src=URL.createObjectURL(blob);$('#ov').classList.add('on')}
+$('#img').onclick=()=>{T.blur();image()};$('#fer').onclick=()=>{$('#ov').classList.remove('on');URL.revokeObjectURL($('#ov img').src)};
+$('#par').onclick=async()=>{const f=new File([blob],'mon-ecriture.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{const a=document.createElement('a');a.href=$('#ov img').src;a.download=f.name;a.click()}};
+const U=new URL('installer.html',location.href).href;
+$('#saf').onclick=()=>{let w=window;try{if(top.location.host)w=top}catch(e){}if(w.navigator.standalone)w.location.href=U.replace(/^http/,'x-safari-http');else w.location.href=U};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(U);$('#cp').textContent='Lien copié, colle-le dans Safari'}catch(e){prompt('Copie ce lien dans Safari',U)}};
+draw();
+</script></body></html>

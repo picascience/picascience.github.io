@@ -1,0 +1,9 @@
+{
+  "name": "Ma Police",
+  "emoji": "✍️",
+  "colors": ["#0b1f4b", "#2f6bff"],
+  "category": "Outils",
+  "added": "2026-12-24",
+  "description": "Écris avec ta propre écriture, enregistre en image et installe la police sur l'iPhone",
+  "icon": "icon.svg"
+}
