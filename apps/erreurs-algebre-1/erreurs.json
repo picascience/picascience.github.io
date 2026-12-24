@@ -1,11 +1,11 @@
 {
  "matiere": "Algèbre 1",
- "maj": "2026-12-22",
+ "maj": "2026-12-24",
  "reflexes": [
+  "<b>Le i :</b> avant chaque cadre, je compare ma ligne à l'énoncé et je cherche le i.",
+  "<b>y ∈ f(A) :</b> j'écris tout de suite « il existe a ∈ A tel que y = f(a) ». Dans A, pas dans ℂ.",
   "<b>Surjectivité :</b> je pose x₀, je vérifie qu'il est dans l'ensemble de départ, puis je calcule f(x₀).",
-  "<b>y ∈ f(A) :</b> j'écris tout de suite « il existe a ∈ A tel que y = f(a) ».",
-  "<b>f<sup>−1</sup>(B) :</b> tous les x du départ avec f(x) ∈ B. Je résous, je n'applique pas une racine carrée.",
-  "<b>+ 2kπ avant de diviser :</b> j'écris la ligne nθ = … + 2kπ, k ∈ ℤ, puis je divise tout. Et avant tout ça : 0 n'est pas solution.",
+  "<b>Jusqu'au bout :</b> je relis la question avant d'encadrer. Forme algébrique : pas de i au dénominateur.",
   "<b>Coefficients réels :</b> je conjugue toute l'égalité P(a) = 0, les réels ne bougent pas, donc P(ā) = 0."
  ],
  "chapitres": [
@@ -139,7 +139,8 @@
    "source": "f injective ⇒ f<sup>−1</sup>(f(A)) = A",
    "vue": [
     "2026-12-22",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-24"
    ],
    "grave": true,
    "titre": "Sauter le « il existe a ∈ A »",
@@ -273,7 +274,10 @@
    "chapitre": 3,
    "source": "−iz + 1 = e<sup>iπ/3</sup>",
    "vue": [
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24"
    ],
    "grave": true,
    "titre": "Perdre un i en recopiant l'équation",
@@ -386,9 +390,201 @@
    "juste": "Δ = −4 &lt; 0 : pas de racine réelle, donc on s'arrête dans ℝ[X]",
    "pourquoi": "Pour découper un degré 2 dans ℝ[X], il faut une racine réelle. Sans racine réelle, il est irréductible.",
    "reflexe": "Δ &lt; 0 : stop dans ℝ[X], je continue dans ℂ[X]."
+  },
+  {
+   "id": "c-moins-parenthese",
+   "chapitre": 3,
+   "source": "Exo 3.6",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Oublier que le moins change le signe du sinus",
+   "contexte": "Écrire 1 − cos α + i sin α avec une exponentielle.",
+   "faux": "1 − cos α + i sin α = 1 − e<sup>iα</sup>",
+   "juste": "1 − cos α + i sin α = 1 − (cos α − i sin α) = 1 − e<sup>−iα</sup>",
+   "pourquoi": "1 − e<sup>iα</sup> donne 1 − cos α <b>−</b> i sin α. Avec α = π/2, on trouve 1 − i au lieu de 1 + i.",
+   "reflexe": "Je teste avec α = π/2 avant de continuer."
+  },
+  {
+   "id": "c-signe-sinus",
+   "chapitre": 3,
+   "source": "Exo 3.6",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Affirmer que sin(α/2) est toujours positif",
+   "contexte": "Donner une forme exponentielle de 2i sin(α/2) e<sup>−iα/2</sup> pour α réel.",
+   "faux": "α ≤ 2π, donc sin(α/2) ≥ sin(π) = 0 pour tout α",
+   "juste": "Deux cas : sin(α/2) ≥ 0 si 4kπ ≤ α ≤ 2π + 4kπ, et sin(α/2) ≤ 0 si 2π + 4kπ ≤ α ≤ 4π + 4kπ, avec k ∈ ℤ",
+   "pourquoi": "sin n'est pas monotone sur ℝ : on ne l'applique pas à une inégalité. Avec α = 3π, sin(α/2) = −1. Et le module doit être positif.",
+   "reflexe": "Un module est positif : je fais un cas par signe."
+  },
+  {
+   "id": "c-delta-complexe",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4a)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Ne pas reconnaître une équation du second degré",
+   "contexte": "Résoudre iz² + (1 − 5i)z + 6i − 2 = 0.",
+   "faux": "Faire apparaître (1 − i)² partout et factoriser",
+   "juste": "Δ = −2i = (1 − i)², donc z = (−1 + 5i ± (1 − i))/(2i), soit z = 2 ou z = 3 + i",
+   "pourquoi": "az² + bz + c = 0 : on calcule Δ, même avec des coefficients complexes. L'énoncé donnait (1 − i)² pour fournir une racine carrée de Δ.",
+   "reflexe": "Je vois z² et z : j'écris a, b, c, puis Δ."
+  },
+  {
+   "id": "c-somme-produit",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4a)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Transformer une somme en produit",
+   "contexte": "Réécrire 1 − 5i avec (1 − i)² = −2i.",
+   "faux": "1 − i − 2i − 2i = (1 − i)²(1 − i)²",
+   "juste": "1 − i − 2i − 2i = (1 − i) + 2(1 − i)²",
+   "pourquoi": "Les termes s'ajoutent. (1 − i)²(1 − i)² vaut (−2i)² = −4.",
+   "reflexe": "Je recalcule la valeur après chaque réécriture."
+  },
+  {
+   "id": "c-racine-delta",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4a)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Écrire √Δ avec Δ complexe",
+   "contexte": "Δ = −2i.",
+   "faux": "z = (−b + √Δ)/(2a)",
+   "juste": "δ = 1 − i vérifie δ² = Δ, donc z = (−b ± δ)/(2a)",
+   "pourquoi": "Le symbole √ est réservé aux réels positifs. Un complexe non nul a deux racines carrées.",
+   "reflexe": "Δ complexe : j'écris δ avec δ² = Δ."
+  },
+  {
+   "id": "c-conjugue-j",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4b)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Conjuguer j comme si c'était i",
+   "contexte": "Trouver le conjugué de 1 − j.",
+   "faux": "Le conjugué de 1 − j est 1 + j",
+   "juste": "Le conjugué de 1 − j est 1 − j², car j = e<sup>i2π/3</sup> a pour conjugué e<sup>−i2π/3</sup> = j²",
+   "pourquoi": "j = −1/2 + i√3/2 a une partie réelle : changer son signe ne donne pas son conjugué.",
+   "reflexe": "Conjugué de e<sup>iθ</sup> : je change le signe de θ."
+  },
+  {
+   "id": "c-euler-deux",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4b)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Oublier le 2 dans la formule d'Euler",
+   "contexte": "Simplifier e<sup>iπ/3</sup> + e<sup>−iπ/3</sup>.",
+   "faux": "e<sup>iπ/3</sup> + e<sup>−iπ/3</sup> = cos(π/3) = 1/2",
+   "juste": "e<sup>iπ/3</sup> + e<sup>−iπ/3</sup> = 2cos(π/3) = 1",
+   "pourquoi": "On ajoute un nombre et son conjugué : on obtient deux fois la partie réelle.",
+   "reflexe": "Somme : 2cos. Différence : 2i sin."
+  },
+  {
+   "id": "c-pas-fini",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4a, 4b)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "S'arrêter avant la forme demandée",
+   "contexte": "Donner les solutions sous la forme demandée par l'énoncé.",
+   "faux": "z₂ = 3 − 1/i, et le dénominateur encadré à la place des solutions",
+   "juste": "z₂ = 3 + i, et les trois solutions de z³ = (1/√3) e<sup>i4π/3</sup>",
+   "pourquoi": "L'énoncé demandait une forme algébrique, puis les valeurs de z. Un calcul intermédiaire encadré ne répond pas à la question.",
+   "reflexe": "Avant d'encadrer, je relis la question."
+  },
+  {
+   "id": "a-barre-gamma",
+   "chapitre": 1,
+   "source": "Examen janvier 2024, ex. 1 (1)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Perdre la barre en écrivant γ",
+   "contexte": "g<sub>α</sub>(z) = α z̄. Écrire g<sub>α</sub>∘g<sub>β</sub> sous la forme f<sub>γ</sub>.",
+   "faux": "(g<sub>α</sub>∘g<sub>β</sub>)(z) = α β̄ z, donc γ = αβ",
+   "juste": "γ = α β̄",
+   "pourquoi": "Le calcul était juste, l'erreur est dans la recopie.",
+   "reflexe": "Je relis γ dans la ligne du dessus."
+  },
+  {
+   "id": "a-il-faut",
+   "chapitre": 1,
+   "source": "Examen janvier 2024, ex. 1 (2)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Donner « il faut » à la place d'une équivalence",
+   "contexte": "Condition sur α et β pour que f<sub>α</sub>∘g<sub>β</sub> = g<sub>β</sub>∘f<sub>α</sub>.",
+   "faux": "Il faut que α soit réel",
+   "juste": "Égalité pour tout z ⇔ αβ = ᾱβ (z = 1 pour un sens) ⇔ α = ᾱ (β ≠ 0) ⇔ α ∈ ℝ*",
+   "pourquoi": "« Il faut » ne prouve qu'un sens. On doit aussi dire que la condition suffit.",
+   "reflexe": "Condition demandée : j'écris ⇔ et je justifie les deux sens."
+  },
+  {
+   "id": "a-image-ensemble",
+   "chapitre": 1,
+   "source": "Examen janvier 2024, ex. 1 (4c)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": true,
+   "titre": "Traiter f(A) comme un nombre",
+   "contexte": "A est l'ensemble des z de module √3. Déterminer f<sub>i</sub>(A), avec f<sub>i</sub>(z) = iz.",
+   "faux": "f<sub>i</sub>(A) = iz = √3 e<sup>i(π + 2θ)/2</sup>",
+   "juste": "f<sub>i</sub>(A) = A, par double inclusion",
+   "pourquoi": "f(A) est un ensemble. On montre que |iz| = √3, puis que tout ω de A s'écrit iz avec z = ω/i dans A.",
+   "reflexe": "f(A) = … : je réponds par un ensemble, avec deux inclusions."
+  },
+  {
+   "id": "a-mauvais-appartient",
+   "chapitre": 1,
+   "source": "Examen janvier 2024, ex. 1 (4c)",
+   "vue": [
+    "2026-12-24"
+   ],
+   "grave": false,
+   "titre": "Se tromper d'objet après ∈",
+   "contexte": "Rédiger la double inclusion f<sub>i</sub>(A) = A.",
+   "faux": "|ω| = √3 ∈ A, puis |z| = √3 donc z ∈ f<sub>i</sub>(A)",
+   "juste": "|ω| = √3 donc ω ∈ A, puis |z| = √3 donc z ∈ A, donc ω = f<sub>i</sub>(z) ∈ f<sub>i</sub>(A)",
+   "pourquoi": "C'est ω qui est dans A, pas son module. Et c'est ω, l'image, qui doit être dans f<sub>i</sub>(A).",
+   "reflexe": "Avant ∈, je me demande de quel objet je parle."
   }
  ],
  "progres": [
+  {
+   "date": "2026-12-24",
+   "source": "Racines n-ièmes",
+   "avant": "Tu ajoutais 2kπ après avoir divisé et tu oubliais z ≠ 0.",
+   "apres": "Tu as fait les deux correctement sur z⁶ + z³ + 1 = 0, sans rappel, puis à l'exercice d'examen."
+  },
+  {
+   "date": "2026-12-24",
+   "source": "Bijectivité",
+   "avant": "Tu mettais ⇔ entre g∘f injective et f injective.",
+   "apres": "Tu as prouvé seul, en temps limité, que f<sub>α</sub> est bijective à partir de f<sub>α</sub>∘f<sub>β</sub> = f<sub>β</sub>∘f<sub>α</sub> = Id."
+  },
   {
    "date": "2026-12-22",
    "source": "Injection, surjection",
@@ -421,6 +617,10 @@
   }
  ],
  "a_reprendre": [
+  {
+   "quoi": "Refaire seul, sur feuille blanche, les questions 4a, 4b et 4c de l'exercice 1 de janvier 2024.",
+   "quand": "Samedi 26 décembre"
+  },
   {
    "quoi": "Expliquer à voix haute, sans notes, pourquoi la conjuguée d'une racine est aussi racine.",
    "quand": "Mardi 22 décembre"
