@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zellige, le langage</title>
+<meta name="claude:search" content="Zellige est un petit langage de programmation en français, avec son éditeur et son interpréteur dans la page. On écrit du code, on le lance, on voit le texte et le dessin géométrique, et on règle des curseurs en direct. Couleurs de carreaux : bleu cobalt, turquoise, safran. Autres noms : playground, éditeur de code, tortue Logo, langage francophone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Figtree:wght@400;600&family=Fira+Code:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1430);--ink:light-dark(#10214d,#eaf0ff);--soft:light-dark(#55628a,#a3b0d6);--line:light-dark(#d5dcee,#26376b);
+--cob:#12306e;--saf:#f2b134;--tur:light-dark(#0c6b66,#0a4a4a);--kw:light-dark(#1746b8,#8fb4ff);--st:light-dark(#0c6b66,#5fd6c8);--nu:light-dark(#a83a12,#ffb27d);--fn:light-dark(#7a2a78,#eda6e6);--err:light-dark(#b3201a,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Figtree,sans-serif;line-height:1.1;margin:0}
+pre,textarea,code,.mono{font-family:"Fira Code",ui-monospace,Menlo,monospace}
+button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.k{color:var(--kw);font-weight:600}.s{color:var(--st)}.n{color:var(--nu)}.c{color:var(--soft)}.f{color:var(--fn)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--cob);color:#fff;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,3vw,env(safe-area-inset-right,0px)) 14px max(16px,3vw,env(safe-area-inset-left,0px))}
+header h1{font-size:32px;flex:1 1 auto}
+header select{background:#1d428f;color:#fff;border-color:#4668b4;flex:0 1 210px}
+#run{background:var(--saf);color:#1c1500;border:0;padding:0 22px}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#res{background:var(--cob);color:#fff}
+#stage{height:44vh;min-height:300px;position:relative}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#sl{display:grid;gap:4px;padding:0 max(16px,3vw)}
+#sl label{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr) 3.5em;gap:12px;align-items:center;min-height:44px}
+#sl input{accent-color:var(--saf);width:100%;height:32px}
+#sl output{text-align:end;font-weight:600}
+#out{margin:0;padding:14px max(16px,3vw);background:#0b2050;max-height:46vh;overflow:auto;font:15px/1.6 "Fira Code",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .ok{color:#7fe3d6}#out .no,#out .er{color:#ffb3a8}#out .er{font-family:Figtree,sans-serif;font-size:16px}
+#info{padding:8px max(16px,3vw);font-size:14px;color:#c3d0f2;background:#0b2050}
+@media(max-width:859px){header{position:sticky;top:0;z-index:5;flex-wrap:nowrap}header h1{font-size:28px;flex:none}header select{flex:1 1 90px}#res{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:calc(100vh - 72px);min-height:560px}#res{order:2;display:flex;flex-direction:column;overflow:auto}#stage{flex:1 1 320px;height:auto}#ed{height:100%}#out{flex:0 1 auto}}
+</style>
+<header><h1>Zellige</h1><select id="ex" aria-label="Exemples"></select><button id="run">Lancer</button></header>
+<main>
+<section id="res" aria-label="Résultat"><div id="stage"><canvas id="cv" role="img" aria-label="Dessin produit par le programme"></canvas></div><div id="sl"></div><div id="out" role="log"></div><div id="info"></div></section>
+<style>
+#ed{display:flex;flex-direction:column}
+#keys{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,3vw);border-bottom:1px solid var(--line)}
+#keys button{flex:none;min-width:44px;padding:0 12px;font:600 15px "Fira Code",monospace}
+#wrap{overflow:auto;flex:1;min-height:320px;padding-bottom:24px}
+#inn{display:grid;grid-template-columns:auto 1fr;width:max-content;min-width:100%;font-size:16px;line-height:1.6}
+#num,#hl,#code{font-size:16px;line-height:1.6;margin:0;padding:12px 0;white-space:pre;tab-size:2;letter-spacing:0;font-variant-ligatures:none}
+#num{position:sticky;left:0;z-index:2;background:var(--bg);color:var(--soft);text-align:end;padding-inline:12px 10px;user-select:none}
+#num b{color:#fff;background:#c22a20;border-radius:4px;padding:0 3px;margin-right:-3px}
+#cell{display:grid}#hl,#code{grid-area:1/1;padding-right:24px}#hl .k{font-weight:400}
+#code{border:0;background:none;color:transparent;caret-color:var(--ink);resize:none;overflow:hidden;width:100%;height:100%;outline:0;border-radius:0}
+#code::selection{background:#f2b13466}
+</style>
+<section id="ed" aria-label="Éditeur"><div id="keys"></div><div id="wrap"><div id="inn"><pre id="num" aria-hidden="true"></pre><div id="cell"><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Code Zellige" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div></div></section>
+</main>
+<style>
+.band{padding:clamp(32px,5vw,64px) max(16px,3vw)}.in{max-width:1240px;margin:auto}
+#why{background:var(--saf);color:#1c1500}
+#why h2,#ref h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:24px}
+#why .in>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 36px}
+#why h3{font-size:23px;margin-bottom:6px}#why p{margin:0 0 8px}#why code{font-weight:600}
+#ref{background:var(--tur);color:#fff;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 36px}
+#cards h3{font-size:22px;margin-bottom:8px}
+#cards pre{margin:0 0 10px;background:var(--bg);color:var(--ink);padding:14px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.55}
+#lib{margin:36px 0 0;display:grid;gap:14px}#lib div{display:grid;gap:2px}#lib dt{font-weight:600}#lib dd{margin:0;font:15px/1.7 "Fira Code",monospace}
+@media(min-width:760px){#lib div{grid-template-columns:150px minmax(0,1fr)}}
+</style>
+<section class="band" id="why"><div class="in"><h2>Ce que Zellige fait autrement</h2><div>
+<div><h3>Les calculs sont exacts</h3><p><code>0.1 + 0.2 == 0.3</code> est vrai, et <code>1/3 + 1/6</code> donne <code>1/2</code>. Un résultat approché s’affiche toujours avec ≈.</p></div>
+<div><h3>La symétrie est une instruction</h3><p><code>symétrie 8</code> dessine le bloc une fois, puis le reproduit tout autour. <code>miroir</code> fait le reflet.</p></div>
+<div><h3>Il sait dériver</h3><p><code>dérivée(f)</code> renvoie une vraie fonction, sans approximation : la dérivée de x³ en 2 vaut 12 pile.</p></div>
+<div><h3>Il s’écrit comme on parle</h3><p>Accents facultatifs, <code>2x²</code> accepté, et <code>puis</code> enchaîne les étapes de gauche à droite.</p></div>
+<div><h3>Il répond en français</h3><p>Une faute de frappe ? Il donne la ligne et propose le bon mot.</p></div>
+<div><h3>Des curseurs en une ligne</h3><p><code>curseur("Taille", 1, 100)</code> crée un réglage, et le programme se relance quand tu le bouges.</p></div>
+</div></div></section>
+<section class="band" id="ref"><div class="in"><h2>Tout le langage</h2><div id="cards"></div><dl id="lib"></dl></div></section>
+<script>
+/* ===== Le langage : lexer, parseur, évaluateur. Fonction autonome, lancée dans un Worker. ===== */
+function zellige(src, opts){
+opts=opts||{};
+class Err extends Error{constructor(m,l,dom){super(m);this.line=l;this.dom=dom}}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe');
+let L=1,steps=0,depth=0;const t0=Date.now(),end=t0+(opts.ms||4000);
+const fail=(m,l)=>{throw new Err(m,l||L)};
+const tick=()=>{if((++steps&2047)===0&&Date.now()>end)fail('Le programme tourne depuis trop longtemps. Il y a peut-être une boucle infinie.')};
+
+/* --- Nombres : entier JS sûr = exact, F = fraction exacte, autre number = approché, D = dual (dérivation) --- */
+class F{constructor(n,d){this.n=n;this.d=d}}
+class D{constructor(v,d,t){this.v=v;this.d=d;this.t=t}}
+const safe=Number.isSafeInteger,LIM=1n<<1000n,HUGE=1n<<60000n,ab=x=>x<0n?-x:x;
+const gcd=(a,b)=>{a=ab(a);b=ab(b);while(b){[a,b]=[b,a%b]}return a};
+const mk=(n,d)=>{if(d<0n){n=-n;d=-d}const g=gcd(n,d);if(g>1n){n/=g;d/=g}
+ if(d===1n){if(n<=9007199254740991n&&n>=-9007199254740991n)return Number(n);if(ab(n)>HUGE)fail('Ce nombre devient trop grand.');return new F(n,1n)}
+ if(d>LIM||ab(n)>LIM){const s=BigInt(Math.max(0,(d>ab(n)?d:ab(n)).toString(2).length-1000));return Number(n>>s)/Number(d>>s)}return new F(n,d)};
+const isN=x=>typeof x==='number'||x instanceof F||x instanceof D;
+const ex=x=>x instanceof F||(typeof x==='number'&&safe(x));
+const toF=x=>x instanceof F?x:{n:BigInt(x),d:1n};
+const fl=x=>x instanceof F?Number(x.n)/Number(x.d):x instanceof D?fl(x.v):x;
+const chk=r=>{if(Number.isNaN(r)||!Number.isFinite(r))throw new Err('Ce calcul n’a pas de résultat réel fini.',L,1);return r};
+const low=(x,t)=>x instanceof D&&x.t===t?x:{v:x,d:0};
+function ar(o,a,b){
+ /* voie rapide : deux entiers sûrs dont le reste ou le quotient est entier */
+ if((o==='%'||o==='/')&&safe(a)&&safe(b)&&b!==0){const q=a%b;if(o==='%')return(q!==0&&(q<0)!==(b<0)?q+b:q)+0;if(q===0)return a/b+0}
+ if(typeof a==='number'&&typeof b==='number'&&safe(a)&&safe(b)&&o!=='/'&&o!=='^'&&o!=='%'){const r=(o==='+'?a+b:o==='-'?a-b:a*b)+0;if(safe(r))return r}
+ if(!isN(a)||!isN(b)){const w=isN(a)?b:a;fail(`« ${o} » attend des nombres, mais il a reçu ${tn(w)} : ${show(w,1)}.`)}
+ if(a instanceof D||b instanceof D){const t=Math.max(a instanceof D?a.t:0,b instanceof D?b.t:0),x=low(a,t),y=low(b,t);
+  if(o==='+'||o==='-')return new D(ar(o,x.v,y.v),ar(o,x.d,y.d),t);
+  if(o==='*')return new D(ar('*',x.v,y.v),ar('+',ar('*',x.d,y.v),ar('*',x.v,y.d)),t);
+  if(o==='/')return new D(ar('/',x.v,y.v),ar('/',ar('-',ar('*',x.d,y.v),ar('*',x.v,y.d)),ar('*',y.v,y.v)),t);
+  if(o==='^'){if(y.d===0)return y.v===0?1:new D(ar('^',x.v,y.v),ar('*',ar('*',y.v,ar('^',x.v,ar('-',y.v,1))),x.d),t);return M.exp(ar('*',b,M.ln(a)))}
+  return new D(ar('%',x.v,y.v),x.d,t)}
+ if((o==='/'||o==='%')&&fl(b)===0&&!(b instanceof F))throw new Err('Division par zéro.',L,1);
+ if(ex(a)&&ex(b)){const x=toF(a),y=toF(b);
+  switch(o){case'+':return mk(x.n*y.d+y.n*x.d,x.d*y.d);case'-':return mk(x.n*y.d-y.n*x.d,x.d*y.d);case'*':return mk(x.n*y.n,x.d*y.d);case'/':return mk(x.n*y.d,x.d*y.n);
+  case'%':return ar('-',a,ar('*',b,floor(ar('/',a,b))));
+  case'^':if(typeof b==='number'){const e=Math.abs(b);if(b<0&&a===0)throw new Err('Division par zéro.',L,1);
+   if((a===1||a===0||a===-1))return a===0?(b===0?1:0):a===1||b%2===0?1:-1;
+   if(Math.max(ab(x.n).toString(2).length,x.d.toString(2).length)*e>60000)fail('Cette puissance est trop grande.');
+   const n=x.n**BigInt(e),d=x.d**BigInt(e);return b<0?mk(d,n):mk(n,d)}
+   if(y.d===2n){const r=M.racine(a);if(ex(r))return ar('^',r,Number(y.n))}}}
+ a=fl(a);b=fl(b);return chk(o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:o==='/'?a/b:o==='^'?Math.pow(a,b):a-b*Math.floor(a/b))}
+const floor=x=>{if(x instanceof D)x=x.v;if(x instanceof F){let q=x.n/x.d;if(x.n<0n&&x.n%x.d)q--;return mk(q,1n)}return Math.floor(x)};
+const cmp=(a,b)=>{if(a instanceof D)a=a.v;if(b instanceof D)b=b.v;if(a instanceof D||b instanceof D)return cmp(a,b);
+ if(typeof a==='string'&&typeof b==='string')return a.localeCompare(b,'fr');
+ if(!isN(a)||!isN(b))fail(`Impossible de comparer ${tn(a)} et ${tn(b)}.`);
+ if(typeof a==='number'&&typeof b==='number')return a<b?-1:a>b?1:0;
+ if(ex(a)&&ex(b)){const x=toF(a),y=toF(b),p=x.n*y.d,q=y.n*x.d;return p<q?-1:p>q?1:0}a=fl(a);b=fl(b);return a<b?-1:a>b?1:0};
+const eq=(a,b)=>{if(isN(a)&&isN(b))return cmp(a,b)===0;if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((x,i)=>eq(x,b[i]));
+ if(a instanceof Map&&b instanceof Map)return a.size===b.size&&[...a].every(([k,v])=>b.has(k)&&eq(v,b.get(k)));return a===b};
+const lit=s=>{const[i,d='']=s.split('.');return mk(BigInt(i+d),10n**BigInt(d.length))};
+const isq=n=>{if(n<2n)return n;let x=1n<<BigInt((n.toString(2).length>>1)+1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y}};
+const m1=(f,df)=>x=>{if(!isN(x))fail(`Il faut un nombre ici, pas ${tn(x)}.`);if(x instanceof D)return new D(m1(f,df)(x.v),ar('*',df(x.v),x.d),x.t);return chk(f(fl(x))+0)};
+const M={sin:m1(Math.sin,x=>M.cos(x)),cos:m1(Math.cos,x=>ar('-',0,M.sin(x))),tan:m1(Math.tan,x=>ar('+',1,ar('^',M.tan(x),2))),exp:m1(Math.exp,x=>M.exp(x)),ln:m1(Math.log,x=>ar('/',1,x)),
+ atan:m1(Math.atan,x=>ar('/',1,ar('+',1,ar('*',x,x)))),
+ racine:x=>{if(ex(x)){const f=toF(x);if(f.n<0n)throw new Err('Pas de racine carrée réelle pour un nombre négatif.',L,1);const a=isq(f.n),b=isq(f.d);if(a*a===f.n&&b*b===f.d)return mk(a,b)}return m1(Math.sqrt,x=>ar('/',1,ar('*',2,M.racine(x))))(x)},
+ abs:x=>cmp(x,0)<0?ar('-',0,x):x};
+function sn(x){if(x instanceof D)return sn(x.v);
+ if(x instanceof F){if(x.d===1n)return x.n.toString();let d=x.d,k=0;while(d%10n===0n){d/=10n;k++}let a=0,b=0;while(d%2n===0n){d/=2n;a++}while(d%5n===0n){d/=5n;b++}k+=Math.max(a,b);
+  if(d===1n&&k<=12){const v=ab(x.n)*10n**BigInt(k)/x.d,s=v.toString().padStart(k+1,'0');return(x.n<0n?'-':'')+s.slice(0,-k)+'.'+s.slice(-k)}return x.n+'/'+x.d}
+ return safe(x)?String(x):'≈'+String(+x.toPrecision(10))}
+const tn=x=>x==null?'rien':isN(x)?'un nombre':typeof x==='string'?'un texte':typeof x==='boolean'?'vrai ou faux':Array.isArray(x)?'une liste':x instanceof Map?'une fiche':'une recette';
+const show=(x,q,d=0)=>x==null?'rien':isN(x)?sn(x):typeof x==='string'?(q?'"'+x+'"':x):x===true?'vrai':x===false?'faux':d>6?'…':Array.isArray(x)?'['+x.map(v=>show(v,1,d+1)).join(', ')+']':x instanceof Map?'{'+[...x].map(([k,v])=>k+': '+show(v,1,d+1)).join(', ')+'}':`<recette ${x.name}>`;
+
+/* --- Lexer --- */
+const KW=new Set('soit recette rends si sinon fin repete tant pour arrete continue symetrie miroir remplis et ou non vrai faux rien puis verifie alors fois faire'.split(' '));
+const SYM={'×':'*','·':'*','÷':'/','≤':'<=','≥':'>=','≠':'!=','−':'-','–':'-','→':'=>','⇒':'=>'},CL={'"':'"','“':'”','”':'”','«':'»','„':'”'};
+function lex(s,line){const T=[],st=[];let i=0,sp=true;
+ const add=(t,v,x)=>{T.push({t,v,line,sp,...x});sp=false};
+ while(i<s.length){const c=s[i];
+  if(c==='\n'||c===';'){if(!st.length)add('nl');if(c==='\n')line++;i++;sp=true;continue}
+  if(/\s/.test(c)){i++;sp=true;continue}
+  if(c==='#'||(c==='/'&&s[i+1]==='/')){while(i<s.length&&s[i]!=='\n')i++;continue}
+  let m;
+  if(m=/^\d[\d_]*(\.\d+)?/.exec(s.slice(i,i+400))){add('n',lit(m[0].replace(/_/g,'')));i+=m[0].length;continue}
+  if(m=/^[\p{L}_][\p{L}\p{M}\p{Nd}_]*/u.exec(s.slice(i,i+100))){const v=norm(m[0]);add(KW.has(v)?'k':'i',v,{raw:m[0].normalize('NFC')});i+=m[0].length;continue}
+  if(CL[c]){const l0=line,parts=[];let b='',q=CL[c];i++;if(c==='«'&&/[ \u00a0\u202f]/.test(s[i]||''))i++;
+   for(;;){if(i>=s.length)fail('Ce texte n’est jamais refermé : il manque un guillemet.',l0);const h=s[i];
+    if(h===q||(q==='”'&&(h==='“'||h==='"'))||(q==='"'&&h==='”')){i++;break}
+    if(h==='\\'){const e=s[i+1];b+=e==='n'?'\n':e==='t'?'\t':e||'';i+=2;continue}
+    if(h==='{'){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;if(s[j]==='}')d--;j++}if(d)fail('Il manque « } » dans ce texte.',l0);
+     parts.push(b,{src:s.slice(i+1,j-1),line});b='';i=j;continue}
+    if(h==='\n')line++;b+=h;i++}
+   if(c==='«')b=b.replace(/[ \u00a0\u202f]$/,'');parts.push(b);add('s',parts);continue}
+  if(c==='²'||c==='³'){add('o','^');T.push({t:'n',v:c==='²'?2:3,line});i++;continue}
+  m=/^(=>|==|!=|<=|>=|\+=|-=|\*=|\/=|[-+*/%^=<>≈()[\]{},.:])/.exec(s.slice(i,i+2));let o=m?m[0]:SYM[c];
+  if(!o)fail(`Je ne connais pas le symbole « ${c} ».`,line);
+  if('([{'.includes(o))st.push({o,line});if(')]}'.includes(o)){const p=st.pop();if(!p||'([{'.indexOf(p.o)!==')]}'.indexOf(o))fail(`« ${o} » ne correspond à rien d’ouvert.`,line)}
+  add('o',o);i+=m?m[0].length:1}
+ if(st.length)fail(`« ${st[st.length-1].o} » n’est jamais refermé.`,st[st.length-1].line);
+ add('nl');T.push({t:'eof',line});
+ return T.filter((t,i)=>!(t.t==='nl'&&nextReal(T,i).v==='puis'))}
+const nextReal=(T,i)=>{while(T[i].t==='nl')i++;return T[i]};
+
+/* --- Environnements --- */
+class Env{constructor(p){this.p=p;this.m=new Map()}}
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const nomDe=new Map();
+const near=(n,e)=>{const c=new Set(KW);for(;e;e=e.p)for(const k of e.m.keys())c.add(k);let b,bd=n.length<4?2:3;for(const k of c){const d=dist(n,k);if(d<bd&&d<n.length){bd=d;b=k}}return b&&` Tu voulais dire « ${nomDe.get(b)||b} » ?`||''};
+const find=(e,n)=>{for(;e;e=e.p)if(e.m.has(n))return e};
+
+/* --- Appels --- */
+const BRK={},CNT={};class Ret{constructor(v){this.v=v}}
+function call(f,a,l){tick();L=l||L;if(!f||typeof f!=='object'||!f.rec)fail(`On ne peut pas appeler ${tn(f)} : ${show(f,1)} n’est pas une recette.`);
+ const l0=L,mx=f.max,mn=f.min;if(a.length<mn||a.length>mx)fail(`« ${f.name} » attend ${mn===mx?mn:mn+(mx>50?' ou plus':' à '+mx)} valeur${mx>1?'s':''}, mais il en a reçu ${a.length}.`);
+ if(f.fn){const r=f.fn(...a);L=l0;return r}
+ if(++depth>1500)fail(`« ${f.name} » s’appelle elle-même sans fin.`);
+ const e=new Env(f.env);f.params.forEach((p,i)=>e.m.set(p,a[i]));const r=f.expr?f.expr(e):f.body(e);depth--;L=l0;return f.expr?r:r instanceof Ret?r.v:null}
+const rec=(params,o)=>({rec:1,min:params.length,max:params.length,params,...o});
+
+/* --- Parseur : chaque nœud devient une fermeture (env) => valeur --- */
+function parse(T){let p=0;const pk=()=>T[p],is=v=>T[p].v===v&&(T[p].t==='o'||T[p].t==='k'),w=v=>(T[p].t==='i'||T[p].t==='k')&&T[p].v===v;
+ const nm=t=>t.t==='nl'?'la fin de la ligne':t.t==='eof'?'la fin du programme':t.t==='s'?'un texte':`« ${t.raw||(isN(t.v)?sn(t.v):t.v)} »`;
+ const need=(v,m)=>{if(!is(v)&&!w(v))fail(m||`J’attendais « ${v} », mais j’ai trouvé ${nm(pk())}.`,pk().line);return T[p++]};
+ const eat=v=>is(v)||w(v)?(p++,true):false;
+ const id=what=>{const t=pk();if(t.t==='k')fail(`« ${t.raw} » est un mot réservé de Zellige, choisis un autre nom.`,t.line);if(t.t!=='i')fail(`J’attendais ${what}, mais j’ai trouvé ${nm(t)}.`,t.line);p++;nomDe.set(t.v,t.raw);return t};
+ const eol=()=>{const t=pk();if(t.t!=='nl'&&t.t!=='eof')fail(`Je ne comprends pas ${nm(t)} à cet endroit.`+(t.v==='='?' Pour comparer, écris « == ».':''),t.line);if(t.t==='nl')p++};
+ const args=c=>{const a=[];while(!is(c)){a.push(expr());if(!eat(','))break}need(c);return a};
+ const list=()=>{const a=[expr()];while(eat(','))a.push(expr());return a};
+ const mkcall=(f,a,l)=>e=>call(f(e),a.map(x=>x(e)),l);
+ const expr=()=>{let a=or();while(is('puis')){const l=T[p++].line,s=T[p].t==='k'?fail(`Après « puis », il faut une recette, pas ${nm(pk())}.`,l):post(1),x=a;a=s.piped?e=>{const v=x(e);return call(s.f(e),[v,...s.a.map(q=>q(e))],l)}:e=>{const v=x(e);return call(s(e),[v],l)}}return a};
+ const tr=(v,l)=>{if(typeof v!=='boolean'){L=l||L;fail(`J’attendais vrai ou faux, pas ${tn(v)}.`)}return v};
+ const or=()=>{let a=and();while(is('ou')){p++;const x=a,y=and();a=e=>tr(x(e))||tr(y(e))}return a};
+ const and=()=>{let a=not();while(is('et')){p++;const x=a,y=not();a=e=>tr(x(e))&&tr(y(e))}return a};
+ const not=()=>{if(eat('non')){const x=not();return e=>!tr(x(e))}return comp()};
+ const C={'<':(a,b)=>cmp(a,b)<0,'>':(a,b)=>cmp(a,b)>0,'<=':(a,b)=>cmp(a,b)<=0,'>=':(a,b)=>cmp(a,b)>=0,'==':eq,'!=':(a,b)=>!eq(a,b),'≈':(a,b)=>{a=fl(a);b=fl(b);return Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b))}};
+ const comp=()=>{const xs=[sum()],os=[],nn=[];while(pk().t==='o'&&C[pk().v]){nn.push(pk().v);os.push(C[T[p++].v]);xs.push(sum())}if(!os.length)return xs[0];
+  if(os.length===1){const[x,y]=xs,f=os[0],q={'<':(a,b)=>a<b,'>':(a,b)=>a>b,'<=':(a,b)=>a<=b,'>=':(a,b)=>a>=b,'==':(a,b)=>a===b,'!=':(a,b)=>a!==b}[nn[0]];return q?e=>{const a=x(e),b=y(e);return typeof a==='number'&&typeof b==='number'?q(a,b):f(a,b)}:e=>f(x(e),y(e))}
+  return e=>{let a=xs[0](e);for(let i=0;i<os.length;i++){const b=xs[i+1](e);if(!os[i](a,b))return false;a=b}return true}};
+ const plus=(a,b)=>typeof a==='string'||typeof b==='string'?show(a)+show(b):Array.isArray(a)&&Array.isArray(b)?a.concat(b):ar('+',a,b);
+ const sum=()=>{let a=mul();while(is('+')||is('-')){const o=T[p++].v,x=a,y=mul();a=o==='+'?e=>{const u=x(e),v=y(e);if(typeof u==='number'&&typeof v==='number'){const r=u+v;if(safe(u)&&safe(v)&&safe(r))return r}return plus(u,v)}:e=>{const u=x(e),v=y(e);if(typeof u==='number'&&typeof v==='number'){const r=u-v;if(safe(u)&&safe(v)&&safe(r))return r}return ar('-',u,v)}}return a};
+ const mul=()=>{let a=un();while(is('*')||is('/')||is('%')){const o=T[p++].v,x=a,y=un();a=o==='*'?e=>{const u=x(e),v=y(e);if(typeof u==='number'&&typeof v==='number'){const r=u*v;if(safe(u)&&safe(v)&&safe(r))return r+0}return ar(o,u,v)}:e=>ar(o,x(e),y(e))}return a};
+ const un=()=>{if(eat('-')){const x=un();return e=>ar('-',0,x(e))}if(eat('+'))return un();return pow()};
+ const pow=()=>{const t=pk(),a=post(),up=x=>{if(is('^')){p++;const y=un();return e=>ar('^',x(e),y(e))}return x};const b=up(a);
+  const n=pk();if(t.t==='n'&&T[p-1]===t&&!n.sp&&(n.t==='i'||is('('))){const y=pow();return e=>ar('*',b(e),y(e))}return b};
+ const idx=(o,k)=>{if(typeof o==='string'||Array.isArray(o)){k=fl(k);if(!Number.isInteger(k))fail('Une position doit être un nombre entier.');const n=o.length,j=k<0?k+n:k;if(j<0||j>=n)fail(n?`Position ${k} hors limites : il y a ${n} élément${n>1?'s':''}, numérotés de 0 à ${n-1}.`:'Il n’y a aucun élément à prendre ici.');return j}
+  if(o instanceof Map)return show(k);fail(`On ne peut pas chercher un élément dans ${tn(o)}.`)};
+ const get=(o,k)=>{const j=idx(o,k);if(o instanceof Map){if(!o.has(j))fail(`Cette fiche n’a pas de « ${j} ».`+(o.size?` Elle contient : ${[...o.keys()].join(', ')}.`:''));return o.get(j)}return o[j]};
+ const post=pipe=>{let a=prim();for(;;){const t=pk();
+   if(is('(')&&!t.sp&&!a.num){p++;const g=args(')');if(pipe&&!(!pk().sp&&(is('(')||is('[')||is('.'))))return{piped:1,f:a,a:g};a=mkcall(a,g,t.line)}
+   else if(is('[')&&!t.sp){p++;const o=a,k=expr();need(']');a=e=>get(o(e),k(e));a.set=(e,v)=>{const q=o(e),j=idx(q,k(e));if(typeof q==='string')fail('On ne peut pas modifier une lettre d’un texte.');q instanceof Map?q.set(j,v):q[j]=v}}
+   else if(is('.')){p++;const q=T[p++];if(q.t!=='i'&&q.t!=='k')fail('Il faut un nom après le point.',q.line);const o=a,k=q.raw;a=e=>get(o(e),k);a.set=(e,v)=>{const m=o(e);if(!(m instanceof Map))fail(`« .${k} » ne marche que sur une fiche.`);m.set(k,v)}}
+   else return a}};
+ const arrow=ps=>{need('=>');const b=expr();return e=>rec(ps,{expr:b,env:e,name:'sans nom'})};
+ const prim=()=>{const t=pk();
+  if(t.t==='n'){p++;const f=()=>t.v;f.num=1;return f}
+  if(t.t==='s'){p++;const ps=t.v.map(x=>typeof x==='string'?()=>x:sub(x));return ps.length===1?ps[0]:e=>ps.map(f=>show(f(e))).join('')}
+  if(t.t==='i'){p++;if(is('=>'))return arrow([t.v]);const n=t.v,f=e=>{const s=find(e,n);if(!s)fail(`Je ne connais pas « ${t.raw} ».`+near(n,e),t.line);return s.m.get(n)};f.set=(e,v)=>{const s=find(e,n);if(!s||!s.p)fail(s?`« ${t.raw} » fait partie du langage. Pour réutiliser ce nom : soit ${t.raw} = …`:`« ${t.raw} » n’existe pas encore. Crée-la avec : soit ${t.raw} = …`,t.line);s.m.set(n,v)};f.nom=n;return f}
+  if(eat('vrai'))return()=>true;if(eat('faux'))return()=>false;if(eat('rien'))return()=>null;
+  if(is('(')){let j=p,d=0;do{if(T[j].t==='o'){if(T[j].v==='(')d++;if(T[j].v===')')d--}j++}while(d);
+   p++;if(T[j].t==='o'&&T[j].v==='=>'){const ps=[];while(!is(')')){ps.push(id('un nom').v);if(!eat(','))break}need(')');return arrow(ps)}
+   const x=expr();need(')');return e=>x(e)}
+  if(eat('[')){const a=args(']');return e=>a.map(x=>x(e))}
+  if(eat('{')){const a=[];while(!is('}')){const k=T[p++];if(k.t!=='i'&&k.t!=='k'&&k.t!=='s')fail('Dans une fiche, écris « nom: valeur ».',k.line);need(':');a.push([k.t==='s'?k.v.join(''):k.raw,expr()]);if(!eat(','))break}need('}');return e=>new Map(a.map(([k,x])=>[k,x(e)]))}
+  fail(t.t==='nl'||t.t==='eof'?'Il manque quelque chose à la fin de cette ligne.':`Je ne m’attendais pas à ${nm(t)} ici.`+(t.v==='='?' Pour comparer, écris « == ».':''),t.line)};
+ const sub=x=>{const r=parse(lex(x.src,x.line)).only();return r};
+ const block=(who,l,stop)=>{const b=[];let dec=!who;for(;;){while(pk().t==='nl')p++;if(pk().t==='eof'){if(who)fail(`Ce « ${who} » n’a pas de « fin ».`,l);break}
+   if(is('fin')||is('sinon')){if(stop&&(is('fin')||stop==='si'))break;fail(is('fin')?'Il y a un « fin » en trop ici.':'Ce « sinon » n’a pas de « si ».',pk().line)}if(is('soit')||is('recette'))dec=true;b.push(stat())}
+  return e=>{const s=dec?new Env(e):e;for(let i=0;i<b.length;i++){const r=b[i](s);if(r!==undefined)return r}}};
+ const body=(who,l)=>{const b=block(who,l,'x');need('fin');return b};
+ const cnt=(v,what)=>{v=fl(v);if(!Number.isInteger(v)||v<0)fail(`${what} attend un nombre entier positif, pas ${show(v,1)}.`);return v};
+ const loop=(b,e)=>{const r=b(e);return r===CNT?undefined:r};
+ function stat(){const t=pk(),l=t.line;const go=f=>e=>{L=l;tick();return f(e)};let r;
+  if(t.t==='k')switch(t.v){
+   case'soit':{p++;const n=id('un nom de variable').v;need('=',`Après « soit ${nomDe.get(n)} », il faut « = » et une valeur.`);const x=expr();r=e=>{e.m.set(n,x(e))};break}
+   case'recette':{p++;const n=id('un nom de recette'),ps=[];if(eat('(')){while(!is(')')){ps.push(id('un nom').v);if(!eat(','))break}need(')')}
+    if(is('=')){p++;const x=expr();r=e=>{e.m.set(n.v,rec(ps,{expr:x,env:e,name:n.raw}))};break}
+    const b=body('recette',l);r=e=>{e.m.set(n.v,rec(ps,{body:b,env:e,name:n.raw}))};break}
+   case'rends':{p++;const x=pk().t==='nl'?()=>null:expr();r=e=>new Ret(x(e));break}
+   case'si':{p++;const cs=[];let el;const c=expr();eat('alors');cs.push([c,block('si',l,'si')]);while(eat('sinon')){if(eat('si')){const d=expr();eat('alors');cs.push([d,block('si',l,'si')])}else{el=block('si',l,'x');break}}need('fin');
+    r=e=>{for(const[c,b]of cs)if(tr(c(e),l))return b(e);return el&&el(e)};break}
+   case'repete':{p++;const n=expr();eat('fois');const b=body('répète',l);r=e=>{const k=cnt(n(e),'« répète »');for(let i=0;i<k;i++){tick();const q=loop(b,e);if(q===BRK)break;if(q)return q}};break}
+   case'tant':{p++;need('que');const c=expr();eat('faire');const b=body('tant que',l);r=e=>{while(L=l,tr(c(e))){tick();const q=loop(b,e);if(q===BRK)break;if(q)return q}};break}
+   case'pour':{p++;const n=id('un nom de variable').v;
+    if(eat('dans')){const x=expr(),b=body('pour',l);r=e=>{let v=x(e);if(v instanceof Map)v=[...v.keys()];if(typeof v==='string')v=[...v];if(!Array.isArray(v))fail(`« pour … dans » attend une liste, pas ${tn(v)}.`);for(const i of v.slice()){tick();const s=new Env(e);s.m.set(n,i);const q=loop(b,s);if(q===BRK)break;if(q)return q}};break}
+    if(!eat('de'))fail('Écris « pour i de 1 à 10 » ou « pour x dans liste ».',l);const a=expr();need('a','Il manque « à » : pour i de 1 à 10.');const z=expr(),s=eat('pas')?expr():()=>1,b=body('pour',l);
+    r=e=>{const q=z(e),d=s(e),sg=cmp(d,0);if(!sg)fail('Le pas ne peut pas être zéro.');for(let i=a(e);cmp(i,q)*sg<=0;i=ar('+',i,d)){tick();const v=new Env(e);v.m.set(n,i);const g=loop(b,v);if(g===BRK)break;if(g)return g}};break}
+   case'arrete':p++;r=()=>BRK;break;case'continue':p++;r=()=>CNT;break;
+   case'symetrie':{p++;const n=expr();eat('fois');const b=body('symétrie',l);r=e=>{const k=cnt(n(e),'« symétrie »');if(k<1||k>360)fail('« symétrie » va de 1 à 360.');return copies(()=>b(e),(x,y)=>Array.from({length:k},(_,i)=>{const c=Math.cos(i*2*Math.PI/k),s=Math.sin(i*2*Math.PI/k);return[c,-s,s,c,x-c*x+s*y,y-s*x-c*y]}))};break}
+   case'miroir':{p++;const b=body('miroir',l);r=e=>copies(()=>b(e),(x,y,h)=>{const c=-Math.cos(2*h),s=-Math.sin(2*h);return[[1,0,0,1,0,0],[c,s,s,-c,x-c*x-s*y,y-s*x+c*y]]});break}
+   case'remplis':{p++;const c=pk().t==='nl'?null:expr(),b=body('remplis',l);r=e=>{const col=c?color(c(e)):P.c,o=path,at=ops.length;path=[[P.x,P.y]];const q=b(e);if(path.length>2)ops.splice(at,0,{k:'p',q:path,c:col});path=o;return q};break}
+   case'verifie':{p++;const x=expr(),s=opts.lines[l-1]||'';r=e=>{const v=tr(x(e));say((v?'✓ ':'✗ ')+s.trim().replace(/^\S+\s+/,'').replace(/\s+#.*$/,''),v?'ok':'no')};break}
+   case'fin':case'sinon':fail(`« ${t.raw} » est tout seul ici.`,l)}
+  if(!r){const n=T[p+1];
+   if(t.t==='i'&&n.sp&&(['n','s','i'].includes(n.t)||(n.t==='k'&&['vrai','faux','rien','non'].includes(n.v))||(n.t==='o'&&('([{'.includes(n.v)||(n.v==='-'&&!T[p+2].sp))))&&!(n.t==='o'&&n.v==='[' &&0)){const f=prim(),a=list();r=e=>{call(f(e),a.map(x=>x(e)),l)}}
+   else{const x=expr(),o=pk();
+    if(o.t==='o'&&['=','+=','-=','*=','/='].includes(o.v)){p++;const y=expr();if(!x.set)fail('On ne peut rien ranger à gauche de ce « = ».',l);r=o.v==='='?e=>{x.set(e,y(e))}:e=>{const a=x(e),b=y(e);x.set(e,o.v==='+='?plus(a,b):ar(o.v[0],a,b))}}
+    else r=e=>{const v=x(e);if(v&&v.rec&&x.nom){if(v.min===0)call(v,[],l);else fail(`« ${v.name} » attend une valeur, par exemple : ${v.name}(…).`)}else if(!x.nom&&0)return}}}
+  eol();return go(r)}
+ return{only(){const x=expr();if(pk().t==='nl')p++;if(pk().t!=='eof')fail(`Je ne comprends pas ${nm(pk())} dans ce texte.`,pk().line);return x},prog(){return block()}}}
+
+/* --- Dessin : la plume part du centre, tournée vers le haut --- */
+const ops=[],P={x:0,y:0,h:0,c:'#f7f3ea',w:2};let path=null,fond=null,frame=null;
+const COL={blanc:'#ffffff',platre:'#f7f3ea',noir:'#101426',gris:'#8a94ad',cobalt:'#12306e',bleu:'#2f6fde',ciel:'#8cc7ff',turquoise:'#27b5a7',vert:'#2f9e58',emeraude:'#0c7a5e',menthe:'#a5ead3',jaune:'#ffd94a',safran:'#f2b134',orange:'#f07f2d',brique:'#b9472b',rouge:'#de3b34',rose:'#f58fb0',violet:'#8358d6',marron:'#7a4a2b',sable:'#e6cfa3'};
+const color=v=>{if(isN(v))return`hsl(${((fl(v)%360)+360)%360} 72% 60%)`;if(typeof v==='string'){const k=norm(v.trim());if(COL[k])return COL[k];if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(k))return k;fail(`Je ne connais pas la couleur « ${v} ». Essaie : ${Object.keys(COL).slice(0,16).join(', ')}, un code #rrggbb ou un angle de 0 à 360.`)}fail('Une couleur est un nom, un code #rrggbb ou un angle de 0 à 360.')};
+const push=o=>{if(ops.length>=60000)fail('Le dessin a trop de traits (60 000 maximum).');ops.push(o)};
+const num=(v,n)=>{if(!isN(v))fail(`« ${n} » attend un nombre, pas ${tn(v)}.`);return fl(v)};
+const move=(d,pen)=>{const r=P.h*Math.PI/180,x=P.x+Math.sin(r)*d,y=P.y-Math.cos(r)*d;if(pen)push({k:'l',q:[[P.x,P.y],[x,y]],c:P.c,w:P.w});P.x=x;P.y=y;if(path)path.push([x,y])};
+function copies(run,mats){const at=ops.length,s={...P},ms=mats(P.x,P.y,P.h*Math.PI/180),r=run(),seg=ops.splice(at);if(seg.length*ms.length+at>60000)fail('Le dessin a trop de traits (60 000 maximum).');
+ for(const o of seg)for(const[a,b,c,d,x,y]of ms)ops.push({...o,q:o.q.map(([u,v])=>[a*u+b*v+x,c*u+d*v+y])});Object.assign(P,s);return r}
+
+/* --- Bibliothèque --- */
+const out=[],sliders=[],say=(s,t='')=>{if(out.length<400)out.push({s,t});else if(out.length===400)out.push({s:'… la suite n’est pas affichée (400 lignes maximum).',t:'no'})};
+let seed=(opts.seed||1)>>>0;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const G=new Env(null),def=(n,min,max,fn)=>{const k=norm(n);nomDe.set(k,n);G.m.set(k,{rec:1,name:n,min,max,fn})};
+const li=(v,n)=>{if(!Array.isArray(v))fail(`« ${n} » attend une liste, pas ${tn(v)}.`);return v};
+const te=(v,n)=>{if(typeof v!=='string')fail(`« ${n} » attend un texte, pas ${tn(v)}.`);return v};
+const col=(v,n)=>typeof v==='string'?[...v]:v instanceof Map?[...v.keys()]:li(v,n);
+const full=(v,n)=>{if(!v.length)fail(`« ${n} » a reçu une liste vide.`);return v};
+def('écris',0,99,(...a)=>say(a.map(x=>show(x)).join(' ')));
+def('avance',1,1,d=>move(num(d,'avance'),1));def('recule',1,1,d=>move(-num(d,'recule'),1));def('saute',1,1,d=>move(num(d,'saute'),0));
+def('tourne',1,1,a=>{P.h+=num(a,'tourne')});
+def('couleur',1,1,c=>{P.c=color(c)});def('épaisseur',1,1,w=>{P.w=Math.max(0,num(w,'épaisseur'))});def('fond',1,1,c=>{fond=color(c)});
+def('cercle',1,1,r=>push({k:'c',q:[[P.x,P.y]],r:Math.abs(num(r,'cercle')),c:P.c,w:P.w}));def('disque',1,1,r=>push({k:'d',q:[[P.x,P.y]],r:Math.abs(num(r,'disque')),c:P.c}));
+def('étiquette',1,2,(t,s=14)=>push({k:'t',q:[[P.x,P.y]],s:show(t),r:num(s,'étiquette'),c:P.c}));
+def('curseur',3,5,(n,a,b,d=a,s=1)=>{n=show(n);const lo=num(a,'curseur'),hi=num(b,'curseur');if(!(lo<hi)||num(s,'curseur')<=0)fail('« curseur » : le minimum doit être plus petit que le maximum, et le pas positif.');
+ let v=d;const g=opts.params&&opts.params[n];if(g!=null&&/^-?\d+(\.\d+)?$/.test(g)){v=lit(g.replace('-',''));if(g[0]==='-')v=ar('-',0,v);if(cmp(v,a)<0)v=a;if(cmp(v,b)>0)v=b}
+ if(!sliders.some(q=>q.n===n))sliders.push({n,a:lo,b:hi,s:num(s,'curseur'),v:fl(v)});return v});
+def('courbe',1,3,(f,a=-5,b=5)=>{const A=num(a,'courbe'),B=num(b,'courbe');if(!(A<B))fail('« courbe » : écris le début avant la fin, par exemple courbe(f, -5, 5).');
+ if(!frame){const k=320/(B-A),h=(B-A)/2,g='#7f98d4';frame={k,h,m:(A+B)/2};const X=x=>(x-frame.m)*k,ln=(x,y,u,v,w)=>push({k:'l',q:[[X(x),-y*k],[X(u),-v*k]],c:g,w});ln(A,0,B,0,1);if(A<=0&&B>=0)ln(0,-h,0,h,1);
+  const st=[1,2,5,10,20,50,100,1000].find(s=>(B-A)/s<=10)||(B-A)/5;for(let i=Math.ceil(A/st)*st;i<=B;i+=st){ln(i,-3/k,i,3/k,1);if(i)push({k:'t',q:[[X(i),14]],s:String(+i.toFixed(3)),r:10,c:'#c3d0f2'})}}
+ let c=[];const fin=()=>{if(c.length>1)push({k:'l',q:c,c:P.c,w:Math.max(P.w,2)});c=[]};
+ for(let i=0;i<=400;i++){const x=A+(B-A)*i/400;let y=NaN;try{const v=call(f,[x]);if(!isN(v))fail(`« courbe » attend une fonction qui rend un nombre, pas ${tn(v)}.`);y=fl(v)}catch(e){if(!e.dom)throw e;depth=0}
+  if(Math.abs(y)<=frame.h)c.push([(x-frame.m)*frame.k,-y*frame.k]);else fin()}fin()});
+let tag=0;def('dérivée',1,2,(f,x)=>{const d={rec:1,name:'dérivée',min:1,max:1,fn:x=>{if(!isN(x))fail('Une dérivée se calcule en un nombre.');const t=++tag,r=call(f,[new D(x,1,t)]);if(!isN(r))fail('On ne peut dériver qu’une recette qui rend un nombre.');return r instanceof D&&r.t===t?r.d:0}};return x===undefined?d:d.fn(x)});
+for(const k of['sin','cos','tan','atan','exp','ln','racine','abs'])def(k,1,1,x=>{if(!isN(x))fail(`« ${k} » attend un nombre, pas ${tn(x)}.`);return M[k](x)});
+def('entier',1,1,x=>{num(x,'entier');return floor(x)});
+def('arrondi',1,2,(x,n=0)=>{num(x,'arrondi');const k=ar('^',10,Math.min(15,Math.max(0,Math.round(fl(n)))));let v=ar('*',x,k);v=typeof v==='number'?Math.round(v):floor(ar('+',v,mk(1n,2n)));return ar('/',v,k)});
+def('décimal',1,1,x=>{x=num(x,'décimal');return safe(x)?x:x});
+def('pgcd',2,2,(a,b)=>{if(!safe(a)&&!(a instanceof F&&a.d===1n)||!safe(b)&&!(b instanceof F&&b.d===1n))fail('« pgcd » attend deux entiers.');return mk(gcd(toF(a).n,toF(b).n),1n)});
+def('hasard',0,2,(a,b)=>{if(a===undefined)return rnd();if(b===undefined){b=a;a=1}a=Math.ceil(num(a,'hasard'));b=Math.floor(num(b,'hasard'));if(b<a)fail('« hasard » : le minimum dépasse le maximum.');return a+Math.floor(rnd()*(b-a+1))});
+def('choisis',1,1,l=>{l=full(col(l,'choisis'),'choisis');return l[Math.floor(rnd()*l.length)]});
+def('mélange',1,1,l=>{l=li(l,'mélange').slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l});
+def('longueur',1,1,l=>l instanceof Map?l.size:col(l,'longueur').length);
+def('suite',2,3,(a,b,s=1)=>{const r=[],g=cmp(s,0);if(!g)fail('Le pas ne peut pas être zéro.');for(let i=a;cmp(i,b)*g<=0;i=ar('+',i,s)){tick();if(r.length>=200000)fail('Cette suite est trop longue.');r.push(i)}return r});
+def('ajoute',2,2,(l,x)=>{li(l,'ajoute').push(x);return l});def('retire',1,2,(l,i)=>{full(li(l,'retire'),'retire');if(i===undefined)return l.pop();i=fl(i);if(!(i in l))fail(`Il n’y a rien à la position ${i}.`);return l.splice(i,1)[0]});
+def('transforme',2,2,(l,f)=>col(l,'transforme').map(x=>call(f,[x])));
+def('filtre',2,2,(l,f)=>col(l,'filtre').filter(x=>{const r=call(f,[x]);if(typeof r!=='boolean')fail('« filtre » attend une recette qui rend vrai ou faux.');return r}));
+def('réduis',3,3,(l,z,f)=>col(l,'réduis').reduce((a,x)=>call(f,[a,x]),z));
+def('somme',1,1,l=>li(l,'somme').reduce((a,b)=>ar('+',a,b),0));
+def('moyenne',1,1,l=>ar('/',full(li(l,'moyenne'),'moyenne').reduce((a,b)=>ar('+',a,b),0),l.length));
+def('trie',1,2,(l,f)=>f?li(l,'trie').map(x=>[call(f,[x]),x]).sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]):col(l,'trie').slice().sort(cmp));
+def('renverse',1,1,l=>typeof l==='string'?[...l].reverse().join(''):li(l,'renverse').slice().reverse());
+def('premier',1,1,l=>full(col(l,'premier'),'premier')[0]);def('dernier',1,1,l=>full(col(l,'dernier'),'dernier').slice(-1)[0]);
+for(const[n,s]of[['max',1],['min',-1]])def(n,1,99,(...a)=>{if(a.length===1)a=full(li(a[0],n),n);return a.reduce((x,y)=>cmp(y,x)*s>0?y:x)});
+def('contient',2,2,(l,x)=>typeof l==='string'?l.includes(show(x)):l instanceof Map?l.has(show(x)):li(l,'contient').some(y=>eq(x,y)));
+def('colle',1,2,(l,s='')=>col(l,'colle').map(x=>show(x)).join(te(s,'colle')));def('découpe',1,2,(t,s=' ')=>te(t,'découpe').split(te(s,'découpe')));
+def('majuscules',1,1,t=>te(t,'majuscules').toUpperCase());def('minuscules',1,1,t=>te(t,'minuscules').toLowerCase());
+def('type',1,1,x=>tn(x).replace(/^une? /,''));
+G.m.set('pi',Math.PI);G.m.set('degre',Math.PI/180);nomDe.set('degre','degré');
+
+let err=null;
+try{opts.lines=src.split('\n');const r=parse(lex(src,1)).prog()(new Env(G));if(r===BRK||r===CNT)fail('« arrête » et « continue » servent seulement dans une boucle.')}
+catch(e){err=e instanceof Err?{m:e.message,l:e.line}:e instanceof RangeError?{m:'Une recette s’appelle elle-même trop de fois, ou une donnée est trop grande.',l:L}:{m:'Problème interne : '+e.message,l:L}}
+return{out,ops,fond,sliders,err,ms:Date.now()-t0}}
+/* ===== fin du langage ===== */
+</script>
+<script>{
+const EX={
+'Rosace':`# Une rosace de zellige : bouge les curseurs
+soit n = curseur("Branches", 5, 20, 12)
+soit cote = curseur("Côté", 20, 80, 50)
+
+recette losange(cote, angle, teinte)
+  remplis teinte
+    répète 2 fois
+      avance cote
+      tourne angle
+      avance cote
+      tourne 180 - angle
+    fin
+  fin
+fin
+
+soit couleurs = ["safran", "turquoise", "plâtre", "bleu", "brique"]
+soit t = 360/n
+soit rayons = [0, cote]
+
+couleur "cobalt"
+épaisseur 3
+pour j de 1 à entier((n-1)/2)
+  symétrie n
+    tourne (j % 2) * t/2
+    saute rayons[j-1]
+    tourne -j*t/2
+    losange(cote, j*t, couleurs[(j-1) % 5])
+  fin
+  ajoute rayons, rayons[j-1] + 2cote * cos(j*t/2 * degré)
+fin
+
+écris "{n} branches, angle de base : {t}°"`,
+'Calcul exact':`# La plupart des langages se trompent ici
+vérifie 0.1 + 0.2 == 0.3
+vérifie 1/3 + 1/3 + 1/3 == 1
+vérifie racine(9/4) == 3/2
+
+# Somme de 1/k : la réponse exacte, puis approchée
+soit h = suite(1, 10) puis transforme(k => 1/k) puis somme
+écris "1 + 1/2 + ... + 1/10 = {h}"
+écris "soit {décimal(h)}"
+
+# Les grands entiers sont exacts aussi
+recette fact(n)
+  si n <= 1 alors
+    rends 1
+  fin
+  rends n * fact(n-1)
+fin
+écris "30! =", fact(30)`,
+'Fonction et dérivée':`# En jaune : f. En turquoise : sa dérivée.
+soit a = curseur("a", -2, 2, 1, 0.1)
+soit b = curseur("b", -4, 4, -3, 0.5)
+
+recette f(x) = a*x³ + b*x
+soit g = dérivée(f)
+
+couleur "safran"
+courbe(f, -4, 4)
+couleur "turquoise"
+courbe(g, -4, 4)
+
+écris "f(2) = {f(2)}"
+écris "f'(2) = {g(2)}"
+écris "f''(2) = {dérivée(g)(2)}"
+vérifie g(2) == 12a + b`,
+'Flocon de Koch':`# Une recette qui s'appelle elle-même
+soit niveau = curseur("Niveau", 0, 5, 4)
+
+recette bord(taille, k)
+  si k == 0 alors
+    avance taille
+  sinon
+    pour angle dans [-60, 120, -60, 0]
+      bord(taille/3, k-1)
+      tourne angle
+    fin
+  fin
+fin
+
+couleur "ciel"
+épaisseur 1.5
+tourne 30
+remplis "bleu"
+  répète 3 fois
+    bord(300, niveau)
+    tourne 120
+  fin
+fin
+écris "{3 * 4^niveau} côtés"
+écris "périmètre x {(4/3)^niveau}"`,
+'Dentelle':`# symétrie + miroir : trois traits suffisent
+soit n = curseur("Symétrie", 3, 24, 12)
+soit pli = curseur("Pli", 0, 180, 75)
+
+épaisseur 1.5
+pour i de 1 à 14
+  couleur 160 + 8i
+  symétrie n
+    miroir
+      avance 10i
+      tourne pli
+      avance 6i
+      tourne pli/2
+      avance 4i
+    fin
+  fin
+fin`,
+'Nombres premiers':`recette est_premier(n)
+  si n < 2 alors
+    rends faux
+  fin
+  soit d = 2
+  tant que d² <= n
+    si n % d == 0 alors
+      rends faux
+    fin
+    d += 1
+  fin
+  rends vrai
+fin
+
+soit limite = curseur("Limite", 10, 300, 100, 10)
+soit liste = suite(1, limite) puis filtre(est_premier)
+écris "{longueur(liste)} premiers jusqu'à {limite} :"
+liste puis colle(" ") puis écris
+
+# La spirale : un point pour chaque premier
+pour n de 1 à limite
+  tourne 137.5
+  saute 6racine(n)
+  si est_premier(n) alors
+    couleur "safran"
+    disque 5
+  sinon
+    couleur "bleu"
+    disque 2
+  fin
+  saute -6racine(n)
+fin`,
+'Petite boutique':`# Des fiches, des listes, et la marge exacte
+soit stock = [
+  {nom: "Dattes", achat: 4.20, vente: 7, vendus: 35},
+  {nom: "Miel", achat: 9.50, vente: 14.90, vendus: 12},
+  {nom: "Porte-clés", achat: 1.10, vente: 5, vendus: 48}
+]
+
+recette gain(p) = (p.vente - p.achat) * p.vendus
+
+pour p dans stock puis trie(gain) puis renverse
+  soit marge = arrondi(100(p.vente - p.achat) / p.vente, 1)
+  écris "{p.nom} : {gain(p)} € gagnés, marge {marge} %"
+fin
+
+écris "Total : {stock puis transforme(gain) puis somme} €"`};
+const CARDS=[['Variables et texte',`soit age = 18
+age += 1
+écris "J'ai {age} ans"
+écris « Accents et guillemets français »`],['Conditions',`soit note = 14
+si note >= 16 alors
+  écris "Très bien"
+sinon si 10 <= note < 16
+  écris "Validé"
+sinon
+  écris "Rattrapage"
+fin`],['Boucles',`répète 2 fois
+  écris "encore"
+fin
+pour i de 10 à 0 pas -5
+  écris i
+fin
+pour lettre dans "abc"
+  écris lettre
+fin
+soit x = 1
+tant que x < 50
+  x = 3x
+fin
+écris x`],['Recettes (les fonctions)',`recette aire(l, h)
+  rends l * h
+fin
+recette carré(x) = x²
+soit double = x => 2x
+écris aire(3, 4), carré(5), double(7)`],['Enchaîner avec puis',`suite(1, 10)
+  puis filtre(n => n % 2 == 0)
+  puis transforme(n => n²)
+  puis somme
+  puis écris`],['Listes et fiches',`soit l = [30, 10, 20]
+ajoute l, 40
+écris l[0], l[-1], trie(l)
+soit livre = {titre: "Algèbre", pages: 320}
+livre.lu = vrai
+écris livre.titre, livre`],['Dessiner',`couleur "safran"
+épaisseur 4
+répète 5 fois
+  avance 120
+  tourne 144
+fin`],['Symétrie et remplissage',`symétrie 6
+  saute 30
+  remplis "turquoise"
+    avance 50
+    tourne 120
+    avance 50
+    tourne 120
+    avance 50
+  fin
+fin`]];
+const LIB=[['Dessin','avance recule saute tourne couleur épaisseur fond cercle disque étiquette courbe'],['Maths','racine abs sin cos tan atan exp ln pi degré dérivée entier arrondi décimal pgcd max min somme moyenne'],['Listes','suite longueur ajoute retire transforme filtre réduis trie renverse premier dernier contient'],['Texte','écris colle découpe majuscules minuscules type'],['Interaction','curseur hasard choisis mélange'],['Couleurs','blanc plâtre noir gris cobalt bleu ciel turquoise vert émeraude menthe jaune safran orange brique rouge rose violet marron sable']];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const KW=new Set('soit recette rends si sinon fin repete tant que pour de a dans pas arrete continue symetrie miroir remplis et ou non vrai faux rien puis verifie alors fois faire'.split(' ')),FN=new Set(LIB.slice(0,5).map(x=>x[1]).join(' ').split(' ').map(nz));
+const hl=s=>s.replace(/(#[^\n]*|\/\/[^\n]*)|("(?:\\.|[^"\\])*"?|«[^»]*»?|“[^”]*”?)|(\d[\d_]*(?:\.\d+)?)|([\p{L}_][\p{L}\p{M}\p{Nd}_]*)|([&<>])/gu,(m,c,t,n,w)=>c?`<span class="c">${esc(m)}</span>`:t?`<span class="s">${esc(m)}</span>`:n?`<span class="n">${m}</span>`:w?(k=>(KW.has(k)&&(k!=='a'||m!=='a'))?`<span class="k">${m}</span>`:FN.has(k)?`<span class="f">${m}</span>`:m)(nz(w)):esc(m));
+const code=$('code'),sel=$('ex');let errL=0,params={},seed=1,cur='Rosace';
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+function paint(){const s=code.value;$('hl').innerHTML=hl(s)+'\n';$('num').innerHTML=s.split('\n').map((_,i)=>i+1===errL?`<b>${i+1}</b>`:i+1).join('\n')+'\n'}
+
+/* Exécution dans un Worker, avec repli dans la page */
+let W=null,busy=false,next=null,timer=0,noW=false;
+function mkW(){try{const u=URL.createObjectURL(new Blob([zellige.toString()+';onmessage=e=>postMessage(zellige(e.data.src,e.data.o))'],{type:'text/javascript'}));W=new Worker(u);W.onmessage=e=>done(e.data);W.onerror=e=>{e.preventDefault();noW=true;W=null;if(last)done(zellige(last.src,last.o))}}catch(e){noW=true}}
+let last=null;
+function exec(anim){const j={src:code.value,o:{params,seed},anim};if(busy){next=j;return}start(j)}
+function start(j){last=j;busy=true;if(!W&&!noW)mkW();if(noW)return setTimeout(()=>done(zellige(j.src,j.o)));
+ timer=setTimeout(()=>{W.terminate();W=null;done({out:[],ops:[],sliders:[],err:{m:'Le programme a été arrêté : il était trop long.',l:0},ms:7000})},7000);W.postMessage({src:j.src,o:j.o})}
+function done(r){clearTimeout(timer);busy=false;show(r,last.anim);if(next){const j=next;next=null;start(j)}}
+function show(r,anim){
+ const o=$('out');o.textContent='';for(const x of r.out){const d=document.createElement('div');d.className=x.t;d.textContent=x.s;o.append(d)}
+ if(r.err){const d=document.createElement('div');d.className='er';d.textContent=(r.err.l?`Ligne ${r.err.l}. `:'')+r.err.m;o.append(d);o.scrollTop=1e6}
+ o.hidden=!o.childNodes.length;errL=r.err?r.err.l:0;paint();
+ $('info').textContent=`${r.err?'Arrêté':'Terminé'} en ${r.ms} ms`+(r.ops.length?`, ${r.ops.length.toLocaleString('fr')} formes`:'');
+ const key=JSON.stringify(r.sliders.map(s=>[s.n,s.a,s.b,s.s]));
+ if($('sl').dataset.k!==key&&!(r.err&&!r.sliders.length)){$('sl').dataset.k=key;$('sl').textContent='';r.sliders.forEach((s,i)=>{const l=document.createElement('label'),n=document.createElement('span'),q=document.createElement('input'),v=document.createElement('output');n.textContent=s.n;q.type='range';q.id='cur'+i;q.min=s.a;q.max=s.b;q.step=s.s;q.value=s.v;v.textContent=+s.v.toFixed(4);q.oninput=()=>{v.textContent=q.value;params[s.n]=q.value;exec(false)};l.append(n,q,v);$('sl').append(l)})}
+ $('stage').hidden=!r.ops.length;$('stage').style.background=r.fond||'';draw(r.ops,anim)}
+let shown=[],raf=0;
+function draw(ops,anim){shown=ops;cancelAnimationFrame(raf);const c=$('cv'),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2.5);if(!w||!h)return;c.width=w*d;c.height=h*d;const g=c.getContext('2d');if(!ops.length)return;
+ let a=1/0,b=1/0,x=-1/0,y=-1/0;for(const o of ops)for(const[u,v]of o.q){const r=(o.r||0)*(o.k==='t'?.6:1)+(o.w||0)/2;a=Math.min(a,u-r);b=Math.min(b,v-r);x=Math.max(x,u+r);y=Math.max(y,v+r)}
+ const s=Math.min((w-32)/Math.max(x-a,1),(h-32)/Math.max(y-b,1),6);g.setTransform(s*d,0,0,s*d,d*(w/2-s*(a+x)/2),d*(h/2-s*(b+y)/2));g.lineCap=g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+ let i=0;const one=o=>{g.beginPath();g.fillStyle=g.strokeStyle=o.c;if(o.k==='t'){g.font=`600 ${o.r}px Figtree,sans-serif`;return g.fillText(o.s,...o.q[0])}
+  if(o.k==='c'||o.k==='d')g.arc(o.q[0][0],o.q[0][1],o.r,0,7);else o.q.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+  if(o.k==='l'||o.k==='c'){if(o.w){g.lineWidth=Math.max(o.w,.6/s);g.stroke()}}else g.fill()};
+ if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){ops.forEach(one);return}
+ const t=performance.now(),step=n=>{const e=Math.ceil(Math.min(1,Math.max(0,(n-t)/1300))*ops.length);while(i<e)one(ops[i++]);if(i<ops.length)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const ro=new ResizeObserver(()=>draw(shown,false));ro.observe($('stage'));
+
+const run=()=>{seed=Date.now()%1e9;exec(true);if(innerWidth<860){code.blur();$('res').scrollIntoView({block:'start'})}};
+function load(s,name){code.value=s;params={};errL=0;$('sl').dataset.k='';cur=name||'';sel.value=cur in EX?cur:'';store('zellige-code',s);paint();run()}
+sel.innerHTML='<option value="">Mon programme</option>'+Object.keys(EX).map(k=>`<option>${k}</option>`).join('');
+sel.onchange=()=>{if(sel.value){if(!(cur in EX)&&code.value.trim())store('zellige-mien',code.value);load(EX[sel.value],sel.value)}else load(store('zellige-mien')||'écris "Salam !"\n','')};
+$('run').onclick=run;
+code.oninput=()=>{errL=0;if(cur){cur='';sel.value=''}store('zellige-code',code.value);store('zellige-mien',code.value);paint()};
+const ins=s=>{code.focus();if(!document.execCommand('insertText',false,s)){code.setRangeText(s,code.selectionStart,code.selectionEnd,'end');code.oninput()}};
+code.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ins('  ')}
+ else if(e.key==='Enter'){const l=code.value.slice(0,code.selectionStart).split('\n').pop(),k=nz(l.trim()),open=/^(si|sinon|repete|tant|pour|symetrie|miroir|remplis)\b/.test(k)||(/^recette\b/.test(k)&&!/=/.test(k));e.preventDefault();ins('\n'+/^ */.exec(l)[0]+(open?'  ':''))}};
+$('keys').innerHTML=['Copier','⇥','"','(',')','=','[',']','{','}','=>','²','fin','puis','répète','symétrie','soit','écris'].map(k=>`<button type="button">${esc(k)}</button>`).join('');
+$('keys').onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault()};
+$('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.textContent;if(k==='Copier'||k==='Copié'){navigator.clipboard.writeText(code.value).then(()=>{b.textContent='Copié';setTimeout(()=>b.textContent='Copier',1500)}).catch(()=>{code.focus();code.select()});return}ins(k==='⇥'?'  ':/^(puis|répète|symétrie|soit|écris)$/.test(k)?k+' ':k)};
+$('cards').innerHTML=CARDS.map(([t,c],i)=>`<div><h3>${t}</h3><pre>${hl(c)}</pre><button type="button" data-i="${i}">Essayer</button></div>`).join('');
+$('cards').onclick=e=>{const i=e.target.dataset.i;if(i!=null){if(!(cur in EX)&&cur!=='carte'&&code.value.trim())store('zellige-mien',code.value);load(CARDS[i][1],'carte');scrollTo(0,0)}};
+$('lib').innerHTML=LIB.map(([a,b])=>`<div><dt>${a}</dt><dd>${b.split(' ').join(', ')}</dd></div>`).join('');
+const hot=window.claude&&window.claude.hot;
+const boot=d=>{d=d||{};const s=d.code||store('zellige-code')||EX.Rosace;params=d.params||{};code.value=s;cur=Object.keys(EX).find(k=>EX[k]===s)||'';sel.value=cur;paint();exec(true)};
+if(hot&&hot.snapshot)hot.snapshot(()=>({code:code.value,params}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}</script>
+</body></html>

@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-24T00:26:48.729Z",
+  "generated": "2026-12-24T01:13:04.839Z",
   "apps": [
     {
       "name": "Ma Police",
@@ -27,6 +27,19 @@
       "description": "Ouvre ou identifie presque n'importe quel fichier, et crée ta propre extension",
       "icon": "apps/ouvre-tout/icon.svg",
       "id": "ouvre-tout"
+    },
+    {
+      "name": "Zellige",
+      "emoji": "💠",
+      "colors": [
+        "#071a45",
+        "#2f6fde"
+      ],
+      "category": "Labo",
+      "added": "2026-12-24",
+      "description": "Mon langage de programmation en français : calcul exact, symétrie, dérivées et dessins géométriques",
+      "icon": "apps/zellige/icon.svg",
+      "id": "zellige"
     },
     {
       "name": "Err. Micro",

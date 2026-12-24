@@ -1,0 +1,9 @@
+{
+  "name": "Zellige",
+  "emoji": "💠",
+  "colors": ["#071a45", "#2f6fde"],
+  "category": "Labo",
+  "added": "2026-12-24",
+  "description": "Mon langage de programmation en français : calcul exact, symétrie, dérivées et dessins géométriques",
+  "icon": "icon.svg"
+}
