@@ -1,0 +1,9 @@
+{
+  "name": "Ouvre-Tout",
+  "emoji": "🗝️",
+  "colors": ["#4a1503", "#ff8a3d"],
+  "category": "Outils",
+  "added": "2026-12-24",
+  "description": "Ouvre ou identifie presque n'importe quel fichier, et crée ta propre extension",
+  "icon": "icon.svg"
+}

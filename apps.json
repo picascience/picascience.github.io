@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-23T22:38:54.619Z",
+  "generated": "2026-12-24T00:25:02.093Z",
   "apps": [
+    {
+      "name": "Ouvre-Tout",
+      "emoji": "🗝️",
+      "colors": [
+        "#4a1503",
+        "#ff8a3d"
+      ],
+      "category": "Outils",
+      "added": "2026-12-24",
+      "description": "Ouvre ou identifie presque n'importe quel fichier, et crée ta propre extension",
+      "icon": "apps/ouvre-tout/icon.svg",
+      "id": "ouvre-tout"
+    },
     {
       "name": "Err. Micro",
       "emoji": "📈",
