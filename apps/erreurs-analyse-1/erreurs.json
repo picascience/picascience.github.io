@@ -1,12 +1,12 @@
 {
  "matiere": "Analyse 1",
- "maj": "2026-12-23",
+ "maj": "2026-12-25",
  "reflexes": [
-  "<b>Teste avec n = 1 :</b> après chaque calcul et chaque majoration, et compare ta conclusion aux premiers termes.",
-  "<b>Ne pars pas de la conclusion :</b> « … &lt; ε » arrive à la dernière ligne. Transformer, majorer, puis Archimède.",
-  "<b>Valeur absolue et sens :</b> la chaîne commence par |u<sub>n</sub> − ℓ|, et majorer une fraction = minorer son dénominateur.",
-  "<b>∃ puis ∀ :</b> pour un maximum, le point est fixé avant le « pour tout x ». Et chaque élément construit doit être dans l'ensemble.",
-  "<b>Définition et théorème complets :</b> hypothèses exactes, puis conclusion, sans mélanger les deux. TVI : « entre f(a) et f(b) »."
+  "<b>Ne pars pas de la conclusion :</b> « … &lt; ε » arrive à la dernière ligne, et je n'utilise jamais la limite que je cherche.",
+  "<b>Teste :</b> n = 1 après un calcul, x = 0 pour un signe, et compare ta conclusion aux premiers termes.",
+  "<b>Suite idiote :</b> si 0 ou 1/2 vérifie aussi mon inégalité, ce n'est pas une preuve. Gendarmes : les deux bouts ont la même limite.",
+  "<b>= ou tend vers :</b> ℓ = lim u<sub>n</sub>, jamais u<sub>n</sub> = ℓ. Plus de n après la limite, et « f continue » avant ℓ = f(ℓ).",
+  "<b>Définition et théorème complets :</b> hypothèses exactes, puis conclusion. « Unique solution » = existence et unicité."
  ],
  "chapitres": [
   {
@@ -68,7 +68,9 @@
     "2026-12-21",
     "2026-12-23",
     "2026-12-23",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-25",
+    "2026-12-25"
    ],
    "grave": true,
    "titre": "Partir de ce qu'il faut démontrer",
@@ -144,7 +146,8 @@
    "chapitre": 2,
    "source": "Exo 7.3",
    "vue": [
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-25"
    ],
    "grave": true,
    "titre": "Il reste des n après le passage à la limite",
@@ -160,7 +163,8 @@
    "vue": [
     "2026-12-17",
     "2026-12-17",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-25"
    ],
    "grave": false,
    "titre": "Écrire « = » à la place de « tend vers »",
@@ -339,6 +343,183 @@
    "juste": "4n + 2 = 2(2n + 1)",
    "pourquoi": "Test avec n = 0 : v<sub>0</sub> − 3/2 = 1/2, et 1/(4×0 + 2) = 1/2.",
    "reflexe": "Je teste mon calcul avec n = 0 ou n = 1."
+  },
+  {
+   "id": "s-adjacentes-ecart",
+   "chapitre": 2,
+   "source": "Suites adjacentes",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Oublier que l'écart tend vers 0",
+   "faux": "u<sub>n</sub> ≤ v<sub>n</sub>, (u<sub>n</sub>) strictement croissante et (v<sub>n</sub>) strictement décroissante",
+   "juste": "L'une croissante, l'autre décroissante, et v<sub>n</sub> − u<sub>n</sub> → 0",
+   "pourquoi": "−1/n et 1 + 1/n vérifient ta version, mais leurs limites sont 0 et 1. Et « strictement » est en trop.",
+   "reflexe": "Adjacentes = monotonies opposées + écart → 0."
+  },
+  {
+   "id": "s-bw-enonce",
+   "chapitre": 2,
+   "source": "Bolzano-Weierstrass",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Confondre Bolzano-Weierstrass et le corollaire de divergence",
+   "faux": "Une suite ne converge pas si on peut en extraire deux sous-suites qui n'ont pas la même limite",
+   "juste": "De toute suite réelle bornée, on peut extraire une sous-suite convergente.",
+   "pourquoi": "Ta phrase est vraie, mais c'est le critère pour montrer qu'une suite diverge. C'est un autre résultat.",
+   "reflexe": "Bolzano-Weierstrass : bornée, donc une sous-suite converge."
+  },
+  {
+   "id": "s-nom-theoreme",
+   "chapitre": 2,
+   "source": "Suites extraites",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": false,
+   "titre": "Citer un théorème sous un mauvais nom",
+   "contexte": "u<sub>n</sub> = (−1)<sup>n</sup> + 1/n.",
+   "faux": "D'après Cauchy, elle ne converge pas",
+   "juste": "Deux suites extraites de (u<sub>n</sub>) ont des limites différentes, donc (u<sub>n</sub>) ne converge pas.",
+   "pourquoi": "Le raisonnement était bon, mais Cauchy n'a rien à voir ici.",
+   "reflexe": "Un doute sur le nom : j'écris l'énoncé."
+  },
+  {
+   "id": "s-deux-rangs",
+   "chapitre": 2,
+   "source": "Pairs et impairs",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Donner le même nom à deux rangs différents",
+   "contexte": "(u<sub>2n</sub>) et (u<sub>2n+1</sub>) convergent vers ℓ. Montrer que (u<sub>n</sub>) converge vers ℓ.",
+   "faux": "∃N, ∀n ≥ N, |u<sub>2n</sub> − ℓ| &lt; ε et ∃N, ∀n ≥ N, |u<sub>2n+1</sub> − ℓ| &lt; ε",
+   "juste": "On prend N<sub>1</sub> et N<sub>2</sub>, puis N = max(2N<sub>1</sub>, 2N<sub>2</sub> + 1)",
+   "pourquoi": "Rien ne dit que les deux sous-suites entrent dans la bande au même moment. Et le rang cherché porte sur l'indice p, pas sur n.",
+   "reflexe": "Deux « il existe » = deux noms, puis un max."
+  },
+  {
+   "id": "s-fin-de-cas",
+   "chapitre": 2,
+   "source": "Pairs et impairs",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": false,
+   "titre": "S'arrêter avant la conclusion de chaque cas",
+   "faux": "Si p est pair, p = 2n, alors n ≥ N<sub>1</sub>. (Et rien après.)",
+   "juste": "… donc n ≥ N<sub>1</sub>, donc |u<sub>p</sub> − ℓ| = |u<sub>2n</sub> − ℓ| &lt; ε",
+   "pourquoi": "Le but de chaque cas est l'inégalité avec ε. Sans elle, la conclusion n'est reliée à rien.",
+   "reflexe": "Chaque cas finit par ce que je veux prouver."
+  },
+  {
+   "id": "s-parabole-sens",
+   "chapitre": 2,
+   "source": "Suite récurrente",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Dessiner la parabole dans le mauvais sens",
+   "contexte": "u<sub>0</sub> = 1 et u<sub>n+1</sub> = √(2 + u<sub>n</sub>).",
+   "faux": "−x² + x + 2 est négatif entre −1 et 2, donc (u<sub>n</sub>) est décroissante",
+   "juste": "−x² + x + 2 ≥ 0 sur [−1, 2], donc (u<sub>n</sub>) est croissante",
+   "pourquoi": "a = −1 : la parabole est tournée vers le bas. Test avec x = 0 : on trouve 2. Et u<sub>1</sub> = √3 &gt; u<sub>0</sub> = 1.",
+   "reflexe": "Je teste le signe avec x = 0, et je compare u<sub>0</sub> et u<sub>1</sub>."
+  },
+  {
+   "id": "s-continuite-limite",
+   "chapitre": 2,
+   "source": "Suite récurrente",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Passer à la limite sans dire « continue »",
+   "contexte": "u<sub>0</sub> = 1 et u<sub>n+1</sub> = √(2 + u<sub>n</sub>).",
+   "faux": "On note u<sub>n</sub> = ℓ, donc ℓ = √(2 + ℓ)",
+   "juste": "ℓ = lim u<sub>n</sub>. u<sub>n+1</sub> → ℓ, et x ↦ √(2 + x) est continue en ℓ, donc √(2 + u<sub>n</sub>) → √(2 + ℓ). Par unicité de la limite, ℓ = √(2 + ℓ).",
+   "pourquoi": "C'est la continuité qui permet de faire entrer la limite dans la racine.",
+   "reflexe": "ℓ = f(ℓ) : j'écris « f continue en ℓ » avant."
+  },
+  {
+   "id": "s-minoree-sans-preuve",
+   "chapitre": 2,
+   "source": "Suite récurrente",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": false,
+   "titre": "Affirmer un minorant sans le prouver",
+   "contexte": "Même relation, avec u<sub>0</sub> = 7.",
+   "faux": "(u<sub>n</sub>) est décroissante et minorée par 2, donc elle converge",
+   "juste": "On montre d'abord par récurrence : ∀n ∈ ℕ, u<sub>n</sub> ≥ 2.",
+   "pourquoi": "La monotonie et la convergence reposent toutes les deux sur ce minorant.",
+   "reflexe": "Borne utilisée = borne prouvée, souvent par récurrence."
+  },
+  {
+   "id": "s-existence-oubliee",
+   "chapitre": 2,
+   "source": "Suite implicite",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Prouver l'unicité et oublier l'existence",
+   "contexte": "(E<sub>n</sub>) : x + ln(x) = n, de solution x<sub>n</sub>.",
+   "faux": "Supposons deux solutions… donc elles sont égales.",
+   "juste": "Existence : k(x) = x + ln(x) est continue, tend vers −∞ en 0<sup>+</sup> et vers +∞ en +∞, donc le TVI donne une solution. Unicité : k est strictement croissante.",
+   "pourquoi": "« Une unique solution » demande deux preuves. L'absurde montre seulement qu'il n'y en a pas deux.",
+   "reflexe": "Unique solution = TVI + strictement monotone."
+  },
+  {
+   "id": "s-lien-monotonie",
+   "chapitre": 2,
+   "source": "Suite implicite",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": false,
+   "titre": "Passer de « k croissante » à « la suite est croissante » sans lien",
+   "contexte": "(E<sub>n</sub>) : x + ln(x) = n, de solution x<sub>n</sub>.",
+   "faux": "k est strictement croissante, donc (x<sub>n</sub>) est croissante",
+   "juste": "k(x<sub>n</sub>) = n &lt; n + 1 = k(x<sub>n+1</sub>), et k est strictement croissante, donc x<sub>n</sub> &lt; x<sub>n+1</sub>",
+   "pourquoi": "La croissance de k compare des images. Il faut dire que k(x<sub>n</sub>) = n. Et la variable de k est x, pas x<sub>n</sub>.",
+   "reflexe": "Je compare k(x<sub>n</sub>) et k(x<sub>n+1</sub>)."
+  },
+  {
+   "id": "s-majoree-infini",
+   "chapitre": 2,
+   "source": "Suite implicite",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Majorer pour prouver une limite +∞",
+   "contexte": "(E<sub>n</sub>) : x + ln(x) = n, de solution x<sub>n</sub>.",
+   "faux": "x<sub>n</sub> ≤ n et n → +∞, donc x<sub>n</sub> → +∞",
+   "juste": "n = x<sub>n</sub> + ln(x<sub>n</sub>) ≤ 2x<sub>n</sub>, donc x<sub>n</sub> ≥ n/2, donc x<sub>n</sub> → +∞",
+   "pourquoi": "La suite constante 0 est aussi majorée par n.",
+   "reflexe": "Pour +∞, il me faut un minorant qui tend vers +∞."
+  },
+  {
+   "id": "s-gendarmes-bouts",
+   "chapitre": 2,
+   "source": "Suite implicite",
+   "vue": [
+    "2026-12-25"
+   ],
+   "grave": true,
+   "titre": "Conclure avec deux bouts qui n'ont pas la même limite",
+   "contexte": "(E<sub>n</sub>) : x + ln(x) = n, de solution x<sub>n</sub>.",
+   "faux": "1/n ≤ x<sub>n</sub>/n ≤ 1, donc x<sub>n</sub>/n → 1",
+   "juste": "0 ≤ ln(x<sub>n</sub>)/n ≤ ln(n)/n → 0, donc x<sub>n</sub>/n = 1 − ln(x<sub>n</sub>)/n → 1",
+   "pourquoi": "1/n tend vers 0, pas vers 1. La suite constante 1/2 finit par vérifier le même encadrement.",
+   "reflexe": "Est-ce qu'une suite idiote vérifie aussi mon inégalité ?"
   },
   {
    "id": "l-delta-dans-f",
@@ -655,7 +836,8 @@
    "vue": [
     "2026-12-17",
     "2026-12-17",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-25"
    ],
    "grave": false,
    "titre": "Garder des lignes qui ne servent pas",
@@ -709,6 +891,24 @@
   }
  ],
  "progres": [
+  {
+   "date": "2026-12-25",
+   "source": "Suites extraites",
+   "avant": "Tu n'avais pas encore revu les suites extraites.",
+   "apres": "Tu as trouvé seul que deux sous-suites de limites différentes empêchent la convergence, puis trois contre-exemples justes."
+  },
+  {
+   "date": "2026-12-25",
+   "source": "Pairs et impairs",
+   "avant": "Ta preuve partait de la conclusion.",
+   "apres": "Avec une trame à compléter, tu as trouvé le bon rang : max(2N<sub>1</sub>, 2N<sub>2</sub> + 1)."
+  },
+  {
+   "date": "2026-12-25",
+   "source": "Suite implicite",
+   "avant": "Tes preuves de x<sub>n</sub> → +∞ et x<sub>n</sub>/n → 1 ne prouvaient rien.",
+   "apres": "Avec des indices, les deux sont justes, gendarmes compris."
+  },
   {
    "date": "2026-12-23",
    "source": "Archimède",
@@ -802,8 +1002,16 @@
  ],
  "a_reprendre": [
   {
+   "quoi": "Chapitre 2, sur feuille blanche : la preuve « pairs et impairs vers ℓ, donc la suite vers ℓ », et l'énoncé de Bolzano-Weierstrass.",
+   "quand": "Dimanche 27 décembre"
+  },
+  {
+   "quoi": "Chapitre 2, sur feuille blanche : la suite u<sub>n+1</sub> = √(2 + u<sub>n</sub>) avec u<sub>0</sub> = 7, puis la suite implicite x + ln(x) = n en entier.",
+   "quand": "Dimanche 27 décembre, puis mercredi 30"
+  },
+  {
    "quoi": "Chapitre 2 : refaire seul, sur feuille blanche, la preuve que √(n+1) − √n tend vers 0 et S<sub>n+1</sub> − S<sub>n</sub>.",
-   "quand": "Vendredi 25 décembre, puis mercredi 30"
+   "quand": "Mercredi 30 décembre"
   },
   {
    "quoi": "Chapitre 1 : écrire de mémoire la caractérisation de la borne sup, puis refaire la preuve de sup C = 1. (Archimède : fait le 23.)",
