@@ -1,6 +1,6 @@
 {
  "matiere": "Analyse 1",
- "maj": "2026-12-25",
+ "maj": "2026-12-26",
  "reflexes": [
   "<b>Ne pars pas de la conclusion :</b> « … &lt; ε » arrive à la dernière ligne, et je n'utilise jamais la limite que je cherche.",
   "<b>Teste :</b> n = 1 après un calcul, x = 0 pour un signe, et compare ta conclusion aux premiers termes.",
@@ -892,6 +892,12 @@
  ],
  "progres": [
   {
+   "date": "2026-12-26",
+   "source": "Bolzano-Weierstrass",
+   "avant": "La veille, tu le confondais avec le critère de divergence.",
+   "apres": "Énoncé juste, de mémoire."
+  },
+  {
    "date": "2026-12-25",
    "source": "Suites extraites",
    "avant": "Tu n'avais pas encore revu les suites extraites.",
@@ -1002,7 +1008,7 @@
  ],
  "a_reprendre": [
   {
-   "quoi": "Chapitre 2, sur feuille blanche : la preuve « pairs et impairs vers ℓ, donc la suite vers ℓ », et l'énoncé de Bolzano-Weierstrass.",
+   "quoi": "Chapitre 2, sur feuille blanche : la preuve « pairs et impairs vers ℓ, donc la suite vers ℓ ».",
    "quand": "Dimanche 27 décembre"
   },
   {

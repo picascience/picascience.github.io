@@ -1,12 +1,12 @@
 {
  "matiere": "Algo et programmation 1",
- "maj": "2026-12-24",
+ "maj": "2026-12-26",
  "reflexes": [
-  "<b>Même liste ou nouvelle liste ?</b> append, L[i] = … et += modifient la liste d'origine. L = … crée une nouvelle flèche.",
-  "<b>Valeur ou indice ?</b> <code>for x in L</code> donne des valeurs. Si j'écris L[i], il me faut range(len(L)).",
-  "<b>return ou print ?</b> « Renvoie » = return, « affiche » = print. Un return arrête la fonction ; sans return, None.",
-  "<b>Avant la boucle :</b> compteur, indice et nouvelle liste ont une valeur de départ. Un max part de L[0].",
-  "<b>Avant de rendre :</b> les deux-points, les parenthèses, le nom exact de la fonction, puis un petit cas déroulé à la main."
+  "<b>Tableau de test :</b> je déroule toujours à la main, sur l'exemple puis sur un autre cas. Un seul test juste ne prouve rien.",
+  "<b>Clé ou valeur ?</b> <code>for k in d</code> donne les clés, la valeur est d[k]. Pour savoir si une clé existe : in.",
+  "<b>Récursif :</b> j'écris d'abord le cas de base (la plus petite valeur autorisée) et ce qui devient plus petit.",
+  "<b>Modifiable ou pas ?</b> L[i] = … modifie la liste. Une chaîne ou un tuple ne se modifie pas : je reconstruis.",
+  "<b>Avant de rendre :</b> les deux-points, les parenthèses, le nom exact de la fonction, les bornes de range."
  ],
  "chapitres": [
   {
@@ -228,7 +228,8 @@
     "2026-12-24",
     "2026-12-24",
     "2026-12-24",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-26"
    ],
    "grave": false,
    "titre": "Changer le nom de la fonction demandée",
@@ -410,7 +411,8 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-24",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-26"
    ],
    "grave": false,
    "titre": "Oublier les deux-points en Python",
@@ -482,7 +484,8 @@
    "chapitre": 7,
    "source": "Afficher une colonne",
    "vue": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-26"
    ],
    "grave": false,
    "titre": "Oublier range devant len",
@@ -496,7 +499,8 @@
    "chapitre": 7,
    "source": "transposee",
    "vue": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-26"
    ],
    "grave": true,
    "titre": "Mélanger lignes et colonnes",
@@ -603,7 +607,8 @@
    "chapitre": 9,
    "source": "factoriel",
    "vue": [
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-26"
    ],
    "grave": true,
    "titre": "Oublier 0 dans le cas d'arrêt",
@@ -626,9 +631,273 @@
    "pourquoi": "Dans clé : valeur, la clé est à gauche, elle est unique et ne bouge pas. Ici, la paire 0: 2 avait aussi été recopiée 1: 2.",
    "reflexe": "Un seul d[…] += 1 = une seule valeur change.",
    "contexte": "<code>d = {1: 1, 0: 2, 2: 0}<br>for i in range(len(d)):<br>&nbsp;&nbsp;&nbsp;&nbsp;d[d[i]] += 1</code>"
+  },
+  {
+   "id": "a-transposee-plate",
+   "chapitre": 7,
+   "source": "transposee",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Ranger les cases dans une liste plate",
+   "contexte": "Transposer [[1, 2, 3], [4, 5, 6]].",
+   "faux": "<code>C.append(M[i][j])</code>",
+   "juste": "<code>liste = []</code> à chaque tour de j, <code>liste.append(M[i][j])</code>, puis <code>C.append(liste)</code>",
+   "pourquoi": "C doit contenir des lignes, pas des nombres.",
+   "reflexe": "Une matrice est une liste de lignes : j'ajoute des lignes."
+  },
+  {
+   "id": "a-range-moins-un",
+   "chapitre": 7,
+   "source": "somme_voisins",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Mettre un −1 en trop dans range",
+   "contexte": "Vérifier que a est un indice de ligne valide.",
+   "faux": "<code>if a in range(len(M) - 1)</code>",
+   "juste": "<code>if a in range(len(M))</code>",
+   "pourquoi": "range(3) s'arrête déjà à 2. Avec le −1, on perd la dernière ligne : 7 au lieu de 40 au centre, alors que le coin (0, 0) donne le bon résultat.",
+   "reflexe": "range(len(M)) donne exactement tous les indices."
+  },
+  {
+   "id": "a-dico-lecture",
+   "chapitre": 10,
+   "source": "Compter avec un dictionnaire",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Mal lire la liste parcourue",
+   "contexte": "<code>for x in ['a', 'b', 'a']:</code>",
+   "faux": "Troisième tour : x = 'c'",
+   "juste": "Troisième tour : x = 'a', donc d['a'] passe à 2",
+   "pourquoi": "Le 'c' n'existe pas dans la liste. C'est justement ce tour qui passe par le if.",
+   "reflexe": "Dans le tableau, une colonne pour la variable de boucle."
+  },
+  {
+   "id": "a-dico-existe",
+   "chapitre": 10,
+   "source": "TD 10.2, inverse",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Lire une clé pour savoir si elle existe",
+   "contexte": "Tester si une clé est déjà dans dico2.",
+   "faux": "<code>if dico2[k]:</code>",
+   "juste": "<code>if v in dico2:</code>",
+   "pourquoi": "Lire une clé absente donne une KeyError.",
+   "reflexe": "« Est-ce que ça existe ? » : j'écris in."
+  },
+  {
+   "id": "a-dico-cle-valeur",
+   "chapitre": 10,
+   "source": "TD 10.2, inverse",
+   "vue": [
+    "2026-12-26",
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Confondre la clé et la valeur",
+   "contexte": "Inverser {'nourrir': 'manger'} en {'manger': ['nourrir']}.",
+   "faux": "<code>dico2[k] = [dico[k]]</code>",
+   "juste": "<code>v = dico[k]</code>, puis <code>dico2[v] = [k]</code>",
+   "pourquoi": "Avec k comme clé, rien n'est inversé, et le if n'est jamais vrai.",
+   "reflexe": "Avant chaque ligne : je manipule la clé ou la valeur ?"
+  },
+  {
+   "id": "a-dico-liste-emboitee",
+   "chapitre": 10,
+   "source": "TD 10.2, inverse",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Mettre une liste dans une liste au lieu d'ajouter",
+   "contexte": "Ajouter un mot à la liste déjà rangée sous une clé.",
+   "faux": "<code>dico2[k] = [dico2[k], dico[k]]</code>",
+   "juste": "<code>dico2[v].append(k)</code>",
+   "pourquoi": "Au troisième mot, on obtient [['a', 'b'], 'c'].",
+   "reflexe": "La liste existe : append."
+  },
+  {
+   "id": "a-dico-parentheses",
+   "chapitre": 10,
+   "source": "TD 10.2, inverse",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Lire un dictionnaire avec des parenthèses",
+   "faux": "<code>dico(k)</code>",
+   "juste": "<code>dico[k]</code>",
+   "pourquoi": "Les parenthèses appellent une fonction : TypeError.",
+   "reflexe": "Lire = crochets. Appeler = parenthèses."
+  },
+  {
+   "id": "a-max-deux-roles",
+   "chapitre": 10,
+   "source": "plus_frequent",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Une seule variable pour l'élément et son nombre",
+   "contexte": "Trouver l'élément le plus fréquent de [5, 1, 1].",
+   "faux": "<code>if max &lt; d[k]:<br>&nbsp;&nbsp;&nbsp;&nbsp;max = k</code>",
+   "juste": "<code>if nb_max &lt; d[k]:<br>&nbsp;&nbsp;&nbsp;&nbsp;nb_max = d[k]<br>&nbsp;&nbsp;&nbsp;&nbsp;meilleur = k</code>",
+   "pourquoi": "On compare un nombre d'apparitions à un élément : ça renvoie 5 au lieu de 1. Sur [3, 1, 3, 2, 1, 3], ça marchait par chance.",
+   "reflexe": "Le meilleur et son score : deux variables."
+  },
+  {
+   "id": "a-ens-symboles",
+   "chapitre": 10,
+   "source": "TD 10.5",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Mélanger |, & et −",
+   "contexte": "s1 = {1, 3, 4, 5, 7, 8} et s2 = {0, 1, 3, 6, 9, 10}.",
+   "faux": "s1 | s2 = {4, 5, 7, 8}, s1 & s2 = tout avec 1 et 3 en double, s1 − s2 = 1, 2, 1, −1, −2, −2",
+   "juste": "s1 | s2 = {0, 1, 3, 4, 5, 6, 7, 8, 9, 10}, s1 & s2 = {1, 3}, s1 − s2 = {4, 5, 7, 8}",
+   "pourquoi": "| veut dire « dans l'un ou l'autre », & « dans les deux », − « dans le premier mais pas dans le second ». Un ensemble n'a ni ordre ni doublons.",
+   "reflexe": "Avec − : j'enlève des éléments, je ne soustrais pas des nombres."
+  },
+  {
+   "id": "a-boucle-inutile",
+   "chapitre": 10,
+   "source": "TD 10.6, elementManquant",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Ajouter une boucle qui ne sert à rien",
+   "contexte": "Trouver l'élément de A qui n'est pas dans B.",
+   "faux": "<code>for i in A:<br>&nbsp;&nbsp;&nbsp;&nbsp;for j in B:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if not (i in B): …</code>",
+   "juste": "<code>for x in A:<br>&nbsp;&nbsp;&nbsp;&nbsp;if x not in B:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return x</code>",
+   "pourquoi": "in parcourt déjà toute la liste. Et si B est vide, la boucle sur j ne tourne pas : None au lieu de la réponse.",
+   "reflexe": "J'ai un in : pas besoin de la deuxième boucle."
+  },
+  {
+   "id": "a-rec-calcul",
+   "chapitre": 9,
+   "source": "TD 9.2, mystere",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Se tromper dans une soustraction en déroulant",
+   "contexte": "Dérouler mystere(36, 15), qui calcule le PGCD.",
+   "faux": "36 − 15 = 16, donc résultat 1",
+   "juste": "36 − 15 = 21, donc résultat 3",
+   "pourquoi": "36 et 15 sont divisibles par 3 : leur PGCD ne pouvait pas être 1.",
+   "reflexe": "Je sais ce que calcule la fonction : je vérifie que le résultat colle."
+  },
+  {
+   "id": "a-rec-boucle",
+   "chapitre": 9,
+   "source": "TD 9.6, remplaceOccu",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Écrire une boucle quand on demande du récursif",
+   "contexte": "Remplacer x par y dans une chaîne, en récursif.",
+   "faux": "<code>for i in range(len(ch)):</code>",
+   "juste": "Cas de base : ch vide. Sinon : le premier caractère, puis <code>remplaceOccu(x, ch[1:], y)</code>",
+   "pourquoi": "Récursif veut dire que la fonction s'appelle elle-même.",
+   "reflexe": "J'écris d'abord « cas de base » et « plus petit »."
+  },
+  {
+   "id": "a-chaine-modif",
+   "chapitre": 5,
+   "source": "TD 9.6, remplaceOccu",
+   "vue": [
+    "2026-12-26",
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Modifier un caractère d'une chaîne",
+   "faux": "<code>ch[0] = y</code>",
+   "juste": "<code>return y + remplaceOccu(x, ch[1:], y)</code> si ch[0] == x, sinon <code>return ch[0] + remplaceOccu(x, ch[1:], y)</code>",
+   "pourquoi": "Une chaîne ne se modifie pas, comme un tuple : TypeError. On en construit une nouvelle avec +.",
+   "reflexe": "Chaîne ou tuple : je ne modifie jamais, je reconstruis."
+  },
+  {
+   "id": "a-rec-double-appel",
+   "chapitre": 9,
+   "source": "TD 9.9, puissance",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Calculer deux fois le même appel",
+   "contexte": "Puissance avec la formule pair / impair.",
+   "faux": "<code>return puissance(a, n//2) * puissance(a, n//2)</code>",
+   "juste": "<code>p = puissance(a, n//2)<br>return p * p</code>",
+   "pourquoi": "Le résultat est juste, mais on perd tout le gain : plus de mille appels pour n = 1000 au lieu d'une dizaine.",
+   "reflexe": "Le même appel deux fois : je le range dans une variable."
+  },
+  {
+   "id": "a-rec-carre-perdu",
+   "chapitre": 9,
+   "source": "TD 9.9, puissance",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Supprimer l'appel en trop et perdre le carré",
+   "contexte": "Corriger la puissance pour n'avoir qu'un appel.",
+   "faux": "<code>return puissance(a, n//2)</code>",
+   "juste": "<code>p = puissance(a, n//2)<br>return p * p</code>",
+   "pourquoi": "Sans le carré, puissance(2, 4) donne 2 au lieu de 16.",
+   "reflexe": "Après une correction, je reteste un petit cas."
+  },
+  {
+   "id": "a-fib-tours",
+   "chapitre": 9,
+   "source": "TD 9.7, fib avec une boucle",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Faire deux tours de trop",
+   "contexte": "Fib(1) = Fib(2) = 1. Calculer fib(5) avec une boucle, en partant de a = 1 et b = 1.",
+   "faux": "<code>for i in range(n):</code> puis <code>return s</code> : fib(5) = 13",
+   "juste": "<code>for i in range(n - 2):</code> puis <code>return b</code> : fib(5) = 5",
+   "pourquoi": "a et b contiennent déjà les deux premiers termes, il en reste n − 2 à calculer. En renvoyant b, fib(1) et fib(2) marchent aussi.",
+   "reflexe": "Combien de tours ? Je compte avec n = 3."
   }
  ],
  "progres": [
+  {
+   "date": "2026-12-26",
+   "source": "TD 9.1, suite récurrente",
+   "avant": "Le 22 décembre, ton cas d'arrêt de factoriel oubliait 0.",
+   "apres": "Version récursive et version boucle justes du premier coup, seul."
+  },
+  {
+   "date": "2026-12-26",
+   "source": "inverse et plus_frequent",
+   "avant": "Tu n'avais pas compris les dictionnaires.",
+   "apres": "Le comptage est écrit seul. Les deux fonctions sont justes après correction. À refaire sans aide."
+  },
+  {
+   "date": "2026-12-26",
+   "source": "Ensembles",
+   "avant": "Trois opérations sur trois fausses au TD 10.5.",
+   "apres": "Trois sur trois justes sur un nouvel exemple."
+  },
+  {
+   "date": "2026-12-26",
+   "source": "TD 9.2, mystere",
+   "avant": "Une erreur de soustraction changeait tout le résultat.",
+   "apres": "Les six appels sont justes, et tu as reconnu le PGCD."
+  },
   {
    "date": "2026-12-24",
    "source": "indice_max et sans_doublons",
@@ -705,7 +974,19 @@
  "a_reprendre": [
   {
    "quoi": "Sur feuille blanche, sans aide : transposee et somme_voisins.",
-   "quand": "Samedi 26 décembre, puis lundi 28"
+   "quand": "Lundi 28 décembre"
+  },
+  {
+   "quoi": "Finir la récursivité : remplaceOccu, fib avec une boucle, puissance avec un seul appel.",
+   "quand": "Lundi 28 décembre"
+  },
+  {
+   "quoi": "Sur feuille blanche : inverse et plus_frequent, avec le tableau de test.",
+   "quand": "Mercredi 30 décembre"
+  },
+  {
+   "quoi": "produit(a, b) avec une boucle, et l'arbre des appels de fib(5).",
+   "quand": "Mercredi 30 décembre"
   },
   {
    "quoi": "Refaire le programme avec M = M + [0] et M[0] = 9, en dessinant les flèches.",

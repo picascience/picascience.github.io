@@ -1,12 +1,12 @@
 {
  "matiere": "Algèbre 1",
- "maj": "2026-12-24",
+ "maj": "2026-12-26",
  "reflexes": [
-  "<b>Le i :</b> avant chaque cadre, je compare ma ligne à l'énoncé et je cherche le i.",
-  "<b>y ∈ f(A) :</b> j'écris tout de suite « il existe a ∈ A tel que y = f(a) ». Dans A, pas dans ℂ.",
-  "<b>Surjectivité :</b> je pose x₀, je vérifie qu'il est dans l'ensemble de départ, puis je calcule f(x₀).",
-  "<b>Jusqu'au bout :</b> je relis la question avant d'encadrer. Forme algébrique : pas de i au dénominateur.",
-  "<b>Coefficients réels :</b> je conjugue toute l'égalité P(a) = 0, les réels ne bougent pas, donc P(ā) = 0."
+  "<b>Jusqu'au bout :</b> je relis la question, puis j'écris la phrase de conclusion.",
+  "<b>Prouver :</b> je pars de ce que je sais, jamais de ce qu'on me demande de montrer.",
+  "<b>Le i :</b> après ma première ligne, je relis l'énoncé et je cherche le i.",
+  "<b>Factoriser :</b> coefficient dominant devant, puis je vérifie P(0).",
+  "<b>y ∈ f(A) :</b> j'écris tout de suite « il existe a ∈ A tel que y = f(a) »."
  ],
  "chapitres": [
   {
@@ -78,7 +78,9 @@
    "chapitre": 1,
    "source": "g∘f surjective",
    "vue": [
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-26",
+    "2026-12-26"
    ],
    "grave": false,
    "titre": "Écrire la conclusion avant de l'avoir prouvée",
@@ -501,7 +503,9 @@
    "chapitre": 3,
    "source": "Examen janvier 2024, ex. 1 (4a, 4b)",
    "vue": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-26",
+    "2026-12-26"
    ],
    "grave": true,
    "titre": "S'arrêter avant la forme demandée",
@@ -531,7 +535,8 @@
    "chapitre": 1,
    "source": "Examen janvier 2024, ex. 1 (2)",
    "vue": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-26"
    ],
    "grave": false,
    "titre": "Donner « il faut » à la place d'une équivalence",
@@ -570,9 +575,253 @@
    "juste": "|ω| = √3 donc ω ∈ A, puis |z| = √3 donc z ∈ A, donc ω = f<sub>i</sub>(z) ∈ f<sub>i</sub>(A)",
    "pourquoi": "C'est ω qui est dans A, pas son module. Et c'est ω, l'image, qui doit être dans f<sub>i</sub>(A).",
    "reflexe": "Avant ∈, je me demande de quel objet je parle."
+  },
+  {
+   "id": "c-recopie-cube",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4b)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Recopier i³ au lieu de i",
+   "contexte": "Le second membre de l'équation en z³ était i.",
+   "faux": "g<sub>α</sub>(z³) = i³",
+   "juste": "g<sub>α</sub>(z³) = i",
+   "pourquoi": "Le cube porte sur z, pas sur le second membre. Toute la suite répondait à une autre équation.",
+   "reflexe": "Je relis l'énoncé après ma première ligne."
+  },
+  {
+   "id": "c-puissance-tiers",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4b)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Mettre une puissance 1/3 sur un complexe",
+   "contexte": "Résoudre z³ = w, avec w complexe non nul.",
+   "faux": "z = w<sup>1/3</sup>, une seule solution",
+   "juste": "z = ρe<sup>iθ</sup>, ρ³ = |w| et 3θ = arg(w) + 2kπ : trois solutions",
+   "pourquoi": "La puissance 1/3 n'est définie que pour les réels positifs. Un complexe non nul a trois racines cubiques.",
+   "reflexe": "z³ = w : module, argument, + 2kπ, trois solutions."
+  },
+  {
+   "id": "c-arg-un-moins-j",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4b)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Perdre le moins dans l'argument de 1 − j",
+   "contexte": "Écrire 1 − j sous forme exponentielle.",
+   "faux": "1 − j = √3 e<sup>iπ/6</sup>",
+   "juste": "1 − j = √3 e<sup>−iπ/6</sup>",
+   "pourquoi": "1 − j = 3/2 − i√3/2 : la partie imaginaire est négative, donc l'argument aussi.",
+   "reflexe": "Je place le point dans le plan avant d'écrire l'argument."
+  },
+  {
+   "id": "c-inverse-module",
+   "chapitre": 3,
+   "source": "Examen janvier 2024, ex. 1 (4b)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Recopier √3 au lieu de 1/√3",
+   "contexte": "z³ a pour module 1/√3.",
+   "faux": "|z³| = √3",
+   "juste": "|z³| = 1/√3, donc |z| = (1/√3)<sup>1/3</sup>",
+   "pourquoi": "Le module était au dénominateur, il l'est resté.",
+   "reflexe": "Diviser par w : je divise par |w|."
+  },
+  {
+   "id": "p-signe-division",
+   "chapitre": 4,
+   "source": "X³ − 2X + 1 divise A",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Se tromper de signe en soustrayant dans une division",
+   "contexte": "Diviser A par B = X³ − 2X + 1.",
+   "faux": "b + 1 dans la première soustraction, et b = −3 à la fin",
+   "juste": "b − 1 dans la première soustraction, et a = −4, b = −1 à la fin",
+   "pourquoi": "Soustraire, c'est changer le signe de tous les termes, pas seulement du premier.",
+   "reflexe": "Je mets des parenthèses avant de soustraire, puis je vérifie avec X = 1."
+  },
+  {
+   "id": "p-reste-tangent",
+   "chapitre": 4,
+   "source": "Reste de X<sup>n</sup> + X + 1 par (X − 1)²",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Chercher le reste sans utiliser la dérivée",
+   "contexte": "Donner le reste de la division de X<sup>n</sup> + X + 1 par (X − 1)².",
+   "faux": "(X − 1)²Q n'a pas de terme en X ni de constante, donc R = X + 1",
+   "juste": "R = aX + b, avec X = 1 dans l'égalité puis dans sa dérivée : R = (n + 1)X + 2 − n",
+   "pourquoi": "(X − 1)²Q contient des termes en X et des constantes. Mais il s'annule en 1, et sa dérivée aussi : Q disparaît les deux fois.",
+   "reflexe": "Racine double : je remplace X dans l'égalité, puis dans sa dérivée."
+  },
+  {
+   "id": "p-conjugue-inverse",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2a)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Écrire que le conjugué de α est 1/α",
+   "contexte": "α est racine de P = 2X⁴ − 7X³ + 9X² − 7X + 2. Montrer que 1/α est racine.",
+   "faux": "ᾱ = 1/α, et P est réel, donc 1/α est racine",
+   "juste": "P(1/α) = (2 − 7α + 9α² − 7α³ + 2α⁴)/α⁴ = P(α)/α⁴ = 0",
+   "pourquoi": "ᾱ = 1/α n'est vrai que si |α| = 1. Le conjugué de 2 est 2, pas 1/2. Ici, ce sont les coefficients symétriques qui comptent.",
+   "reflexe": "On me parle de P(1/α) : je le calcule."
+  },
+  {
+   "id": "p-newton-invente",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2a)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Voir un binôme de Newton qui n'y est pas",
+   "contexte": "P = 2X⁴ − 7X³ + 9X² − 7X + 2.",
+   "faux": "P(1/α) = (1 − 1/α)⁴",
+   "juste": "On met tout sur α⁴ et on retrouve P(α)/α⁴",
+   "pourquoi": "(1 − x)⁴ a pour coefficients 1, −4, 6, −4, 1. Avec x = 1, il vaut 0, alors que P(1) = −1.",
+   "reflexe": "Avant d'écrire =, je teste une valeur."
+  },
+  {
+   "id": "p-inverse-somme",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2b)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": false,
+   "titre": "Mal inverser une somme",
+   "contexte": "u = α₁ + α₂, avec α₂ = 1/α₁.",
+   "faux": "1/u = α₂ + α₁",
+   "juste": "u = α₁ + α₂, et 1/u = 1/(α₁ + α₂)",
+   "pourquoi": "Échanger les deux termes redonne u, pas son inverse.",
+   "reflexe": "L'inverse d'une somme n'est pas la somme des inverses."
+  },
+  {
+   "id": "p-produit-inverses",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2b)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Ne pas simplifier α × 1/α",
+   "contexte": "Exprimer σ₂ avec u = α + 1/α et v = β + 1/β.",
+   "faux": "σ₂ = uv, puis une formule avec des carrés",
+   "juste": "σ₂ = uv + α₁α₂ + α₃α₄ = uv + 2",
+   "pourquoi": "α₁α₂ = α × 1/α = 1, et pareil pour β.",
+   "reflexe": "Je remplace les lettres par ce qu'elles valent."
+  },
+  {
+   "id": "p-question-admise",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2c, 2d)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Laisser une question faisable parce que la précédente est ratée",
+   "contexte": "L'énoncé donne le résultat de la question 2b.",
+   "faux": "2b pas finie, donc 2c et 2d laissées vides",
+   "juste": "« D'après 2b, u et v sont les racines de Q » : u et v valent 1 et 5/2, et je continue",
+   "pourquoi": "L'énoncé donnait le résultat à montrer. On a le droit de l'admettre.",
+   "reflexe": "« Montrer que… » raté : j'admets et je passe à la suite."
+  },
+  {
+   "id": "p-carre-fraction",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2c)",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Mal calculer le carré d'une fraction",
+   "contexte": "Δ de β² − (5/2)β + 1.",
+   "faux": "Δ = 10/4 − 4 = −3/2",
+   "juste": "Δ = 25/4 − 4 = 9/4, donc β = 2 ou β = 1/2",
+   "pourquoi": "(5/2)² = 25/4 : on met 5 au carré, on ne le double pas.",
+   "reflexe": "Je vérifie le produit des racines : ici, il doit faire 1."
+  },
+  {
+   "id": "p-coef-dominant",
+   "chapitre": 4,
+   "source": "Examen janvier 2024, ex. 2 (2d)",
+   "vue": [
+    "2026-12-26",
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Oublier le coefficient dominant",
+   "contexte": "Factoriser P = 2X⁴ − 7X³ + 9X² − 7X + 2.",
+   "faux": "P = (X² − X + 1)(X − 2)(X − 1/2)",
+   "juste": "P = <b>2</b>(X² − X + 1)(X − 2)(X − 1/2)",
+   "pourquoi": "Les racines ne donnent pas ce nombre. Sans lui, P(0) = 1 au lieu de 2.",
+   "reflexe": "Je pars du coefficient dominant et je vérifie P(0)."
+  },
+  {
+   "id": "p-multiplicite-facteur",
+   "chapitre": 4,
+   "source": "Démo 4.39",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Remplacer X par α au lieu de factoriser",
+   "contexte": "P = (X − α)<sup>m</sup>A, avec α de multiplicité m. Montrer que A(α) ≠ 0.",
+   "faux": "P(α) = 0<sup>m</sup> × 0 = 0, puis « je ne sais pas »",
+   "juste": "Si A(α) = 0, alors A = (X − α)B, donc (X − α)<sup>m+1</sup> divise P : contradiction avec m",
+   "pourquoi": "0 = 0 n'apprend rien. L'outil, c'est : A(α) = 0 ⇔ (X − α) divise A.",
+   "reflexe": "Une racine : j'écris tout de suite le facteur."
+  },
+  {
+   "id": "p-facteur-oublie",
+   "chapitre": 4,
+   "source": "Démo 4.39",
+   "vue": [
+    "2026-12-26"
+   ],
+   "grave": true,
+   "titre": "Perdre un facteur en remplaçant",
+   "contexte": "P = (X − α)<sup>m</sup>A et A = (X − β)<sup>r</sup>Q.",
+   "faux": "P = (X − β)<sup>r</sup> × C avec C = Q",
+   "juste": "C = (X − α)<sup>m</sup>Q, et C(β) ≠ 0 car β ≠ α et Q(β) ≠ 0",
+   "pourquoi": "(X − α)<sup>m</sup> a disparu, et avec lui la raison pour laquelle les racines doivent être distinctes.",
+   "reflexe": "Je recopie toute l'expression, puis je remplace A."
   }
  ],
  "progres": [
+  {
+   "date": "2026-12-26",
+   "source": "Second degré dans ℂ",
+   "avant": "Tu n'avais pas reconnu une équation du second degré.",
+   "apres": "Deux jours plus tard, sur feuille blanche : Δ = (1 − i)², puis z = 2 et z = 3 + i, seul."
+  },
+  {
+   "date": "2026-12-26",
+   "source": "Racine conjuguée",
+   "avant": "« Aucune idée », le 21 décembre.",
+   "apres": "Tu as écrit la preuve seul et sans notes."
+  },
+  {
+   "date": "2026-12-26",
+   "source": "Examen janvier 2024, ex. 2",
+   "avant": "Les questions 2c et 2d étaient vides, et 2a reposait sur une égalité fausse.",
+   "apres": "Après correction, 2a est entièrement prouvée et tu trouves les quatre racines. À refaire sans aide."
+  },
   {
    "date": "2026-12-24",
    "source": "Racines n-ièmes",
@@ -618,12 +867,16 @@
  ],
  "a_reprendre": [
   {
-   "quoi": "Refaire seul, sur feuille blanche, les questions 4a, 4b et 4c de l'exercice 1 de janvier 2024.",
-   "quand": "Samedi 26 décembre"
+   "quoi": "Démo 4.39 de mémoire : A(α) ≠ 0, puis A(β) = 0, puis r = p, puis Q(α) ≠ 0 et les degrés.",
+   "quand": "Mardi 29 décembre"
   },
   {
-   "quoi": "Expliquer à voix haute, sans notes, pourquoi la conjuguée d'une racine est aussi racine.",
-   "quand": "Mardi 22 décembre"
+   "quoi": "Sur feuille blanche : le reste de X<sup>n</sup> + X + 1 par (X − 1)², puis les questions 4b et 4c de l'exercice 1 de janvier 2024.",
+   "quand": "Mardi 29 décembre"
+  },
+  {
+   "quoi": "Refaire seul l'exercice 2 de janvier 2024 en entier.",
+   "quand": "Jeudi 31 décembre"
   },
   {
    "quoi": "Refaire sur feuille blanche : si f est injective, f<sup>−1</sup>(f(A)) = A.",
