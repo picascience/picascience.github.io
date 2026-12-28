@@ -10,7 +10,7 @@ const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStar
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AR=/[\u0600-\u06ff\u0750-\u077f](?:[\u0600-\u06ff\u0750-\u077f\u200d\s…]*[\u0600-\u06ff\u0750-\u077f])?/g;
 const fmt=s=>esc(s).replace(AR,m=>`<span class="ar" lang="ar">${m}</span>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const bare=s=>s.replace(/[\u064b-\u0652\u0670]/g,'');
+const bare=s=>s;
 const isAr=s=>/[\u0600-\u06ff]/.test(s)&&!/[a-zà-ÿ]/i.test(s);
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
@@ -45,7 +45,7 @@ const pour=(m,r)=>{let i=0;return m.replace(/[فعل]/g,c=>{const k='فعل'.ind
 
 /* ---------- son ---------- */
 let voix=null,aud=null;
-const setV=()=>{const v=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang)):[];voix=v.find(x=>/SA/.test(x.lang))||v[0]||null};
+const setV=()=>{const v=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang)):[];voix=v.find(x=>/SA|001/.test(x.lang))||v[0]||null};
 if(window.speechSynthesis){setV();speechSynthesis.onvoiceschanged=setV}
 function say(t,rate=.78){if(aud){aud.pause();aud=null}
   if(!window.speechSynthesis)return toast('Pas de voix sur cet appareil');
@@ -65,7 +65,7 @@ function streak(){let n=0,d=new Date();if(!S.days[today(d)])d.setDate(d.getDate(
 function cover(){const m={};learned().forEach(k=>{const v=VOC[k];m[v[4]]=v[3]});return Object.values(m).reduce((a,b)=>a+b,0)/C.tot*100}
 function errAdd(it){const k=it.id||(it.id=hash((it.q||'')+(it.ar||'')+(it.a||'')));const e=S.err[k]||(S.err[k]={i:strip(it),n:0});e.n++;e.w=2;e.d=today()}
 function errOk(it){const e=S.err[it.id];if(e&&--e.w<=0)delete S.err[it.id]}
-const strip=i=>{const o={};for(const k of ['id','k','q','ar','o','a','x','y','ref','qr','key','les'])if(i[k]!==undefined)o[k]=i[k];return o};
+const strip=i=>{const o={};for(const k of ['id','k','q','ar','o','a','x','y','ref','qr','key','les','h'])if(i[k]!==undefined)o[k]=i[k];return o};
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
 function known(){const r=new Set,w=new Set;learned().forEach(k=>{const v=VOC[k];if(v[2])r.add(v[2]);w.add(skel(v[0]));if(!v[2])w.add(k.replace(/[\u064b-\u0652]/g,''))});return {r,w}}
 const isK=(w,K)=>{const c=w.s.filter(s=>s.r);if(c.length)return c.every(s=>K.r.has(s.r));
@@ -73,10 +73,10 @@ const isK=(w,K)=>{const c=w.s.filter(s=>s.r);if(c.length)return c.every(s=>K.r.h
 
 /* ---------- navigation ---------- */
 const head=(t,back,right='')=>`<div class="top">${back?`<a class="ib" href="${back}" aria-label="Retour">${ic('back')}</a>`:''}<h1>${t}</h1>${right}</div>`;
-function route(){closeSheet();const h=location.hash.slice(2).split('/');const t={'':'p',lecon:'p',progres:'p',versets:'v',forge:'f',reviser:'r',erreurs:'r',paroles:'r'}[h[0]]||'p';
+function route(){closeSheet();const h=location.hash.slice(2).split('/');const t={'':'p',lecon:'p',progres:'p',versets:'v',forge:'f',reviser:'r',erreurs:'r',paroles:'r',ecrire:'r',histoires:'v'}[h[0]]||'p';
   $$('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t===t);a.toggleAttribute('aria-current',a.dataset.t===t)});
   const n=due().length;$('#due').hidden=!n;$('#due').textContent=n>99?'99':n;
-  ({'':home,lecon:()=>lesson(h[1]),progres:progress,versets:()=>h[1]?surah(+h[1]):surahs(),forge:()=>h[1]==='verbes'?verbs(h[2]&&decodeURIComponent(h[2])):forge(h[1]&&decodeURIComponent(h[1])),reviser:review,erreurs:errors,paroles}[h[0]]||home)();
+  ({'':home,lecon:()=>lesson(h[1]),progres:progress,versets:()=>h[1]?surah(+h[1]):surahs(),forge:()=>h[1]==='verbes'?verbs(h[2]&&decodeURIComponent(h[2])):forge(h[1]&&decodeURIComponent(h[1])),histoires:()=>h[1]!==undefined&&h[1]!==''?story(+h[1]):stories(),reviser:review,erreurs:errors,paroles,ecrire:()=>write(h[1]||'lettres')}[h[0]]||home)();
   scrollTo(0,0)}
 
 /* ---------- parcours ---------- */
@@ -87,7 +87,7 @@ function home(){
   const fresh=!Object.keys(S.done).length;
   V.innerHTML=head('Bayan','',`<a class="ib" href="#/progres" aria-label="Mes progrès">${ic('cog')}</a>`)+
   `<a class="hero" style="display:block" href="#/versets/${sr.s}"><span class="qr" lang="ar">${sr.v.map(v=>v.w.map(w=>`<span class="w${isK(w,K)?' ok':''}">${w.t}</span>`).join(' ')).join(' <span class="w">۝</span> ')}</span>
-   <span class="cap"><span>${sr.fr}</span><span><b>${cnt} mots sur ${tot}</b> déjà vus</span></span></a>`+
+   <span class="cap"><span>${sr.fr}</span><span><b>${plural(cnt,'mot')} sur ${tot}</b> déjà vu${cnt>1?'s':''}</span></span></a>`+
   (next?`<a class="go" href="#/lecon/${next.id}"><div>${fresh?'Commencer':'Continuer'}<strong>${esc(next.t)}</strong></div><span class="k" lang="ar">${bare(next.ar)}</span></a>`:`<a class="go" href="#/reviser"><div>Parcours terminé<strong>Entretiens tes acquis</strong></div></a>`)+
   (fresh?`<button class="btn g" id="test" style="margin:-14px 0 28px">J’ai déjà des bases : me situer</button>`:'')+
   C.u.map(u=>`<section class="unit"><div class="uh"><h2>${esc(u.t)}</h2><span class="k" lang="ar">${bare(u.ar)}</span></div><p class="soft">${esc(u.d)}</p><ol>${u.l.map(l=>`<li class="${S.done[l.id]?'done':l===next?'cur':''}"><a href="#/lecon/${l.id}"><span class="dot"></span><div><strong>${esc(l.t)}</strong><small>${S.done[l.id]?(S.done[l.id].t?'Validée au test':`Réussie à ${S.done[l.id].s} %`):esc(l.g)}</small></div></a></li>`).join('')}</ol></section>`).join('');
@@ -97,7 +97,7 @@ function placement(){
   run({t:'Me situer',its,one:1,onAns:(it,ok)=>{seen.push([it.u,ok]);const a=seen.filter(x=>x[0]===it.u);return a.length===3&&a.filter(x=>x[1]).length<2},
     end:()=>{let n=0;for(let i=0;i<C.u.length;i++){const a=seen.filter(x=>x[0]===i);if(a.length===3&&a.filter(x=>x[1]).length>=2)n=i+1;else break}
       C.u.slice(0,n).forEach(u=>u.l.forEach(l=>{if(!S.done[l.id])S.done[l.id]={s:100,t:1,d:today()};l.voc.forEach((v,j)=>{if(!S.srs[v[0]]){const d=new Date();d.setDate(d.getDate()+j%6);S.srs[v[0]]={b:2,d:today(d)}}})}));save();
-      return n?`<h1>Tu peux commencer à « ${esc((C.u[n]||C.u[n-1]).t)} »</h1><p style="margin-top:12px">${plural(n,'étape')} validée${n>1?'s':''}. Leurs mots reviendront en révision pour vérifier qu’ils tiennent.</p>`:`<h1>On part du début</h1><p style="margin-top:12px">Les deux premières leçons vont vite : elles posent les signes qui servent partout ensuite.</p>`}})}
+      return n?`<h1>Tu peux commencer à « ${esc((C.u[n]||C.u[n-1]).t)} »</h1><p style="margin-top:12px">${plural(n,'étape')} validée${n>1?'s':''}. Leurs mots reviendront en révision pour vérifier qu’ils tiennent.</p>`:`<h1>On part du début</h1><p style="margin-top:12px">Les deux premières leçons vont vite : elles posent les signes qui servent partout ensuite.</p>`}})}
 function lesson(id){
   const l=LMAP[id];if(!l)return location.hash='#/';
   const casL=id==='cas';
@@ -117,7 +117,7 @@ function lessonItems(l){
   if(voix)a.splice(6,0,lq(v[0],l.voc));a.push(vr(v[5]||v[1],l.voc));return a}
 const others=(v,pool,i)=>{const s=new Set([v[i]]);const o=[];for(const x of [...shuf(pool),...shuf(Object.values(VOC))]){if(!s.has(x[i])&&x[1]!==v[1]){s.add(x[i]);o.push(x[i])}if(o.length===3)break}return o};
 const vq=(v,p)=>({k:'q',q:'Que veut dire ce mot ?',ar:v[0],o:[v[1],...others(v,p,1)],y:rootNote(v),key:v[0]});
-const vr=(v,p)=>({k:'q',q:`Comment dit-on « ${v[1]} » ?`,o:[v[0],...others(v,p,0)],y:rootNote(v),key:v[0]});
+const vr=(v,p)=>({k:'q',q:`Comment dit-on « ${v[1]} » ?`,o:[v[0],...others(v,p,0)],y:rootNote(v),key:v[0]});
 const lq=(v,p)=>({k:'l',q:'Quel mot entends-tu ?',ar:v[0],o:[v[0],...others(v,p,0)],y:`${v[0]} : ${v[1]}.`,key:v[0]});
 const rootNote=v=>v[2]?`${v[0]} : ${v[1]}. Racine ${[...v[2]].join(' ')}.`:`${v[0]} : ${v[1]}.`;
 
@@ -143,7 +143,7 @@ function step(){
     judge=()=>{$$('.op button',B).forEach(b=>{const x=op[+b.dataset.i];if(x===it.o[0])b.classList.add('g');else if(x===val)b.classList.add('b')});if(it.k==='f')$('.pr',B).innerHTML=dis(it.o[0]);return val===it.o[0]}}
   if(it.k==='o'){
     const sol=it.a.split(' '),tl=shuf([...sol,...it.x]),an=[];
-    B.innerHTML=`<h2>Construis la phrase</h2><p style="font-size:19px;margin:-4px 0 12px">${fmt(it.q)}</p><div class="an" aria-label="Ta phrase"></div><div class="tl">${tl.map((x,i)=>`<button data-i="${i}" lang="ar">${x}</button>`).join('')}</div>`;
+    B.innerHTML=`<h2>${it.h||'Construis la phrase'}</h2><p style="font-size:19px;margin:-4px 0 12px">${fmt(it.q)}</p><div class="an" aria-label="Ta phrase"></div><div class="tl">${tl.map((x,i)=>`<button data-i="${i}" lang="ar">${x}</button>`).join('')}</div>`;
     const dr=()=>{$('.an',B).innerHTML=an.map(i=>`<button data-i="${i}" lang="ar">${tl[i]}</button>`).join('');$$('.tl button',B).forEach((b,i)=>b.classList.toggle('u',an.includes(i)));$$('.an button',B).forEach(b=>b.onclick=()=>{if(R.lock)return;an.splice(an.indexOf(+b.dataset.i),1);dr()});set(an.length?an.map(i=>tl[i]).join(' '):null)};
     $$('.tl button',B).forEach((b,i)=>b.onclick=()=>{if(!R.lock&&!an.includes(i)){an.push(i);dr()}});dr();
     it.sol=it.a;judge=()=>{const same=[...an.map(i=>tl[i])].sort().join()===[...sol].sort().join();if(val!==it.a&&same){it.nt=LIB.has(it.a)?'Ton ordre est possible et met un mot en valeur. L’ordre le plus courant : '+it.a+'.':'Tous les mots sont bons, c’est l’ordre qui change.';return LIB.has(it.a)}it.nt='';return val===it.a}}
@@ -176,8 +176,23 @@ function bindMatch(B,p,end){let sel=null,left=p.length;const miss=new Set;
 
 /* ---------- versets ---------- */
 function surahs(){const K=known();
-  V.innerHTML=head('Versets')+`<p class="soft" style="margin:-8px 0 12px">Chaque mot se touche : sens, racine, rôle dans la phrase.</p>`+Q.map(s=>{const a=s.v.flatMap(v=>v.w),k=a.filter(w=>isK(w,K)).length;return `<a class="row" href="#/versets/${s.s}"><div><strong>${s.fr}</strong><br><span class="soft sm">${plural(s.n,'mot')}, ${k} déjà vu${k>1?'s':''}</span><div class="bar"><i style="width:${k/a.length*100}%"></i></div></div><span class="k" lang="ar">${bare(s.ar)}</span></a>`}).join('')+
-  `<p class="soft sm" style="margin-top:20px">Le français donne le sens mot à mot, pour apprendre la langue. Ce n’est pas un tafsir.</p>`}
+  V.innerHTML=head('Lire')+rseg('v')+`<p class="soft" style="margin:-8px 0 12px">Chaque mot se touche : sens, racine, rôle dans la phrase.</p>`+Q.map(s=>{const a=s.v.flatMap(v=>v.w),k=a.filter(w=>isK(w,K)).length;return `<a class="row" href="#/versets/${s.s}"><div><strong>${s.fr}</strong><br><span class="soft sm">${plural(s.n,'mot')}, ${k} déjà vu${k>1?'s':''}</span><div class="bar"><i style="width:${k/a.length*100}%"></i></div></div><span class="k" lang="ar">${bare(s.ar)}</span></a>`}).join('')+
+  `<p class="soft sm" style="margin-top:20px">Le français donne le sens mot à mot, pour apprendre la langue. Ce n’est pas un tafsir.</p>`;bindSeg()}
+const rseg=k=>`<div class="seg"><button data-h="#/versets" aria-pressed="${k==='v'}">Coran</button><button data-h="#/histoires" aria-pressed="${k==='h'}">Petites histoires</button></div>`;
+function stories(){V.innerHTML=head('Lire')+rseg('h')+`<p class="soft" style="margin:-4px 0 12px">Des textes courts, du plus simple au plus éloquent.</p>`+C.rec.map((r,i)=>`<a class="row" href="#/histoires/${i}"><div><strong>${esc(r.t)}</strong><br><span class="soft sm">${esc(r.d)} À lire après « ${esc(r.u)} ».${(S.rec||{})[i]!==undefined?` <b>Compris à ${S.rec[i]} %</b>`:''}</span></div><span class="k" lang="ar" style="font-size:21px">${bare(r.ar)}</span></a>`).join('');bindSeg()}
+let smode=0;
+function story(n){const r=C.rec[n];if(!r)return location.hash='#/histoires';
+  V.innerHTML=head(esc(r.t),'#/histoires')+`<div class="seg">${['Arabe seul','Mot à mot','Avec le sens'].map((x,i)=>`<button data-m="${i}" aria-pressed="${i===smode}">${x}</button>`).join('')}</div>`+
+  r.p.map((p,i)=>`<section class="vers"><div class="vw">${p.w.map(w=>`<button data-w="${esc(w[0])}" data-g="${esc(w[1])}"><span class="q" lang="ar" style="font-family:Scheh;font-size:calc(31px*var(--as));line-height:1.65">${w[0]}</span>${smode===1?`<small>${esc(w[1])}</small>`:''}</button>`).join('')}<span class="ib" role="button" tabindex="0" style="margin-right:auto" data-l="${i}" aria-label="Écouter la phrase">${ic('snd')}</span></div><div class="vf" style="margin-top:4px">${smode===2?`<p>${esc(p.fr)}</p>`:''}</div></section>`).join('')+
+  `<div class="stick" style="margin-top:20px"><button class="btn" id="sq">Ai-je compris ?</button></div>`;
+  $$('.seg [data-m]').forEach(b=>b.onclick=()=>{smode=+b.dataset.m;const y=scrollY;story(n);scrollTo(0,y)});
+  $$('[data-l]').forEach(b=>b.onclick=()=>say(r.p[+b.dataset.l].w.map(w=>w[0]).join(' ')));
+  $$('.vw button').forEach(b=>b.onclick=()=>{toast(b.dataset.g);say(b.dataset.w)});
+  $('#sq').onclick=()=>{const pool=[...new Set(r.p.flatMap(p=>p.w.map(w=>w[1])))];const ws=shuf(r.p.flatMap(p=>p.w.map(w=>({w,p})))).filter(x=>!x.w[0].includes('قَالَ')).filter(uniqW()).slice(0,4);
+    const ph=shuf(r.p.filter(p=>p.w.length>2&&p.w.length<7)).slice(0,1).map(p=>({k:'o',h:'Remets la phrase de l’histoire dans l’ordre',q:p.fr.replace(/[«»]/g,'').trim(),a:p.w.map(w=>w[0]).join(' '),x:[],y:''}));
+    const its=r.ex.flatMap((e,i)=>[{...e},ws[i]&&{k:'q',q:'Dans cette histoire, que veut dire ce mot ?',ar:ws[i].w[0],o:[ws[i].w[1],...shuf(pool.filter(g=>g!==ws[i].w[1]&&!/dit/.test(g)&&!r.p.some(p=>p.w.some(z=>z[0]===ws[i].w[0]&&z[1]===g)))).slice(0,3)],y:ws[i].p.fr}]).concat(ph);
+    run({t:r.t,its,end:x=>{S.rec=S.rec||{};S.rec[n]=Math.max(S.rec[n]||0,x.pct);const nx=C.rec[n+1];return {h:`<h1>${esc(r.t)}</h1><p style="margin-top:10px">Compris à ${x.pct} %.</p>`,next:nx&&['Histoire suivante',()=>location.hash='#/histoires/'+(n+1)]}}})}}
+const uniqW=()=>{const s=new Set;return x=>s.has(x.w[0])?0:s.add(x.w[0])};
 let mode='sens';
 function surah(n){const s=Q.find(x=>x.s===n);if(!s)return location.hash='#/versets';
   const M=[['arabe','Arabe seul'],['sens','Mot à mot'],['cas','Cas']];
@@ -239,7 +254,7 @@ function mould(m,r){const cl=clusters(m),runs=[];cl.forEach((c,i)=>{const k='ف�
   return runs.map((u,i)=>{const n=runs[i+1],p=runs[i-1],l=clusters(u.t).pop()[0],pl=p&&clusters(p.t).pop()[0];return `<span class="${u.r?'R':'M'}">${p&&!NOJ.includes(pl)?'\u200d':''}${u.t}${n&&!NOJ.includes(l)?'\u200d':''}</span>`}).join('')}
 const KM={'فَاعِلٌ':'Moule de celui qui fait','مَفْعُولٌ':'Moule de ce qui subit l’action','فَعِيلٌ':'Moule de la qualité durable','فَعُولٌ':'Moule de l’intensité','فَعَّالٌ':'Moule de l’action répétée','مَفْعَلٌ':'Moule du lieu','مَفْعِلٌ':'Moule du lieu','مَفْعَلَةٌ':'Moule du lieu','مِفْعَالٌ':'Moule de l’outil','أَفْعَلُ':'Moule du superlatif','فَعَّلَ':'Forme II : faire faire, renforcer','تَفَعَّلَ':'Forme V : le faire pour soi','أَفْعَلَ':'Forme IV','اِسْتَفْعَلَ':'Forme X : demander','إِفْعَالٌ':'Nom d’action de la forme IV','تَفْعِلَةٌ':'Nom d’action de la forme II','مُفَعِّلٌ':'Celui qui fait (forme II)','مُفْعِلٌ':'Celui qui fait (forme IV)','مُفَعَّلٌ':'Ce qui subit (forme II)','فَعَلَ':'Verbe au passé','فَعِلَ':'Verbe au passé','يَفْعُلُ':'Verbe au présent','يَفْعَلُ':'Verbe au présent','يَفْعِلُ':'Verbe au présent'};
 const forgeItems=f=>{const its=[];(f?[f]:shuf(C.forge).slice(0,8)).forEach(x=>shuf(x.m).slice(0,f?8:1).forEach(m=>{const w=pour(m[0],x.r);if(Math.random()<.6)its.push({k:'q',q:`Racine ${[...x.r].join(' ')} (${x.i}). Que veut dire ce mot ?`,ar:w,o:[m[1],...shuf(x.m.filter(y=>y[1]!==m[1])).slice(0,3).map(y=>y[1])],y:`${w} est sur le moule ${m[0]}. ${KM[m[0]]?KM[m[0]]+'.':''}`});
-  else its.push({k:'q',q:`Racine ${[...x.r].join(' ')} : quel mot veut dire « ${m[1]} » ?`,o:[w,...shuf(x.m.filter(y=>y[1]!==m[1])).slice(0,3).map(y=>pour(y[0],x.r))],y:`${w} : moule ${m[0]}. ${KM[m[0]]?KM[m[0]]+'.':''}`})}));return shuf(its)};
+  else its.push({k:'q',q:`Racine ${[...x.r].join(' ')} : quel mot veut dire « ${m[1]} » ?`,o:[w,...shuf(x.m.filter(y=>y[1]!==m[1])).slice(0,3).map(y=>pour(y[0],x.r))],y:`${w} : moule ${m[0]}. ${KM[m[0]]?KM[m[0]]+'.':''}`})}));return shuf(its)};
 const PR=[['هُوَ','il'],['هِيَ','elle'],['أَنْتَ','tu (m.)'],['أَنْتِ','tu (f.)'],['أَنَا','je'],['هُمَا','eux deux'],['هُمَا','elles deux'],['أَنْتُمَا','vous deux'],['هُمْ','ils'],['هُنَّ','elles'],['أَنْتُمْ','vous (m.)'],['أَنْتُنَّ','vous (f.)'],['نَحْنُ','nous']];
 const ORD=[0,1,2,3,4,8,9,10,11,12,5,6,7],IP=[2,3,7,10,11],TN=['Passé','Présent','Naṣb','Jazm','Ordre'];let tn=0;
 function verbs(v){const b=C.vb.find(x=>x.v===v)||C.vb[0];const rows=tn<4?ORD.map(i=>[PR[i],b.t[tn][i]]):[0,1,3,4,2].map(i=>[PR[IP[i]],b.i[i]]);
@@ -257,10 +272,10 @@ function verbs(v){const b=C.vb.find(x=>x.v===v)||C.vb[0];const rows=tn<4?ORD.map
 const uniqQ=()=>{const s=new Set;return x=>{if(!x)return 0;const k=x.q+(x.ar||'');return s.has(k)?0:s.add(k)}};
 const TQ=['au passé','au présent','au présent après لَنْ','au présent après لَمْ'];
 function conj(b,ts=[0,0,1,1,1,2,3]){const t=pick(ts),i=pick([0,1,2,3,4,8,9,10,12]);
-  if(t===3&&Math.random()<.35){const j=pick([0,1,3]),w=b.i[j];return {k:'q',q:`${b.v} (${b.fr}) : donne l’ordre à « ${PR[IP[j]][1]} »`,o:[w,...shuf([...new Set([...b.i,b.t[1][IP[j]],b.t[0][IP[j]]])].filter(x=>x!==w)).slice(0,3)],y:`${w} : ordre de ${b.v}.`}}
+  if(t===3&&Math.random()<.35){const j=pick([0,1,3]),w=b.i[j];return {k:'q',q:`${b.v} (${b.fr}) : donne l’ordre à « ${PR[IP[j]][1]} »`,o:[w,...shuf([...new Set([...b.i,b.t[1][IP[j]],b.t[0][IP[j]]])].filter(x=>x!==w)).slice(0,3)],y:`${w} : ordre de ${b.v}.`}}
   const w=b.t[t][i],near=[...new Set([...b.t[t],...(t>1?b.t[1]:[])])].filter(x=>x!==w);
-  if(Math.random()<.4&&t<2){const same=b.t[t].map((x,j)=>x===w?j:-1).filter(j=>j>=0);const nm=same.map(j=>PR[j][1]);if(nm.length===1)return {k:'q',q:`${b.v} = ${b.fr}. Qui fait l’action ?`,ar:w,o:[nm[0],...shuf(['il','elle','tu (m.)','tu (f.)','je','ils','elles','vous (m.)','nous'].filter(x=>x!==nm[0])).slice(0,3)],y:`${w} : ${PR[i][0]}, « ${nm[0]} », ${TQ[t]}.`}}
-  return {k:'q',q:`${b.v} (${b.fr}) ${TQ[t]}, avec « ${PR[i][1]} »`,o:[w,...shuf(near).slice(0,3)],y:`${PR[i][0]} : ${t===2?'لَنْ ':t===3?'لَمْ ':''}${w}.`}}
+  if(Math.random()<.4&&t<2){const same=b.t[t].map((x,j)=>x===w?j:-1).filter(j=>j>=0);const nm=same.map(j=>PR[j][1]);if(nm.length===1)return {k:'q',q:`${b.v} = ${b.fr}. Qui fait l’action ?`,ar:w,o:[nm[0],...shuf(['il','elle','tu (m.)','tu (f.)','je','ils','elles','vous (m.)','nous'].filter(x=>x!==nm[0])).slice(0,3)],y:`${w} : ${PR[i][0]}, « ${nm[0]} », ${TQ[t]}.`}}
+  return {k:'q',q:`${b.v} (${b.fr}) ${TQ[t]}, avec « ${PR[i][1]} »`,o:[w,...shuf(near).slice(0,3)],y:`${PR[i][0]} : ${t===2?'لَنْ ':t===3?'لَمْ ':''}${w}.`}}
 
 /* ---------- réviser ---------- */
 const doneEx=k=>LES.filter(l=>S.done[l.id]).flatMap(l=>l.ex.filter(e=>!k||e.k===k).map(e=>({...e,les:l.id})));
@@ -270,6 +285,7 @@ function review(){const d=due(),e=Object.keys(S.err).length,n=Object.keys(S.done
   V.innerHTML=head('Réviser')+`<button class="go" id="r0"><div>${d.length?'À revoir aujourd’hui':'Rien de prévu aujourd’hui'}<strong>${d.length?plural(d.length,'mot'):learned().length?'Prendre de l’avance':'Termine une leçon pour remplir tes révisions'}</strong></div>${ic('go')}</button>
   <a class="row" href="#/erreurs"><div><strong>Carnet d’erreurs</strong><br><span class="soft">${e?plural(e,'question')+' à reprendre':'Vide pour l’instant'}</span></div>${ic('go')}</a>
   <h2 style="margin:28px 0 4px">S’entraîner sans fin</h2>${T.map(t=>`<button class="row" data-k="${t[0]}"><div><strong>${t[1]}</strong><br><span class="soft">${t[2]}</span></div>${ic('go')}</button>`).join('')}
+  <a class="row" href="#/ecrire"><div><strong>Écrire au doigt</strong><br><span class="soft">Les 28 lettres sous leurs 4 formes, puis tes mots</span></div>${ic('go')}</a>
   <h2 style="margin:28px 0 4px">Parler avec éloquence</h2><a class="row" href="#/paroles"><div><strong>Hadiths et proverbes</strong><br><span class="soft">${C.par.length} phrases courtes, mot à mot, avec leur procédé</span></div>${ic('go')}</a>`;
   $('#r0').onclick=()=>{let k=shuf(d).slice(0,20);if(!k.length)k=learned().sort((a,b)=>S.srs[a].d<S.srs[b].d?-1:1).slice(0,12);if(!k.length)return location.hash='#/';run({t:'Révision',its:k.map(vocItem)})};
   const all=()=>Q.flatMap(s=>s.v.flatMap(v=>v.w.map((w,i)=>({s,x:{w,v,i}})))),ir=n=>shuf(all()).slice(0,60).map(o=>irab(o.s,o.x)).filter(uniqQ()).slice(0,n);
@@ -283,9 +299,43 @@ function errors(){const L=Object.entries(S.err).sort((a,b)=>b[1].n-a[1].n);
   $('#e1').onclick=()=>run({t:'Mes erreurs',its:L.slice(0,15).map(x=>({...x[1].i}))});
   $('#e2').onclick=()=>copy('Voici mes erreurs d’arabe dans Bayan. Explique-moi les règles que je confonds, puis interroge-moi dessus une question à la fois.\n\n'+L.map(([,e],n)=>`${n+1}. ${e.i.q||''} ${e.i.ar||''} → réponse : ${e.i.k==='o'?e.i.a:e.i.k==='t'?e.i.a.map(x=>e.i.ar.split(' ')[x]).join(' / '):e.i.o[0]} (${e.i.y||''}) ratée ${e.n} fois`).join('\n'))}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copié')}catch(e){sheet(`<h2 style="margin-bottom:12px">Copie ce texte</h2><textarea readonly rows="10">${esc(t)}</textarea>`);const a=$('#sheet textarea');a.focus();a.select()}}
-function paroles(){V.innerHTML=head('Éloquence','#/reviser')+`<p class="soft" style="margin:-6px 0 4px">Essaie de comprendre d’abord, puis touche « Voir le sens ».</p>`+C.par.map((p,i)=>`<section class="par"><div class="l">${p.w.map(w=>`<button data-w="${esc(w[0])}" lang="ar">${w[0]}<small>${esc(w[1])}</small></button>`).join('')}</div><p class="soft sm" style="margin-top:8px">${p.k==='h'?'Hadith, rapporté par '+esc(p.src):esc(p.src)}</p><div class="hid"><p style="margin-top:8px"><b>${esc(p.fr)}</b></p><div class="note">${fmt(p.y)}</div></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-o style="min-height:46px">Voir le sens</button><button class="ib" data-l="${i}" aria-label="Écouter">${ic('snd')}</button></div></section>`).join('');
+function paroles(){V.innerHTML=head('Éloquence','#/reviser')+`<p class="soft" style="margin:-6px 0 4px">Essaie de comprendre d’abord, puis touche « Voir le sens ».</p>`+C.par.map((p,i)=>`<section class="par"><div class="l">${p.w.map(w=>`<button data-w="${esc(w[0])}" lang="ar">${w[0]}<small>${esc(w[1])}</small></button>`).join('')}</div><p class="soft sm" style="margin-top:8px">${p.k==='h'?'Hadith, rapporté par '+esc(p.src):esc(p.src)}</p><div class="hid"><p style="margin-top:8px"><b>${esc(p.fr)}</b></p><div class="note">${fmt(p.y)}</div></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-o style="min-height:46px">Voir le sens</button><button class="ib" data-l="${i}" aria-label="Écouter">${ic('snd')}</button></div></section>`).join('');
   $$('[data-o]').forEach(b=>b.onclick=()=>{const o=b.closest('.par').classList.toggle('o');b.textContent=o?'Cacher le sens':'Voir le sens'});
   $$('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w));$$('[data-l]').forEach(b=>b.onclick=()=>say(C.par[+b.dataset.l].w.map(w=>w[0]).join(' ')))}
+
+/* ---------- écrire au doigt ---------- */
+const LT=[['ا','alif'],['ب','bâʾ'],['ت','tâʾ'],['ث','thâʾ'],['ج','jîm'],['ح','ḥâʾ'],['خ','khâʾ'],['د','dâl'],['ذ','dhâl'],['ر','râʾ'],['ز','zây'],['س','sîn'],['ش','shîn'],['ص','ṣâd'],['ض','ḍâd'],['ط','ṭâʾ'],['ظ','ẓâʾ'],['ع','ʿayn'],['غ','ghayn'],['ف','fâʾ'],['ق','qâf'],['ك','kâf'],['ل','lâm'],['م','mîm'],['ن','nûn'],['ه','hâʾ'],['و','wâw'],['ي','yâʾ']];
+const FM=[['seule',c=>c],['au début',c=>c+'\u200d'],['au milieu',c=>'\u200d'+c+'\u200d'],['à la fin',c=>'\u200d'+c]];
+let wi=0,wf=0,wg=true;
+function write(kind){
+  const L=kind==='lettres',ws=L?LT:(learned().length?learned():LES[0].voc.map(v=>v[0])).map(k=>[k,VOC[k][1]]);if(wi>=ws.length)wi=0;
+  const [c,nm]=ws[wi],nj=L&&NOJ.includes(c);if(nj&&(wf===1||wf===2))wf=0;
+  const g=L?FM[wf][1](c):c.replace(/[\u064b-\u0652]/g,'');
+  V.innerHTML=head('Écrire','#/reviser')+`<div class="seg"><button data-h="lettres" aria-pressed="${L}">Lettres</button><button data-h="mots" aria-pressed="${!L}">Mes mots</button></div>
+  <div class="chips">${ws.map((x,i)=>`<button data-i="${i}" lang="ar" aria-pressed="${i===wi}">${x[0]}</button>`).join('')}</div>
+  <p style="text-align:center;font-size:19px"><b>${esc(nm)}</b>${L?`, ${FM[wf][0]}`:''}</p>
+  <canvas id="cv" style="display:block;width:100%;height:250px;background:var(--card);border-radius:20px;touch-action:none;margin:10px 0" aria-label="Zone d’écriture"></canvas>
+  <p id="wm" aria-live="polite" style="min-height:52px;text-align:center" class="soft">${wg?'Repasse sur le modèle, de droite à gauche.':'De mémoire : trace la forme, puis vérifie.'}</p>
+  ${L?`<div class="seg">${FM.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===wf}"${nj&&(i===1||i===2)?' style="opacity:.35"':''}>${f[0]}</button>`).join('')}</div>`:''}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn g" id="wc">Effacer</button><button class="btn g" id="wh">${wg?'Cacher le modèle':'Montrer le modèle'}</button></div><button class="btn" id="wv" style="margin-top:10px">Vérifier mon tracé</button>`;
+  const cv=$('#cv'),dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=250;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();let st=[],cur=null,shown=wg,res=null;
+  const glyph=(k,col)=>{k.direction='rtl';k.textAlign='center';k.textBaseline='alphabetic';let fs=L?190:130;k.font=`${fs}px Scheh`;const m=k.measureText(g),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;if(w>W-50){fs*=(W-50)/w;k.font=`${fs}px Scheh`}const q=k.measureText(g);k.fillStyle=col;k.fillText(g,W/2+(q.actualBoundingBoxLeft-q.actualBoundingBoxRight)/2,H/2+(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2)};
+  const ink=(k,lw,col)=>{k.lineWidth=lw;k.lineCap=k.lineJoin='round';k.strokeStyle=col;st.forEach(s=>{k.beginPath();s.forEach((p,i)=>i?k.lineTo(...p):k.moveTo(...p));if(s.length===1)k.lineTo(s[0][0]+.1,s[0][1]);k.stroke()})};
+  const draw=()=>{x.clearRect(0,0,W,H);if(shown||res)glyph(x,css(res?'--pale':'--line'));ink(x,9,css(res?(res.ok?'--ok':'--noqta'):'--root'))};
+  document.fonts.load('190px Scheh',g).then(draw);draw();
+  const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);if(res){st=[];res=null}cur=[pt(e)];st.push(cur);draw()};cv.onpointermove=e=>{if(cur){cur.push(pt(e));draw()}};cv.onpointerup=cv.onpointercancel=()=>cur=null;
+  const off=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;return o.getContext('2d',{willReadFrequently:true})};
+  $('#wv').onclick=()=>{if(!st.length)return $('#wm').textContent='Trace d’abord la forme avec ton doigt.';
+    const a=off();glyph(a,'#000');const A=a.getImageData(0,0,W,H).data,b=off();ink(b,L?30:22,'#000');const B=b.getImageData(0,0,W,H).data;let t=0,h=0;for(let i=3;i<A.length;i+=4)if(A[i]>120){t++;if(B[i]>60)h++}
+    let n=0,ins=0;const R0=L?15:11;st.flat().forEach(([px,py])=>{n++;for(let d=0;d<25;d++){const an=d*2.4,rr=R0*Math.sqrt(d/24),X=Math.round(px+Math.cos(an)*rr),Y=Math.round(py+Math.sin(an)*rr);if(X>=0&&Y>=0&&X<W&&Y<H&&A[(Y*W+X)*4+3]>120){ins++;break}}});
+    const cov=h/Math.max(1,t),pre=ins/n,ok=cov>.82&&pre>.8;res={ok};draw();hit(ok);save();
+    $('#wm').innerHTML=ok?`<b style="color:var(--ok)">Bien tracé</b><br>Passe à la suivante, ou cache le modèle.`:`<b style="color:var(--noqta)">${cov<=.82?'Il manque une partie':'Ton trait sort de la forme'}</b><br>${cov<=.82?'Regarde les points et la fin de la lettre, puis recommence.':'Va plus lentement, en suivant la courbe.'}`;
+    if(ok){const v=$('#wv');v.textContent='Suivante';v.onclick=()=>{if(L){const seq=nj?[0,3]:[0,1,2,3],k=seq.indexOf(wf);if(k<seq.length-1)wf=seq[k+1];else{wf=0;wi=(wi+1)%ws.length}}else wi=(wi+1)%ws.length;write(kind)}}};
+  $('#wc').onclick=()=>{st=[];res=null;write(kind)};$('#wh').onclick=()=>{wg=!wg;write(kind)};
+  $$('.seg [data-h]').forEach(b=>b.onclick=()=>{wi=wf=0;location.hash='#/ecrire/'+b.dataset.h});$$('[data-f]').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;if(nj&&(f===1||f===2))return toast('Cette lettre ne s’attache jamais à la suivante');wf=f;write(kind)});
+  $$('.chips button').forEach(b=>b.onclick=()=>{wi=+b.dataset.i;write(kind)});const ac=$('.chips [aria-pressed=true]');if(ac)$('.chips').scrollLeft=ac.offsetLeft-W/2+30}
 
 /* ---------- progrès ---------- */
 function progress(){const t=S.n.ok+S.n.ko,cv=cover(),st=streak();

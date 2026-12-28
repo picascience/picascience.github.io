@@ -5,7 +5,6 @@
 @font-face{font-family:Scheh;src:url(fonts/scheh.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Scheh;src:url(fonts/scheh-b.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:Reem;src:url(fonts/reem.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:Reem;src:url(fonts/reem-ar.woff2);font-weight:700;unicode-range:U+0600-06FF,U+200C-200D,U+FB50-FEFF;font-display:swap}
 @font-face{font-family:Quran;src:url(fonts/quran.woff2);font-display:swap}
 :root{--bg:#edf1f4;--card:#fff;--sunk:#dfe6ec;--ink:#14213d;--soft:#53617d;--line:#cdd7e0;--root:#1b4db1;--noqta:#c6282d;--ok:#0b7568;--okbg:#d6ede8;--nobg:#f8dfde;--raf:#9a5f00;--nas:#0b7568;--jar:#8b2f7a;--btn:#14213d;--onbtn:#fff;--pale:#9aa8ba;--as:1}
 [data-theme=dark]{--bg:#111c38;--card:#1a284b;--sunk:#0c1530;--ink:#eef0e8;--soft:#aab5cf;--line:#30406a;--root:#f0c566;--noqta:#ff8375;--ok:#6fd3c3;--okbg:#153f4a;--nobg:#4a2438;--raf:#f0b95a;--nas:#6fd3c3;--jar:#e39ad3;--btn:#f0c566;--onbtn:#14213d;--pale:#61719a;color-scheme:dark}
@@ -25,7 +24,7 @@ h1,h2,h3{line-height:1.25;font-weight:700;text-wrap:balance}
 h1{font:700 30px/1.15 Reem,Andika,sans-serif;word-spacing:.12em}
 h2{font:700 21px/1.25 Reem,Andika,sans-serif;word-spacing:.12em}
 h3{font-size:18px}
-.k{font-family:Reem,Scheh;font-weight:700;direction:rtl;unicode-bidi:isolate}
+.k{font-family:Scheh;font-weight:700;line-height:1.5;direction:rtl;unicode-bidi:isolate}
 .soft{color:var(--soft)}.sm{font-size:14px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;min-height:44px}
 .top h1{flex:1;min-width:0}
@@ -48,10 +47,10 @@ nav b{position:absolute;top:0;left:calc(50% + 6px);background:var(--noqta);color
 .hero .cap b{color:var(--ink)}
 .go{display:flex;align-items:center;gap:14px;background:var(--btn);color:var(--onbtn);padding:15px 18px;border-radius:16px;margin-bottom:28px;width:100%;text-align:left}
 .go div{flex:1;min-width:0}.go strong{display:block;font-size:18px;line-height:1.3}
-.go .k{font-size:22px;opacity:.9}
+.go .k{font-size:24px;opacity:.9}
 .unit{margin-bottom:28px}
 .uh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.uh .k{font-size:20px;color:var(--root);white-space:nowrap}
+.uh .k{font-size:23px;color:var(--root);white-space:nowrap}
 .unit ol{list-style:none;padding:0;margin-top:10px;border-inline-start:2px solid var(--line);margin-inline-start:9px}
 .unit li a{display:flex;align-items:center;gap:14px;padding:11px 0;min-height:56px;margin-inline-start:-10px}
 .dot{width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--pale);flex:none}
@@ -83,7 +82,7 @@ tr.c-r td:first-child{box-shadow:inset 5px 0 var(--raf);padding-left:14px}tr.c-n
 .stick{position:sticky;bottom:calc(max(env(safe-area-inset-bottom),14px) + 72px);z-index:3;background:var(--bg);margin:0 -18px;padding:10px 18px 12px}
 /* versets */
 .row{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;min-height:60px}
-.row div{flex:1;min-width:0;line-height:1.35}.row .k{font-size:24px;color:var(--root)}
+.row div{flex:1;min-width:0;line-height:1.35}.row .k{font-size:27px;color:var(--root)}
 .bar{height:5px;background:var(--sunk);border-radius:3px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--noqta);border-radius:3px}
 .seg{display:flex;background:var(--sunk);border-radius:12px;padding:3px;margin:0 0 16px}
 .seg button{flex:1;min-height:40px;border-radius:10px;font-size:15px;color:var(--soft);padding:4px 6px;line-height:1.2}
