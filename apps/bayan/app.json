@@ -1,0 +1,9 @@
+{
+  "name": "Bayan",
+  "emoji": "🖋️",
+  "colors": ["#2f0b33", "#8b2f7a"],
+  "category": "Coran",
+  "added": "2026-12-28",
+  "description": "Apprendre l'arabe du Coran : 32 leçons, versets mot à mot, racines, conjugaison et révisions",
+  "icon": "icon.svg"
+}
