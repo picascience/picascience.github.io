@@ -1,0 +1,379 @@
+@@ u6 = Les cas = الإِعْرَاب = La fin du mot dit son rôle
+@ cas = Rafʿ, naṣb, jarr = الرَّفْع وَالنَّصْب وَالجَرّ = Lire le rôle d'un nom à sa dernière voyelle
+# Trois états, trois couleurs
+Dans Bayan, chaque cas a sa couleur, partout.
+| Cas | Signe simple | Rôle
+| Rafʿ | ـُ  ـٌ | sujet, mubtadaʾ, khabar
+| Naṣb | ـَ  ـً | complément, après إِنَّ
+| Jarr | ـِ  ـٍ | après une préposition, 2ᵉ nom de l'iḍâfa
+# Des signes différents selon le mot
+| | Rafʿ | Naṣb | Jarr
+| Singulier | مُسْلِمٌ | مُسْلِمًا | مُسْلِمٍ
+| Duel | مُسْلِمَانِ | مُسْلِمَيْنِ | مُسْلِمَيْنِ
+| Pl. masc. | مُسْلِمُونَ | مُسْلِمِينَ | مُسْلِمِينَ
+| Pl. fém. | مُسْلِمَاتٌ | مُسْلِمَاتٍ | مُسْلِمَاتٍ
+Le féminin pluriel surprend : il n'a jamais de fatḥa. Au naṣb, il prend une kasra.
+# Les mots qui refusent la kasra
+Certains noms (beaucoup de noms propres, أَفْعَل, certains pluriels) n'ont ni tanwîn ni kasra : إِبْرَاهِيمَ, جَهَنَّمَ, أَكْبَرَ. Au jarr, ils prennent une fatḥa.
+v إِبْرَاهِيمُ = Ibrâhîm (Abraham)
+v مُوسَى = Mûsâ (Moïse)
+v فِرْعَوْنُ = Firʿawn (Pharaon)
+v جَهَنَّمُ = la Géhenne = جهنم
+v شَيْطَانٌ = diable = شطن
+v سَبِيلٌ = voie, sentier = سبل
+v أُمَّةٌ = communauté = أمم
+v قَرْيَةٌ = cité, village = قري
+? Quel cas marque la kasra, en général ? = le jarr / le rafʿ / le naṣb / le jazm = Le jazm, lui, ne concerne que les verbes.
+? À quel cas est مُسْلِمُونَ ? = rafʿ / naṣb / jarr / on ne peut pas savoir = ونَ = rafʿ ; ينَ = naṣb ou jarr.
+? خَلَقَ اللَّهُ السَّمَاوَاتِ : pourquoi une kasra ? = féminin pluriel sain au naṣb / c'est un jarr après préposition / c'est une annexion / c'est une faute = Il est complément, donc au naṣb, mais ce type de pluriel prend une kasra.
+f رَأَيْتُ مُسْلِمِ___ = J'ai vu des musulmans. = ينَ / ونَ / انِ / ةٌ = Complément au naṣb : ينَ.
+f فِي سَبِي___ اللَّهِ = dans le sentier d'Allah = لِ / لُ / لَ / لٍ = Après فِي : jarr. Pas de tanwîn car c'est un muḍâf.
+o Le messager est dans la mosquée. = الرَّسُولُ فِي المَسْجِدِ = الرَّسُولَ المَسْجِدُ = Mubtadaʾ au rafʿ, puis jarr après فِي.
+t Touche le nom au naṣb = q 104:2 = 3 = مَالًا : ce qui est amassé.
+t Touche le nom au rafʿ = q 110:1 = 3 = نَصْرُ : ce qui vient. ٱلْفَتْحُ l'est aussi, relié par وَ.|5
+t Touche le nom au naṣb = q 110:2 = 2 = ٱلنَّاسَ : ceux que tu vois.|7
+@ inna = Certes : إِنَّ et ses sœurs = إِنَّ وَأَخَوَاتُهَا = Voir le mubtadaʾ passer au naṣb
+# Ce que fait إِنَّ
+Devant une phrase nominale, إِنَّ met le premier nom au naṣb. Le khabar reste au rafʿ.
+| اللَّهُ غَفُورٌ | Allah est Pardonneur
+| إِنَّ اللَّهَ غَفُورٌ | Certes, Allah est Pardonneur
+# Ses sœurs
+| أَنَّ | que | لَكِنَّ | mais
+| كَأَنَّ | comme si | لَعَلَّ | peut-être que, afin que
+| لَيْتَ | si seulement |
+# Avec un لَ pour insister davantage
+Le khabar reçoit parfois لَ : c'est une double insistance.
+>q 103:2 = L'être humain est, certes, vraiment en perdition.
+>q 100:6 = L'être humain est, certes, ingrat envers son Seigneur.
+v إِنَّ = certes
+v أَنَّ = que
+v لَكِنَّ = mais
+v لَعَلَّ = peut-être, afin que
+v خُسْرٌ = perte, perdition = خسر
+v شَهِيدٌ = témoin = شهد
+v خَبِيرٌ = parfaitement informé = خبر
+v عُسْرٌ = difficulté = عسر
+? Que fait إِنَّ au premier nom ? = elle le met au naṣb / elle le met au rafʿ / elle le met au jarr / rien = اللَّهُ devient اللَّهَ.
+? Et au khabar ? = il reste au rafʿ / il passe au naṣb / il passe au jarr / il perd son tanwîn = إِنَّ اللَّهَ غَفُورٌ.
+f إِنَّ اللَّ___ عَلِيمٌ = Certes, Allah est Très-Savant. = هَ / هُ / هِ / هٌ = Naṣb après إِنَّ.
+f إِنَّ الإِنْسَانَ ضَعِي___ = Certes, l'être humain est faible. = فٌ / فًا / فٍ / فَ = Le khabar reste au rafʿ.
+? Que veut dire لَكِنَّ ? = mais / certes / comme si / peut-être = Elle corrige ce qui précède.
+o Certes, le Paradis est une vérité. = إِنَّ الجَنَّةَ حَقٌّ = الجَنَّةُ حَقًّا = Naṣb puis rafʿ.
+t Touche le nom mis au naṣb par إِنَّ = q 103:2 = 2 = ٱلْإِنسَٰنَ.
+t Touche le nom mis au naṣb par إِنَّ = q 100:11 = 2 = رَبَّهُم : la fatḥa est avant le suffixe.
+t Touche le nom mis au naṣb par إِنَّ = q 94:6 = 4 = يُسْرًا : le nom de إِنَّ est placé à la fin.
+@ kana = Était, n'est pas : كَانَ et ses sœurs = كَانَ وَأَخَوَاتُهَا = Voir le khabar passer au naṣb
+# L'inverse de إِنَّ
+كَانَ (« être », au passé) garde le premier nom au rafʿ et met le khabar au naṣb.
+| اللَّهُ غَفُورٌ | rafʿ + rafʿ
+| إِنَّ اللَّهَ غَفُورٌ | naṣb + rafʿ
+| كَانَ اللَّهُ غَفُورًا | rafʿ + naṣb
+# كَانَ à propos d'Allah
+« كَانَ اللَّهُ غَفُورًا » ne veut pas dire qu'Il ne l'est plus. Le verbe exprime ici ce qui est établi depuis toujours.
+>q 110:3:5-7 = Il est certes Celui qui accueille sans cesse le repentir.
+# Ses sœurs
+| لَيْسَ | n'est pas | أَصْبَحَ | est devenu
+| ظَلَّ | est resté | مَا زَالَ | ne cesse d'être
+# كَانَ + présent = imparfait
+> كَانُوا يَعْمَلُونَ = ils faisaient, ils avaient l'habitude de faire
+v كَانَ = être (était) = كون
+v لَيْسَ = n'est pas = ليس
+v أَصْبَحَ = devenir (au matin) = صبح
+v سَمِيعٌ = Celui qui entend tout = سمع
+v بَصِيرٌ = Celui qui voit tout = بصر
+v قَدِيرٌ = Omnipotent = قدر
+v عَزِيزٌ = Puissant = عزز
+v نَذِيرٌ = avertisseur = نذر
+? Que fait كَانَ au khabar ? = elle le met au naṣb / elle le met au rafʿ / elle le met au jarr / rien = كَانَ اللَّهُ غَفُورًا.
+f كَانَ اللَّهُ عَلِي___ = Allah est (depuis toujours) Très-Savant. = مًا / مٌ / مٍ / مُ = Khabar de كَانَ au naṣb.
+f كَانَ الرَّسُو___ صَادِقًا = Le messager était véridique. = لُ / لَ / لِ / لٌ = Le nom de كَانَ reste au rafʿ.
+? كَانُوا يَعْبُدُونَ veut dire… = ils adoraient / ils ont adoré une fois / ils adoreront / qu'ils adorent = كَانَ + présent = imparfait, habitude passée.
+? Laquelle est correcte ? = لَيْسَ البَيْتُ كَبِيرًا / لَيْسَ البَيْتَ كَبِيرٌ / لَيْسَ البَيْتُ كَبِيرٌ / لَيْسَ البَيْتِ كَبِيرٍ = لَيْسَ agit comme كَانَ.
+o L'homme était patient. = كَانَ الرَّجُلُ صَابِرًا = الرَّجُلَ صَابِرٌ = Rafʿ puis naṣb.
+t Touche le khabar de كَانَ = q 110:3 = 7 = تَوَّابًۢا, au naṣb.
+t Touche le khabar de « être » = q 112:4 = 4 = كُفُوًا au naṣb ; أَحَدٌ est le nom de يَكُن.
+@ verbescas = Le verbe aussi change de fin = المُضَارِع المَنْصُوب وَالمَجْزُوم = Comprendre أَنْ, لِ, لَمْ, إِنْ
+# Trois états du présent
+| يَكْتُبُ | état normal | ḍamma
+| أَنْ يَكْتُبَ | qu'il écrive | fatḥa (naṣb)
+| لَمْ يَكْتُبْ | il n'a pas écrit | sukûn (jazm)
+Au pluriel, le ن tombe dans les deux derniers cas : يَكْتُبُونَ devient يَكْتُبُوا.
+# Ce qui met au naṣb
+| أَنْ | que | لَنْ | ne … pas (futur)
+| لِـ | pour que | كَيْ | afin que
+| حَتَّى | jusqu'à ce que |
+# Ce qui met au jazm
+| لَمْ | ne … pas (passé) | لَا | interdiction
+| لِـ | qu'il … (ordre) | إِنْ | si
+>q 106:3:1-2 = Qu'ils adorent donc le Seigneur… : لِ de l'ordre, jazm
+# « Si … alors »
+إِنْ et مَنْ mettent deux verbes au jazm.
+>q 99:7 = Quiconque fait un bien du poids d'un atome le verra.
+v أَنْ = que
+v إِنْ = si
+v لَوْ = si (irréel)
+v حَتَّى = jusqu'à
+v إِذَا = quand
+v لَمَّا = lorsque ; pas encore
+v يَوْمَئِذٍ = ce jour-là = يوم
+v ثُمَّ = puis
+? Après أَنْ, le présent prend… = une fatḥa / un sukûn / une ḍamma / une kasra = أَنْ يَكْتُبَ : naṣb.
+? يَعْمَلُوا (sans ن) peut suivre… = لَنْ / سَوْفَ / قَدْ / aucun mot = Le ن tombe au naṣb et au jazm.
+f يُرِيدُ أَنْ يَدْخُ___ = Il veut entrer. = لَ / لُ / لْ / لِ = « Il veut qu'il entre » : naṣb après أَنْ.
+f مَنْ يَصْبِرْ يَنْجَ___ = Quiconque patiente réussit. = حْ / حُ / حَ / حِ = Les deux verbes sont au jazm.
+? Dans فَلْيَعْبُدُوا۟, le لْ veut dire… = qu'ils … (un ordre) / pour que / à, pour / certes = Ordre à la 3ᵉ personne.
+o Je veux écrire un livre. = أُرِيدُ أَنْ أَكْتُبَ كِتَابًا = أَكْتُبُ كِتَابٌ = أَنْ + naṣb, puis complément au naṣb.
+t Touche le premier verbe au jazm = q 99:7 = 2 = يَعْمَلْ, après مَن.
+t Touche le verbe au jazm = q 94:1 = 2 = نَشْرَحْ, après لَمْ.
+t Touche le verbe au jazm = q 105:2 = 2 = يَجْعَلْ, après لَمْ.
+@ complements = Comment, quand, pourquoi = المَنْصُوبَات = Reconnaître les noms au naṣb qui précisent l'action
+# Le naṣb précise
+Quand un nom est au naṣb sans être le complément direct, il précise souvent l'action.
+| Ḥâl | dans quel état ? | دَخَلَ شَاكِرًا | il est entré reconnaissant
+| Ẓarf | quand, où ? | دَخَلَ لَيْلًا | il est entré de nuit
+| Mafʿûl muṭlaq | renforce | صَبَرَ صَبْرًا جَمِيلًا | il a patienté d'une belle patience
+| Mafʿûl li-ajlih | pourquoi ? | سَجَدَ شُكْرًا | il s'est prosterné par gratitude
+# Le ḥâl dans le Coran
+>q 110:2 = Tu vois les gens entrer **en foules**.
+>q 93:6 = Ne t'a-t-Il pas trouvé **orphelin** ? (ici, second complément de وَجَدَ)
+# Le tamyîz : la précision
+Il dit « en quoi ». أَكْثَرُ مَالًا : « plus nombreux **en fortune** ».
+v جَمِيعًا = tous ensemble = جمع
+v لَيْلٌ = nuit = ليل
+v نَهَارٌ = jour (clarté) = نهر
+v سَلَامٌ = paix = سلم
+v خَوْفٌ = peur = خوف
+v يَتِيمٌ = orphelin = يتم
+v مِسْكِينٌ = pauvre = سكن
+v فَوْقَ = au-dessus de = فوق
+? Le ḥâl répond à la question… = dans quel état ? / qui ? / combien ? / de qui ? = Il décrit l'état au moment de l'action.
+? Dans دَخَلَ الرَّجُلُ شَاكِرًا, شَاكِرًا est… = un ḥâl / le fâʿil / un khabar / un muḍâf ilayh = « En étant reconnaissant ».
+f سَجَدَ شُكْ___ = Il s'est prosterné par gratitude. = رًا / رٌ / رٍ / رُ = La raison se met au naṣb.
+o Le messager est entré de nuit. = دَخَلَ الرَّسُولُ لَيْلًا = الرَّسُولَ لَيْلٌ = Sujet au rafʿ, moment au naṣb.
+t Touche le ḥâl (dans quel état ?) = q 110:2 = 7 = أَفْوَاجًا : en foules.
+t Touche le ḥâl (dans quel état ?) = q 99:6 = 4 = أَشْتَاتًا : dispersés.
+t Touche le mot qui renforce le verbe = q 99:1 = 4 = زِلْزَالَهَا reprend la racine de زُلْزِلَتِ.
+@@ u7 = Les formes dérivées = الأَفْعَال المَزِيدَة = Ajouter une lettre, changer le sens
+@ f234 = Formes II, III et IV = فَعَّلَ، فَاعَلَ، أَفْعَلَ = Deviner le sens d'un verbe à sa forme
+# Dix moules pour les verbes
+En ajoutant une lettre à la racine, on modifie son sens de façon assez régulière.
+| Forme | Moule | Effet fréquent
+| II | فَعَّلَ | faire faire, intensifier
+| III | فَاعَلَ | faire avec ou contre quelqu'un
+| IV | أَفْعَلَ | faire faire, rendre
+# Avec des racines connues
+| عَلِمَ savoir | عَلَّمَ | enseigner (faire savoir)
+| نَزَلَ descendre | أَنْزَلَ | faire descendre
+| قَتَلَ tuer | قَاتَلَ | combattre (quelqu'un)
+# Le présent commence par يُ
+C'est la signature des formes II, III et IV : يُعَلِّمُ, يُقَاتِلُ, يُنْزِلُ.
+>q 97:1:1-3 = Nous l'avons certes fait descendre (IV)
+>q 107:1:2-3 = celui qui traite de mensonge (II)
+v عَلَّمَ = enseigner = علم
+v أَنْزَلَ = faire descendre = نزل
+v أَرْسَلَ = envoyer = رسل
+v كَذَّبَ = traiter de mensonge = كذب
+v آمَنَ = croire = أمن
+v جَاهَدَ = lutter, faire des efforts = جهد
+v سَبَّحَ = glorifier = سبح
+v أَخْرَجَ = faire sortir = خرج
+? خَرَجَ = sortir. Que veut dire أَخْرَجَ ? = faire sortir / sortir ensemble / demander à sortir / être sorti = Forme IV : causatif.
+? À quelle forme est كَذَّبَ ? = II / I / III / IV = Shadda sur la 2ᵉ lettre : فَعَّلَ.
+? À quelle forme est جَاهَدَ ? = III / II / IV / I = Alif après la 1ʳᵉ lettre : فَاعَلَ.
+? Le présent de أَرْسَلَ est… = يُرْسِلُ / يَرْسَلُ / يُرَسِّلُ / يُرَاسِلُ = يُفْعِلُ pour la forme IV.
+f يُعَلِّ___ الرَّسُولُ النَّاسَ = Le messager enseigne aux gens. = مُ / مَ / مْ / مِ = Présent normal : ḍamma finale.
+o Allah a envoyé le messager. = أَرْسَلَ اللَّهُ الرَّسُولَ = اللَّهَ الرَّسُولُ = Fâʿil au rafʿ, complément au naṣb.
+t Touche le verbe de forme IV = q 97:1 = 2 = أَنزَلْنَٰهُ : أَنْزَلَ + نَا + هُ.
+t Touche le verbe de forme II = q 107:1 = 3 = يُكَذِّبُ, moule يُفَعِّلُ.
+t Touche le verbe de forme IV = q 105:3 = 1 = وَأَرْسَلَ.
+@ f5678 = Formes V à X = تَفَعَّلَ … اِسْتَفْعَلَ = Finir la carte des verbes
+# Les formes avec تَ : l'action revient sur soi
+| V | تَفَعَّلَ | le faire pour soi, par degrés | تَعَلَّمَ apprendre
+| VI | تَفَاعَلَ | le faire entre nous | تَوَاصَى se recommander
+# Les formes avec اِ
+| VII | اِنْفَعَلَ | subir | اِنْقَلَبَ se retourner
+| VIII | اِفْتَعَلَ | le faire pour soi | اِتَّبَعَ suivre
+| IX | اِفْعَلَّ | couleurs | اِبْيَضَّ blanchir
+| X | اِسْتَفْعَلَ | demander, chercher à | اِسْتَغْفَرَ demander pardon
+# La forme X demande
+>q 1:5:3-4 = C'est Toi dont nous **demandons** l'aide
+>q 110:3:4 = et **demande**-Lui pardon
+# La forme VI est réciproque
+>q 103:3:6-9 = ils s'enjoignent **mutuellement** la vérité et l'endurance
+v تَعَلَّمَ = apprendre = علم
+v تَوَكَّلَ = s'en remettre (à) = وكل
+v اِتَّبَعَ = suivre = تبع
+v اِتَّقَى = craindre (Allah), se préserver = وقي
+v اِسْتَغْفَرَ = demander pardon = غفر
+v اِسْتَكْبَرَ = s'enorgueillir = كبر
+v تَذَكَّرَ = se rappeler, méditer = ذكر
+v اِهْتَدَى = être bien guidé = هدي
+? غَفَرَ = pardonner. اِسْتَغْفَرَ = ? = demander pardon / faire pardonner / se pardonner mutuellement / être pardonné = Forme X : demander l'action.
+? عَلَّمَ = enseigner. تَعَلَّمَ = ? = apprendre / savoir / enseigner beaucoup / demander à savoir = Forme V : l'effet revient sur soi.
+? À quelle forme est تَوَاصَوْا ? = VI / V / X / III = تَ + alif après la 1ʳᵉ lettre : تَفَاعَلَ.
+? À quelle forme est نَسْتَعِينُ ? = X / VIII / IV / V = سْتَ après le préfixe : اِسْتَفْعَلَ.
+? Que veut dire اِتَّبَعَ ? = suivre / envoyer / croire / descendre = Forme VIII de تبع.
+o Je demande pardon à Allah. = أَسْتَغْفِرُ اللَّهَ = اللَّهُ غَفَرَ = Forme X, complément au naṣb.
+t Touche le verbe de forme X = q 1:5 = 4 = نَسْتَعِينُ.
+t Touche le premier verbe de forme VI = q 103:3 = 6 = وَتَوَاصَوْا۟.|8
+t Touche le verbe de forme X = q 110:3 = 4 = وَٱسْتَغْفِرْهُ.
+@ passif = Le passif = المَبْنِيّ لِلْمَجْهُول = Comprendre une action sans auteur nommé
+# Changer les voyelles, pas les lettres
+| | Actif | Passif
+| Passé | خَلَقَ il a créé | خُلِقَ il a été créé
+| Présent | يَخْلُقُ il crée | يُخْلَقُ il est créé
+Au passé : u puis i. Au présent : u puis a.
+# Le complément devient sujet
+Celui qui subissait prend la place du fâʿil, et passe au rafʿ. On l'appelle nâʾib al-fâʿil.
+> خَلَقَ اللَّهُ الإِنْسَانَ = Allah a créé l'être humain.
+> خُلِقَ الإِنْسَانُ = L'être humain a été créé.
+# Dans le Coran
+>q 112:3 = Il n'a pas engendré et n'a pas **été engendré**.
+>q 99:1:1-3 = Quand la terre **sera secouée**
+>q 100:10:1 = et que **sera mis au jour**
+v قُتِلَ = il a été tué = قتل
+v مَوْتٌ = mort = موت
+v حِسَابٌ = compte = حسب
+v قَبْرٌ = tombe = قبر
+v جَبَلٌ = montagne = جبل
+v سَاعَةٌ = heure, l'Heure = سوع
+v قِيَامَةٌ = résurrection = قوم
+v بَصَرٌ = vue, regard = بصر
+? Quel est le passif de كَتَبَ ? = كُتِبَ / كَتِبَ / يُكْتَبُ / كُتَبَ = Au passé : u puis i.
+? Que veut dire يُرْزَقُونَ ? = ils sont pourvus / ils pourvoient / ils ont été pourvus / il est pourvu = Présent passif au pluriel : يُ … َ … ونَ.
+? Que veut dire خُلِقَ ? = il a été créé / il a créé / il crée / créature = u puis i.
+f خُلِقَ الإِنْسَا___ = L'être humain a été créé. = نُ / نَ / نِ / نٌ = Il remplace le fâʿil : rafʿ.
+f كُ___بَ الكِتَابُ = Le livre a été écrit. = تِ / تَ / تُ / تْ = Kasra sur la 2ᵉ lettre au passé passif.
+o La terre a été créée. = خُلِقَتِ الأَرْضُ = خَلَقَ الأَرْضَ = أَرْض est féminin : خُلِقَتْ, avec une kasra de liaison.
+t Touche le verbe au passif = q 112:3 = 4 = يُولَدْ, il a été engendré.
+t Touche le verbe au passif = q 100:9 = 4 = بُعْثِرَ : u puis i.
+t Touche le verbe au passif = q 99:1 = 2 = زُلْزِلَتِ.
+@@ u8 = Les verbes fragiles = الأَفْعَال المُعْتَلَّة = Quand une lettre de la racine disparaît
+@ creux = Les verbes creux : قَالَ = الأَجْوَف = Retrouver قول derrière قُلْ
+# Une lettre faible au milieu
+Quand la 2ᵉ lettre est و ou ي, elle devient souvent une voyelle longue.
+| Racine | Passé | Présent
+| ق و ل | قَالَ il a dit | يَقُولُ
+| ب ي ع | بَاعَ il a vendu | يَبِيعُ
+| خ و ف | خَافَ il a craint | يَخَافُ
+# Elle disparaît devant un sukûn
+| قَالَ | il a dit | قُلْتُ | j'ai dit
+| قَالُوا | ils ont dit | قُلْنَا | nous avons dit
+| يَقُولُ | il dit | لَمْ يَقُلْ | il n'a pas dit
+Règle : pas de voyelle longue avant une consonne à sukûn. La longue se raccourcit.
+>q 112:4:1-2 = يَكُن vient de يَكُونُ : le و est tombé au jazm
+v قَالَ = dire = قول
+v خَافَ = craindre = خوف
+v تَابَ = se repentir, revenir = توب
+v زَادَ = augmenter = زيد
+v شَاءَ = vouloir = شيأ
+v جَاءَ = venir = جيأ
+v قَامَ = se lever = قوم
+v أَرَادَ = vouloir = رود
+? Quelle est la racine de قُلْتُ ? = ق و ل / ق ل ت / ق ل ل / ق ل ي = Le و a disparu devant le sukûn.
+? « Nous avons dit » se dit… = قُلْنَا / قَالْنَا / قَالُوا / نَقُولُ = La voyelle longue tombe devant لْ.
+? Que veut dire لَمْ يَكُنْ ? = il n'a pas été / il ne sera pas / il est / qu'il soit = كَانَ au jazm : يَكُونُ devient يَكُنْ.
+? Le présent de تَابَ est… = يَتُوبُ / يَتِيبُ / يَتَابُ / يَتَبُ = Racine ت و ب.
+f لَمْ يَ___ شَيْئًا = Il n'a rien dit. = قُلْ / قُولْ / قُولُ / قَالْ = Le و tombe au jazm.
+o Les gens ont dit la vérité. = قَالَ النَّاسُ الحَقَّ = قَالُوا النَّاسَ = Verbe devant : singulier.
+t Touche le verbe creux = q 110:1 = 2 = جَآءَ : il est venu.
+t Touche le verbe creux = q 99:3 = 1 = وَقَالَ.
+t Touche le verbe venant de كَانَ = q 112:4 = 2 = يَكُن.
+@ defectueux = Les fins et débuts fragiles = النَّاقِص وَالمِثَال = Lire هَدَى, يَهْدِي, اِهْدِ et وَعَدَ, يَعِدُ
+# Lettre faible à la fin
+| Racine | Passé | Présent
+| ه د ي | هَدَى il a guidé | يَهْدِي
+| د ع و | دَعَا il a invoqué | يَدْعُو
+| خ ش ي | خَشِيَ il a craint | يَخْشَى
+# Au jazm et à l'ordre, elle tombe
+La dernière lettre est remplacée par une simple voyelle courte.
+| يَهْدِي | اِهْدِ | guide !
+| يَدْعُو | اُدْعُ | invoque !
+| يَرَى | لَمْ يَرَ | il n'a pas vu
+>q 1:6:1 = ٱهْدِ + نَا : guide-nous
+>q 105:1:1-2 = N'as-tu pas vu… : تَرَ vient de تَرَى
+# Lettre faible au début
+Le و initial tombe au présent : وَعَدَ, يَعِدُ. وَلَدَ, يَلِدُ. وَجَدَ, يَجِدُ.
+>q 93:6:1-2 = يَجِدْكَ : racine و ج د
+v هَدَى = guider = هدي
+v دَعَا = invoquer, appeler = دعو
+v رَأَى = voir = رأي
+v وَعَدَ = promettre = وعد
+v وَجَدَ = trouver = وجد
+v أَعْطَى = donner = عطو
+v نَسِيَ = oublier = نسي
+v خَشِيَ = craindre avec respect = خشي
+? Quelle est la racine de يَجِدُ ? = و ج د / ج د د / ي ج د / ج د ي = Le و tombe au présent.
+? Quelle est la racine de يَلِدْ ? = و ل د / ل د د / ي ل د / ل د و = Même racine que يُولَدْ, où le و réapparaît.
+? L'ordre de يَهْدِي est… = اِهْدِ / اِهْدِي / اِهْدْ / هُدًى = Le ي tombe, la kasra reste (ordre à un homme, ou invocation).
+? Que veut dire أَلَمْ تَرَ ? = n'as-tu pas vu ? / ne vois-tu pas venir ? / tu verras / as-tu entendu ? = لَمْ + تَرَى au jazm.
+f اُدْ___ إِلَى سَبِيلِ رَبِّكَ = Appelle au sentier de ton Seigneur. = عُ / عُو / عَ / عْ = Le و tombe, la ḍamma reste.
+o Allah a guidé les gens. = هَدَى اللَّهُ النَّاسَ = يَهْدِي النَّاسُ = Fâʿil au rafʿ, complément au naṣb.
+t Touche le verbe de la racine ه د ي = q 1:6 = 1 = ٱهْدِنَا.
+t Touche le verbe dont le و initial est tombé = q 112:3 = 2 = يَلِدْ, de وَلَدَ.
+t Touche le verbe de la racine ر أ ي = q 105:1 = 2 = تَرَ.
+@@ u9 = Comprendre et goûter = البَيَان = Analyser un verset et sentir son éloquence
+@ eloquence = Les procédés de l'éloquence = البَلَاغَة = Entendre ce que l'ordre des mots ajoute
+# Mettre devant pour l'exclusivité
+Normalement : نَعْبُدُكَ, « nous T'adorons ». Le verset avance le complément : « C'est Toi **seul** ».
+>q 1:5 = C'est Toi seul que nous adorons, et c'est Toi seul dont nous implorons l'aide.
+# Nier puis excepter
+لَا … إِلَّا est la restriction la plus forte : elle nie tout, puis ne garde qu'un seul.
+>q 2:255:2-5 = Nulle divinité digne d'adoration sauf Lui.
+# Le serment
+وَ + jarr en début de sourate attire l'attention. La réponse au serment est l'idée principale.
+>q 103:1-2 = Par le Temps ! L'être humain est, certes, en perdition.
+# La question qui affirme
+أَلَمْ … ne demande pas une information : elle fait reconnaître une évidence.
+>q 94:1 = N'avons-Nous pas ouvert pour toi ta poitrine ?
+# La comparaison
+كَ installe une image : les montagnes, symbole du solide, deviennent de la laine.
+>q 101:5 = et les montagnes seront comme de la laine cardée.
+v إِلَّا = sauf
+v عَصْرٌ = temps, époque = عصر
+v يَقِينٌ = certitude = يقن
+v مَثَلٌ = exemple, image = مثل
+v بَيَانٌ = expression claire = بين
+v لِسَانٌ = langue = لسن
+v نُورٌ = lumière = نور
+v قَوْلٌ = parole = قول
+? Pourquoi إِيَّاكَ est-il placé devant نَعْبُدُ ? = pour l'exclusivité : Toi seul / pour la rime seulement / parce que c'est le sujet / c'est obligatoire en arabe = Avancer le complément restreint l'action à lui.
+? Dans لَآ إِلَٰهَ إِلَّا هُوَ, que fait إِلَّا ? = elle excepte de la négation / elle ajoute une négation / elle pose une question / elle compare = On nie tout, sauf Lui.
+? أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ est une question… = qui affirme un bienfait / qui attend une réponse inconnue / qui exprime un doute / qui interdit = « Nous l'avons bien fait. »
+? Quel mot introduit la comparaison dans 101:4 ? = كَ / لِ / وَ / فَ = كَٱلْفَرَاشِ : comme des papillons.
+o Nulle divinité sauf Allah. = لَا إِلَهَ إِلَّا اللَّهُ = إِنَّ هُوَ = Négation totale puis exception.
+t Touche le complément mis devant = q 1:5 = 1 = إِيَّاكَ. Le second, وَإِيَّاكَ, l'est aussi.|3
+t Touche le mot qui porte le وَ du serment = q 92:1 = 1 = وَٱلَّيْلِ : وَ du serment + jarr.
+t Touche le complément placé avant son verbe = q 93:9 = 2 = ٱلْيَتِيمَ, avant تَقْهَرْ.
+@ irab = Analyser la Fâtiḥa = إِعْرَاب الفَاتِحَة = Utiliser tout ce que tu as appris
+# La méthode, mot par mot
+1. Nom, verbe ou particule ?
+2. Quelle est sa racine, quel est son moule ?
+3. Quelle est sa dernière voyelle, et qui la lui donne ?
+4. Quel rôle joue-t-il ?
+# Exemple : ٱلْحَمْدُ لِلَّهِ
+| ٱلْحَمْدُ | mubtadaʾ | rafʿ, ḍamma
+| لِـ | préposition | elle met au jarr
+| ٱللَّهِ | nom au jarr | kasra ; le groupe tient lieu de khabar
+# Exemple : إِيَّاكَ نَعْبُدُ
+| إِيَّاكَ | complément avancé | place de naṣb
+| نَعْبُدُ | présent, « nous » | rafʿ, ḍamma ; sujet caché : نَحْنُ
+# Et maintenant
+Dans l'onglet Lire, touche chaque mot : tu peux vérifier ton analyse sur 25 sourates et le verset du Kursî.
+v غَضَبٌ = colère = غضب
+v ضَالٌّ = égaré = ضلل
+v أَنْعَمَ = combler de bienfaits = نعم
+v اِسْتَعَانَ = demander l'aide = عون
+v رَحْمَنٌ = Tout Miséricordieux (nom propre à Allah) = رحم
+v مَالِكٌ = maître, possesseur = ملك
+v غَيْرُ = autre que, non = غير
+v عَلَى = sur
+? Quel est le rôle de ٱلْحَمْدُ dans la Fâtiḥa ? = mubtadaʾ / fâʿil / khabar / muḍâf ilayh = Début de phrase nominale, au rafʿ.
+? Pourquoi رَبِّ (1:2) a-t-il une kasra ? = il qualifie Allah, qui est au jarr / il suit une préposition directe / c'est un verbe / il est au naṣb = Il suit le cas du nom qu'il qualifie.
+? Dans مَٰلِكِ يَوْمِ ٱلدِّينِ, يَوْمِ est… = muḍâf ilayh, et muḍâf du suivant / le fâʿil / un khabar / un ḥâl = Au milieu de la chaîne, il joue les deux rôles.
+? Quel est le sujet de نَعْبُدُ ? = un pronom caché, نَحْنُ / إِيَّاكَ / ٱللَّه / il n'y en a pas = Le préfixe ن le dit déjà.
+? Pourquoi ٱلصِّرَٰطَ a-t-il une fatḥa ? = c'est le complément de ٱهْدِ / c'est le sujet / après une préposition / annexion = « Guide-nous (sur) le chemin » : second complément.
+t Touche le participe passif = q 1:7 = 6 = ٱلْمَغْضُوبِ, moule مَفْعُول.
+t Touche le verbe à « tu », au passé = q 1:7 = 3 = أَنْعَمْتَ, forme IV.
+t Touche le muḍâf en tête de l'annexion = q 1:4 = 1 = مَٰلِكِ, il ouvre la chaîne.
+t Touche le verbe à l'ordre (une invocation) = q 1:6 = 1 = ٱهْدِنَا.

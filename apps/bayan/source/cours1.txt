@@ -1,0 +1,364 @@
+@@ u1 = Lire sans hésiter = القِرَاءَة = Les signes et les pièges d'écriture
+@ lettres = Les signes qui font parler les lettres = الحَرَكَات = Lire n'importe quel mot vocalisé
+# Une lettre, une voyelle
+L'arabe écrit les consonnes en grand et les voyelles en petit, au-dessus ou en dessous. Ces petits signes ne sont pas une décoration : à la fin d'un mot, ils disent son rôle dans la phrase.
+| Signe | Nom | Son
+| بَ | fatḥa | ba
+| بِ | kasra | bi
+| بُ | ḍamma | bu
+| بْ | sukûn | b, sans voyelle
+| بَّ | shadda | bba, lettre doublée
+# Le tanwîn : le son « n » final
+Une voyelle finale doublée se lit avec un « n ». Elle marque en général un nom indéfini, comme « un » ou « une » en français.
+> كِتَابٌ = un livre (kitâbun)
+> كِتَابًا = un livre, complément (kitâban)
+> كِتَابٍ = un livre, après une préposition (kitâbin)
+# Les voyelles longues
+Une voyelle s'allonge avec sa lettre sœur : ا pour â, و pour û, ي pour î. La longueur change le sens.
+> كَتَبَ = il a écrit
+> كَاتَبَ = il a correspondu avec (quelqu'un)
+Dans le Coran, un petit alif suscrit remplace souvent le grand : ٱلْعَٰلَمِينَ se lit comme العَالَمِينَ.
+v كِتَابٌ = livre = كتب
+v رَبٌّ = seigneur = ربب
+v يَوْمٌ = jour = يوم
+v أَرْضٌ = terre = أرض
+v سَمَاءٌ = ciel = سمو
+v نَاسٌ = gens = نوس
+v نَفْسٌ = âme, soi-même = نفس
+v قَلْبٌ = cœur = قلب
+? Comment se lit كِتَابٌ ? = kitâbun / kitâban / kitâbin / kutubun = Le tanwîn de ḍamma (ـٌ) se lit « un ».
+? Quel signe double une lettre ? = la shadda / le sukûn / la kasra / la fatḥa = رَبّ : le ب est tenu deux fois, rabb.
+? Que signifie le sukûn ? = la lettre n'a pas de voyelle / la lettre est doublée / la lettre est longue / la lettre est muette = On prononce la consonne, sans voyelle après : يَوْم.
+? Laquelle de ces syllabes est longue ? = بُو / بُ / بُنْ / بْ = Le و après une ḍamma l'allonge : bû.
+? Le tanwîn marque en général un nom… = indéfini / défini par ال / au pluriel / possédé = كِتَابٌ « un livre », mais الكِتَابُ « le livre », sans tanwîn.
+f كِتَا___ = un livre (sujet) = بٌ / بُّ / بْ / بِ = Nom indéfini au cas sujet : tanwîn de ḍamma.
+@ pieges = Alif-lâm, hamza et tâʾ marbûṭa = أَل وَالهَمْزَة = Éviter les trois pièges de lecture
+# ال devant une lettre solaire
+L'article ال (« le, la, les ») se lit de deux façons. Devant une lettre lunaire, on entend le « l » : القَمَر, al-qamar. Devant une lettre solaire, le « l » disparaît et la lettre suivante double : الشَّمْس, ash-shams.
+| Lunaires (on lit le l) | ا ب ج ح خ ع غ ف ق ك م ه و ي
+| Solaires (le l disparaît) | ت ث د ذ ر ز س ش ص ض ط ظ ل ن
+# Deux hamzas au début d'un mot
+La hamza stable (أ إ) se prononce toujours. La hamza de liaison (ا, écrite ٱ dans le Coran) ne se prononce que si l'on commence par elle.
+>q 1:2:1-2 = On commence par ce mot : al-ḥamdu li-llâh
+>q 1:4:2-3 = Au milieu : yawmi d-dîn, le ٱ ne s'entend pas
+# La tâʾ marbûṭa ة
+Elle termine beaucoup de noms féminins. On la lit « t » si l'on continue, « h » léger si l'on s'arrête.
+> رَحْمَةٌ = une miséricorde (raḥmatun, à l'arrêt : raḥmah)
+v شَمْسٌ = soleil = شمس
+v قَمَرٌ = lune = قمر
+v رَحْمَةٌ = miséricorde = رحم
+v جَنَّةٌ = jardin, Paradis = جنن
+v نَارٌ = feu = نور
+v آيَةٌ = signe, verset = أيي
+v صَلَاةٌ = prière = صلو
+v نِعْمَةٌ = bienfait = نعم
+? Comment se lit الشَّمْس ? = ash-shams / al-shams / a-shams / shams = ش est solaire : le « l » disparaît et le ش double.
+? Comment se lit القَمَر ? = al-qamar / aq-qamar / a-qamar / qamar = ق est lunaire : on garde le « l ».
+? Laquelle est une lettre solaire ? = ن / م / ب / ق = النَّاس se lit an-nâs.
+? À l'arrêt, رَحْمَةٌ se lit… = raḥmah / raḥmatun / raḥmat / raḥmatin = À l'arrêt, la ة devient un « h » léger et la voyelle tombe.
+? Dans ٱهْدِنَا au milieu d'une récitation, le ٱ… = ne se prononce pas / se prononce a / se prononce i / double la lettre = C'est une hamza de liaison : elle ne sert que si l'on commence par ce mot.
+t Touche le mot dont l'article se fond dans une lettre solaire = q 1:4 = 3 = ٱلدِّينِ : le د est solaire, on lit ad-dîn.
+o le soleil et la lune = الشَّمْسُ وَالقَمَرُ = شَمْسٌ قَمَرٌ = Les deux noms sont définis : ils portent ال et n'ont pas de tanwîn.
+@@ u2 = La phrase sans verbe = الجُمْلَة الاِسْمِيَّة = Dire « A est B », en accord
+@ nominale = Dire « est » sans verbe = المُبْتَدَأ وَالخَبَر = Construire une phrase nominale
+# Deux noms suffisent
+En arabe, « être » ne se dit pas au présent. On pose un nom, puis ce qu'on en dit.
+> البَيْتُ كَبِيرٌ = La maison est grande.
+> اللَّهُ غَفُورٌ = Allah est Pardonneur.
+# Mubtadaʾ et khabar
+Le **mubtadaʾ** est ce dont on parle ; il est en général défini. Le **khabar** est l'information ; il est en général indéfini. Les deux sont au cas sujet, le rafʿ, donc avec une ḍamma.
+| | Mubtadaʾ | Khabar
+| Mot | البَيْتُ | كَبِيرٌ
+| Signe | ḍamma (ـُ) | tanwîn de ḍamma (ـٌ)
+# Le khabar peut être un groupe
+Le khabar peut aussi être une préposition et son nom, ou un lieu.
+>q 1:2:1-2 = La louange est à Allah.
+>q 97:3:1-6 = La nuit du Destin est meilleure que mille mois.
+v بَيْتٌ = maison = بيت
+v كَبِيرٌ = grand = كبر
+v صَغِيرٌ = petit = صغر
+v خَيْرٌ = bien ; meilleur = خير
+v شَرٌّ = mal = شرر
+v حَقٌّ = vérité, droit = حقق
+v غَفُورٌ = très pardonneur = غفر
+v رَحِيمٌ = très miséricordieux = رحم
+? Dans البَيْتُ كَبِيرٌ, quel est le khabar ? = كَبِيرٌ / البَيْتُ / ال / aucun = C'est l'information donnée sur la maison.
+? À quel cas sont le mubtadaʾ et le khabar ? = au rafʿ (ḍamma) / au naṣb (fatḥa) / au jarr (kasra) / chacun un cas différent = La phrase nominale simple met les deux au rafʿ.
+o La maison est petite. = البَيْتُ صَغِيرٌ = كَبِيرٌ بَيْتٌ = Mubtadaʾ défini, puis khabar indéfini.
+o Le Livre est vérité. = الكِتَابُ حَقٌّ = كِتَابٌ الحَقُّ = « Le Livre » est défini, « vérité » est indéfini.
+f اللَّهُ غَفُو___ = Allah est Pardonneur. = رٌ / رًا / رٍ / رَ = Le khabar est au rafʿ, avec tanwîn car il est indéfini.
+t Touche le mubtadaʾ = q 1:2 = 1 = ٱلْحَمْدُ : on parle de la louange, et il porte une ḍamma.
+t Touche le khabar principal = q 97:3 = 3 = خَيْرٌ : « est meilleure ». لَيْلَةُ est le mubtadaʾ.
+? Comment dit-on « Le livre est grand » ? = الكِتَابُ كَبِيرٌ / كِتَابٌ الكَبِيرُ / الكِتَابَ كَبِيرًا / كِتَابُ كَبِيرٍ = Défini puis indéfini, les deux avec une ḍamma.
+@ genre = Masculin et féminin = المُذَكَّر وَالمُؤَنَّث = Reconnaître le genre et accorder
+# Le signe du féminin
+La plupart des noms féminins finissent par ة. On l'ajoute aussi à un adjectif pour l'accorder.
+> مُسْلِمٌ / مُسْلِمَةٌ = un musulman / une musulmane
+> الجَنَّةُ كَبِيرَةٌ = Le jardin (féminin en arabe) est grand.
+# Des féminins sans ة
+Certains noms sont féminins sans le montrer. Il faut les apprendre : ce sont souvent des éléments de la nature ou des parties du corps qui vont par deux.
+| شَمْسٌ | soleil | أَرْضٌ | terre
+| نَارٌ | feu | نَفْسٌ | âme
+| يَدٌ | main | عَيْنٌ | œil, source
+>q 101:11:1-2 = Un feu brûlant. L'adjectif porte la ة car نَار est féminin.
+v مُؤْمِنٌ = croyant = أمن
+v صَالِحٌ = vertueux, bon = صلح
+v يَدٌ = main = يدي
+v عَيْنٌ = œil, source = عين
+v حَيَاةٌ = vie = حيي
+v دُنْيَا = ce bas monde = دنو
+v آخِرَةٌ = au-delà = أخر
+v عَظِيمٌ = immense = عظم
+? Quel est le genre de نَارٌ ? = féminin / masculin / les deux / aucun = On dit نَارٌ حَامِيَةٌ : l'adjectif est au féminin.
+? Le féminin de صَالِحٌ est… = صَالِحَةٌ / صَالِحَاتٌ / صَالِحُونَ / صَالِحَانِ = On ajoute ة. صَالِحَاتٌ est le pluriel.
+f الأَرْضُ كَبِيرَ___ = La terre est grande. = ةٌ / ةً / ةٍ / تْ = أَرْض est féminin, et le khabar est au rafʿ.
+o Le feu est grand. = النَّارُ كَبِيرَةٌ = كَبِيرٌ نَارٌ = نَار est féminin, donc كَبِيرَةٌ.
+o La croyante est vertueuse. = المُؤْمِنَةُ صَالِحَةٌ = صَالِحٌ المُؤْمِنُ = Le khabar suit le genre du mubtadaʾ.
+t Touche l'adjectif au féminin = q 101:11 = 2 = حَامِيَةٌ s'accorde avec نَارٌ.
+? Lequel de ces noms est masculin ? = بَيْتٌ / شَمْسٌ / نَفْسٌ / يَدٌ = بَيْت est masculin ; les trois autres sont féminins sans ة.
+@ nombre = Un, deux, plusieurs = المُفْرَد وَالمُثَنَّى وَالجَمْع = Former le duel et les pluriels
+# Le duel : exactement deux
+On ajoute انِ au cas sujet, et يْنِ aux deux autres cas.
+> مُؤْمِنَانِ / مُؤْمِنَيْنِ = deux croyants
+# Les pluriels sains
+Le mot reste intact et reçoit une terminaison.
+| | Sujet (rafʿ) | Autres cas
+| Masculin | مُؤْمِنُونَ | مُؤْمِنِينَ
+| Féminin | مُؤْمِنَاتٌ | مُؤْمِنَاتٍ
+# Le pluriel brisé
+Le mot se casse et change de moule. C'est le plus courant : on apprend le pluriel avec le singulier.
+| كِتَابٌ | كُتُبٌ | livres
+| قَلْبٌ | قُلُوبٌ | cœurs
+| نَبِيٌّ | أَنْبِيَاءُ | prophètes
+# La règle surprenante
+Le pluriel d'une chose qui ne raisonne pas s'accorde comme un féminin singulier.
+> الكُتُبُ كَبِيرَةٌ = Les livres sont grands.
+v قُلُوبٌ = cœurs = قلب
+v كُتُبٌ = livres = كتب
+v نَبِيٌّ = prophète = نبأ
+v رَسُولٌ = messager = رسل
+v عَالَمٌ = monde = علم
+v أَجْرٌ = récompense = أجر
+v عَمَلٌ = action, œuvre = عمل
+v عَبْدٌ = serviteur = عبد
+? Que veut dire مُؤْمِنَانِ ? = deux croyants / des croyants / un croyant / des croyantes = انِ marque le duel.
+? Le pluriel de مُؤْمِنٌ au cas sujet est… = مُؤْمِنُونَ / مُؤْمِنِينَ / مُؤْمِنَاتٌ / مُؤْمِنَيْنِ = ونَ au rafʿ, ينَ aux autres cas.
+? كُتُبٌ est un pluriel… = brisé / sain masculin / sain féminin / duel = Les lettres restent (ك ت ب) mais le moule change.
+f الكُتُبُ كَبِيرَ___ = Les livres sont grands. = ةٌ / ونَ / اتٌ / انِ = Pluriel de choses : accord au féminin singulier.
+o Les croyants sont vertueux. = المُؤْمِنُونَ صَالِحُونَ = المُؤْمِنِينَ صَالِحٌ = Mubtadaʾ et khabar au rafʿ, donc ونَ des deux côtés.
+t Touche le mot qui finit par ينَ, comme un pluriel sain = q 1:2 = 4 = ٱلْعَٰلَمِينَ : terminaison ينَ, au jarr.
+t Touche le pluriel sain au cas sujet = q 107:5 = 5 = سَاهُونَ finit par ونَ.
+? Les deux mots قَلْبٌ et قُلُوبٌ sont… = singulier et pluriel / masculin et féminin / défini et indéfini / singulier et duel = Un cœur, des cœurs.
+@ adjectif = Nom + adjectif = النَّعْت = Distinguer « le grand livre » de « le livre est grand »
+# L'adjectif suit le nom, en tout
+L'adjectif vient après le nom et copie quatre choses : le genre, le nombre, le cas et l'article.
+> كِتَابٌ عَظِيمٌ = un livre immense
+> الكِتَابُ العَظِيمُ = le livre immense
+# Le détail qui change tout
+Si l'adjectif a ال, c'est un groupe (« le livre immense »). S'il ne l'a pas, c'est une phrase (« le livre est immense »).
+| الكِتَابُ العَظِيمُ | le livre immense
+| الكِتَابُ عَظِيمٌ | le livre est immense
+>q 1:6:2-3 = le chemin droit : les deux mots ont ٱل et une fatḥa
+v صِرَاطٌ = chemin = صرط
+v مُسْتَقِيمٌ = droit = قوم
+v كَرِيمٌ = noble, généreux = كرم
+v عَذَابٌ = châtiment = عذب
+v شَدِيدٌ = dur, intense = شدد
+v قَرِيبٌ = proche = قرب
+v مُبِينٌ = clair, évident = بين
+v كَثِيرٌ = nombreux = كثر
+? Que veut dire البَيْتُ الكَبِيرُ ? = la grande maison / la maison est grande / une grande maison / les grandes maisons = L'adjectif a ال : c'est un groupe, pas une phrase.
+? Que veut dire البَيْتُ كَبِيرٌ ? = la maison est grande / la grande maison / une grande maison / les maisons sont grandes = Sans ال, كَبِيرٌ est le khabar.
+f الصِّرَاطَ المُسْتَقِي___ = le chemin droit (complément) = مَ / مُ / مِ / مًا = L'adjectif copie la fatḥa du nom ; pas de tanwîn avec ال.
+o un châtiment intense = عَذَابٌ شَدِيدٌ = العَذَابُ الشَّدِيدُ = Les deux sont indéfinis.
+o le messager noble = الرَّسُولُ الكَرِيمُ = رَسُولٌ كَرِيمٌ = Les deux portent ال.
+o Le messager est noble. = الرَّسُولُ كَرِيمٌ = الكَرِيمُ رَسُولٌ = Phrase : le second n'a pas ال.
+t Touche l'adjectif = q 1:6 = 3 = ٱلْمُسْتَقِيمَ qualifie ٱلصِّرَٰطَ et copie son cas.
+? Comment dit-on « une âme vertueuse » ? = نَفْسٌ صَالِحَةٌ / نَفْسٌ صَالِحٌ / النَّفْسُ صَالِحَةٌ / نَفْسٌ الصَّالِحَةُ = نَفْس est féminin, et les deux mots sont indéfinis.
+@@ u3 = Les petits mots = الضَّمَائِر وَالحُرُوف = Pronoms, annexion, prépositions
+@ pronoms = Je, tu, il : les pronoms isolés = الضَّمَائِر المُنْفَصِلَة = Reconnaître les 12 pronoms
+# Les pronoms
+| أَنَا | je | نَحْنُ | nous
+| أَنْتَ | tu (m.) | أَنْتُمْ | vous (m.)
+| أَنْتِ | tu (f.) | أَنْتُنَّ | vous (f.)
+| هُوَ | il | هُمْ | ils
+| هِيَ | elle | هُنَّ | elles
+| أَنْتُمَا | vous deux | هُمَا | eux deux
+# Dans la phrase nominale
+Le pronom est un mubtadaʾ tout prêt : il est toujours défini et ne change jamais de forme.
+> هُوَ رَسُولٌ = Il est un messager.
+>q 112:1:2-4 = Il est Allah, Unique.
+# Pour séparer ou insister
+Entre deux noms définis, le pronom évite de lire un groupe nom-adjectif.
+>q 108:3 = C'est certes celui qui te hait, lui, qui est coupé.
+v هُوَ = il, lui
+v هُمْ = ils, eux
+v أَنْتَ = toi (m.)
+v نَحْنُ = nous
+v أَحَدٌ = un, unique = أحد
+v مَلَكٌ = ange = ملك
+v قَوْمٌ = peuple = قوم
+v إِلَهٌ = divinité = أله
+? Que veut dire نَحْنُ ? = nous / vous / ils / je = نَحْنُ عِبَادٌ : nous sommes des serviteurs.
+? « Elles » se dit… = هُنَّ / هُمْ / هِيَ / هُمَا = Le نَّ marque le féminin pluriel : هُنَّ, أَنْتُنَّ.
+? Que veut dire أَنْتُمْ ? = vous (masculin pluriel) / tu / nous / ils = أَنْتَ tu, أَنْتُمْ vous.
+o Nous sommes croyants. = نَحْنُ مُؤْمِنُونَ = هُمْ مُؤْمِنٌ = Pluriel avec نَحْنُ, au rafʿ.
+o Elle est croyante. = هِيَ مُؤْمِنَةٌ = هُوَ مُؤْمِنٌ = Tout s'accorde au féminin.
+f ___ رَسُولٌ = Il est un messager. = هُوَ / هِيَ / هُمْ / أَنْتَ = رَسُول est masculin singulier, et la phrase parle de « il ».
+t Touche le pronom isolé = q 97:5 = 2 = هِىَ, « elle » : la nuit, féminine.
+t Touche le pronom isolé = q 109:4 = 2 = أَنَا۠, « moi ».
+@ suffixes = Mon, ton, son : les pronoms collés = الضَّمَائِر المُتَّصِلَة = Lire les suffixes sur les noms, verbes et prépositions
+# Un suffixe, trois usages
+Collé à un nom, il dit le possesseur. Collé à un verbe, il dit le complément. Collé à une préposition, il suit son sens.
+| Suffixe | Sur un nom : كِتَاب | Sur لِ
+| ـِي | كِتَابِي mon livre | لِي à moi
+| ـكَ | كِتَابُكَ ton livre | لَكَ à toi
+| ـهُ | كِتَابُهُ son livre (à lui) | لَهُ à lui
+| ـهَا | كِتَابُهَا son livre (à elle) | لَهَا à elle
+| ـنَا | كِتَابُنَا notre livre | لَنَا à nous
+| ـكُمْ | كِتَابُكُمْ votre livre | لَكُمْ à vous
+| ـهُمْ | كِتَابُهُمْ leur livre | لَهُمْ à eux
+# Un nom avec suffixe est défini
+« Ton Seigneur » est déjà précis. Le nom n'a donc ni ال ni tanwîn, mais il garde sa voyelle de cas.
+>q 108:2:1-2 = Prie pour ton Seigneur : رَبِّكَ est au jarr après لِ
+>q 109:6 = À vous votre religion, et à moi ma religion.
+# هُ ou هِ ?
+Après une kasra ou un ي, هُ devient هِ : بِهِ, عَلَيْهِ, فِيهِمْ. Le sens ne change pas.
+v دِينٌ = religion ; rétribution = دين
+v ذِكْرٌ = rappel, évocation = ذكر
+v وَجْهٌ = visage = وجه
+v أَبٌ = père = أبو
+v أُمٌّ = mère = أمم
+v أَهْلٌ = famille, gens de = أهل
+v مَالٌ = bien, fortune = مول
+v وَلَدٌ = enfant = ولد
+? Que veut dire رَبُّكَ ? = ton Seigneur / son Seigneur / mon Seigneur / notre Seigneur = ـكَ = ton, ta (à un homme).
+? Que veut dire قُلُوبُهُمْ ? = leurs cœurs / vos cœurs / nos cœurs / ses cœurs = ـهُمْ = leur, leurs.
+? « Notre Seigneur » se dit… = رَبُّنَا / رَبُّهُمْ / رَبِّي / رَبُّكُمْ = ـنَا = notre. L'invocation رَبَّنَا en vient.
+f كِتَابُ___ = votre livre = كُمْ / هُمْ / نَا / كَ = ـكُمْ : votre, pour un groupe.
+o Mon Seigneur est miséricordieux. = رَبِّي رَحِيمٌ = رَبُّكَ الرَّحِيمُ = رَبِّي est défini par le suffixe : c'est le mubtadaʾ.
+o À eux une récompense. = لَهُمْ أَجْرٌ = لَكُمْ الأَجْرُ = Le khabar لَهُمْ passe devant car le mubtadaʾ est indéfini.
+t Touche le mot qui signifie « votre religion » = q 109:6 = 2 = دِينُكُمْ = دِين + كُمْ.
+t Touche le nom qui porte un suffixe = q 93:3 = 3 = رَبُّكَ. Dans وَدَّعَكَ, le كَ est collé à un verbe.
+? Pourquoi dit-on عَلَيْهِمْ et pas عَلَيْهُمْ ? = à cause du ي avant / parce que c'est un pluriel / parce que c'est féminin / c'est une exception = Après une kasra ou un ي, هُ devient هِ.
+@ idafa = L'annexion : « le livre de… » = الإِضَافَة = Enchaîner deux noms sans mot pour « de »
+# Coller deux noms
+Pour dire « le X de Y », on met les deux noms côte à côte. Le premier s'appelle **muḍâf**, le second **muḍâf ilayh**.
+> كِتَابُ اللَّهِ = le livre d'Allah
+> بَيْتُ الرَّسُولِ = la maison du messager
+# Trois règles à tenir
+1. Le premier nom n'a jamais ال ni tanwîn.
+2. Le second est toujours au jarr (kasra).
+3. Le premier prend le cas que la phrase demande.
+| كِتَابُ اللَّهِ حَقٌّ | sujet : ḍamma
+| قَرَأْتُ كِتَابَ اللَّهِ | complément : fatḥa
+| فِي كِتَابِ اللَّهِ | après فِي : kasra
+# Duel et pluriel sain perdent leur ن
+مُسْلِمُونَ + مَكَّة devient مُسْلِمُو مَكَّةَ. Dans le Coran, يَدَآ أَبِى لَهَبٍ : les deux mains d'Abû Lahab.
+>q 1:4 = Maître du Jour de la Rétribution : une chaîne de trois noms
+v نَصْرٌ = secours, victoire = نصر
+v فَتْحٌ = ouverture, victoire = فتح
+v لَيْلَةٌ = nuit = ليل
+v صَدْرٌ = poitrine = صدر
+v حُبٌّ = amour = حبب
+v فَضْلٌ = faveur, grâce = فضل
+v أَمْرٌ = ordre, affaire = أمر
+v مَلِكٌ = roi, souverain = ملك
+? Que veut dire رَسُولُ اللَّهِ ? = le messager d'Allah / un messager est Allah / Allah est un messager / le messager et Allah = Muḍâf + muḍâf ilayh : « le messager d'Allah ».
+? Laquelle est une annexion correcte ? = كِتَابُ الرَّسُولِ / الكِتَابُ الرَّسُولِ / كِتَابٌ الرَّسُولِ / كِتَابُ الرَّسُولُ = Ni ال ni tanwîn sur le premier, kasra sur le second.
+? À quel cas est toujours le muḍâf ilayh ? = au jarr / au rafʿ / au naṣb / ça dépend du verbe = Le second nom est toujours au jarr.
+f نَصْرُ اللَّ___ = le secours d'Allah = هِ / هُ / هَ / هٌ = Le muḍâf ilayh prend la kasra.
+o la nuit du Destin = لَيْلَةُ القَدْرِ = اللَّيْلَةُ القَدْرُ = Pas de ال sur le premier nom, kasra sur le second.
+o La porte du Paradis est grande. = بَابُ الجَنَّةِ كَبِيرٌ = البَابُ الجَنَّةُ = L'annexion entière est le mubtadaʾ ; كَبِيرٌ s'accorde avec بَابُ.
+t Touche le muḍâf (premier nom de l'annexion) = q 110:1 = 3 = نَصْرُ ٱللَّهِ : le secours d'Allah.
+t Touche le muḍâf ilayh = q 105:1 = 7 = أَصْحَٰبِ ٱلْفِيلِ : les gens de l'éléphant.
+@ prepositions = Dans, sur, de, vers = حُرُوف الجَرّ = Lire les prépositions et le jarr
+# Les prépositions courantes
+| فِي | dans | مِنْ | de, depuis
+| عَلَى | sur | إِلَى | vers
+| عَنْ | de, au sujet de | بِ | avec, par
+| لِ | pour, à | كَ | comme
+# Elles imposent le jarr
+Le nom qui suit une préposition prend une kasra. بِ, لِ et كَ se collent au mot.
+> فِي البَيْتِ = dans la maison
+> مِنَ السَّمَاءِ = du ciel
+>q 101:4:3-5 = Les gens (seront) comme des papillons éparpillés.
+# لِ mange l'alif
+لِ + ال s'écrit لِل, sans alif : لِلنَّاسِ, « pour les gens ». Avec Allah : لِلَّهِ.
+v فِي = dans
+v مِنْ = de, depuis
+v عَلَى = sur
+v إِلَى = vers
+v عَنْ = au sujet de, loin de
+v بَعْدَ = après = بعد
+v قَبْلَ = avant = قبل
+v عِنْدَ = auprès de = عند
+? Que veut dire فِي السَّمَاءِ ? = dans le ciel / sur le ciel / vers le ciel / du ciel = فِي = dans.
+? Que veut dire إِلَى رَبِّكَ ? = vers ton Seigneur / de ton Seigneur / avec ton Seigneur / sur ton Seigneur = إِلَى indique la direction.
+f مِنَ الأَرْ___ = de la terre = ضِ / ضُ / ضَ / ضٌ = Après مِنْ, le nom est au jarr.
+? Comment s'écrit لِ + النَّاسِ ? = لِلنَّاسِ / لِالنَّاسِ / لِنَّاسِ / لِلْنَاسِ = L'alif de l'article disparaît après لِ.
+o Le livre est dans la maison. = الكِتَابُ فِي البَيْتِ = البَيْتُ عَلَى = فِي met البَيْتِ au jarr. Le groupe entier est le khabar.
+o À Allah les cieux et la terre. = لِلَّهِ السَّمَاوَاتُ وَالأَرْضُ = فِي السَّمَاوَاتِ = لِلَّهِ est le khabar placé devant : il insiste.
+t Touche la préposition écrite seule = q 95:4 = 4 = فِىٓ, suivie de أَحْسَنِ au jarr.
+t Touche le mot où « comme » est collé au nom = q 101:5 = 3 = كَٱلْعِهْنِ = كَ + ٱلْعِهْنِ.
+? Quel mot est au jarr dans مِن شَرِّ مَا خَلَقَ ? = شَرِّ / مِن / مَا / خَلَقَ = La préposition مِن met شَرّ au jarr.
+@ demonstratifs = Ceci, cela, ceux-là = أَسْمَاء الإِشَارَة = Montrer du doigt en arabe
+# Près et loin
+| | Près | Loin
+| Masculin | هَذَا | ذَلِكَ
+| Féminin | هَذِهِ | تِلْكَ
+| Pluriel | هَؤُلَاءِ | أُولَئِكَ
+# Groupe ou phrase ?
+Même logique qu'avec l'adjectif : tout dépend de ال.
+> هَذَا البَيْتُ = cette maison
+> هَذَا بَيْتٌ = ceci est une maison
+>q 106:3:2-4 = le Seigneur de cette Maison
+# « Loin » peut vouloir dire « élevé »
+ذَلِكَ الكِتَابُ, « ce Livre-là », ouvre la sourate al-Baqara. Des exégètes expliquent ce « loin » par la hauteur de son rang.
+>q 2:2:1-5 = Ce Livre-là, nul doute à son sujet.
+v هَذَا = ceci, ce (m.)
+v هَذِهِ = celle-ci, cette
+v ذَلِكَ = cela, ce … là
+v تِلْكَ = celle-là
+v أُولَئِكَ = ceux-là
+v بَلَدٌ = cité, pays = بلد
+v رَيْبٌ = doute = ريب
+v هُدًى = guidée = هدي
+? Que veut dire هَذَا كِتَابٌ ? = ceci est un livre / ce livre / ce livre-là / le livre est ici = Le nom n'a pas ال : c'est une phrase.
+? Que veut dire هَذَا الكِتَابُ ? = ce livre / ceci est un livre / un livre / ces livres = Le nom a ال : c'est un groupe.
+f ___ الجَنَّةُ = ce jardin-là, ce Paradis-là = تِلْكَ / ذَلِكَ / هَذَا / أُولَئِكَ = جَنَّة est féminin : تِلْكَ.
+? أُولَئِكَ s'emploie pour… = un groupe éloigné / un objet proche / une femme proche / deux personnes = Ceux-là, au masculin comme au féminin.
+o Ceci est un chemin droit. = هَذَا صِرَاطٌ مُسْتَقِيمٌ = هَذِهِ الصِّرَاطُ = صِرَاط est masculin ici, et indéfini : c'est une phrase.
+o Cette nuit est meilleure. = هَذِهِ اللَّيْلَةُ خَيْرٌ = هَذَا لَيْلَةٌ = لَيْلَة est féminin et porte ال : هَذِهِ اللَّيْلَةُ, « cette nuit ».
+t Touche le démonstratif = q 95:3 = 1 = وَهَٰذَا = وَ + هَٰذَا.
+t Touche le démonstratif = q 100:7 = 3 = ذَٰلِكَ, « cela ».
+@ relatifs = Celui qui, ceux qui, ce que = الأَسْمَاء المَوْصُولَة = Relier deux phrases
+# Les relatifs
+| الَّذِي | celui qui | الَّذِينَ | ceux qui
+| الَّتِي | celle qui | اللَّاتِي | celles qui
+| مَنْ | quiconque, celui qui | مَا | ce qui, ce que
+# Il faut un antécédent défini
+الَّذِي relie un nom **défini**. Avec un nom indéfini, on ne met rien.
+> الرَّجُلُ الَّذِي آمَنَ = l'homme qui a cru
+> رَجُلٌ آمَنَ = un homme qui a cru
+# مَا a plusieurs vies
+مَا peut relier (« ce que »), interroger (« quoi ? ») ou nier (« ne pas »). La phrase décide.
+>q 113:2 = contre le mal de **ce qu'**Il a créé
+>q 101:2 = **Qu'est-ce que** le Fracas ?
+>q 93:3:1-3 = Ton Seigneur **ne** t'a **pas** abandonné.
+v الَّذِي = celui qui
+v الَّذِينَ = ceux qui
+v الَّتِي = celle qui
+v مَنْ = qui, quiconque
+v مَا = ce que ; quoi ; ne pas
+v كُلٌّ = tout, chaque = كلل
+v شَيْءٌ = chose = شيأ
+v رَجُلٌ = homme = رجل
+? Que veut dire الَّذِينَ آمَنُوا ? = ceux qui ont cru / celui qui a cru / celle qui a cru / ils croiront = الَّذِينَ est le pluriel masculin.
+? Dans مَا ٱلْقَارِعَةُ, que veut dire مَا ? = qu'est-ce que / ce que / ne … pas / celui qui = C'est une question : « Qu'est-ce que le Fracas ? »
+? Dans مَا وَدَّعَكَ رَبُّكَ, que veut dire مَا ? = ne … pas / ce que / qu'est-ce que / quiconque = مَا + verbe au passé = négation.
+f الجَنَّةُ ___ فِي السَّمَاءِ = le jardin qui est dans le ciel = الَّتِي / الَّذِي / الَّذِينَ / مَنْ = جَنَّة est féminin singulier.
+o l'homme qui est dans la maison = الرَّجُلُ الَّذِي فِي البَيْتِ = الَّتِي رَجُلٌ = Antécédent défini masculin : الَّذِي.
+t Touche le pronom relatif = q 114:5 = 1 = ٱلَّذِى, « qui ».
+t Touche le mot qui veut dire « ce que » = q 113:2 = 3 = مَا خَلَقَ : ce qu'Il a créé.
+t Touche le relatif pluriel = q 1:7 = 2 = ٱلَّذِينَ, « ceux que ».

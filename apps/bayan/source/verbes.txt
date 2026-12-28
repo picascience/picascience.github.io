@@ -1,0 +1,59 @@
+كَتَبَ|u|écrire|كتب|1
+فَعَلَ|a|faire|فعل|1
+خَلَقَ|u|créer|خلق|1
+جَعَلَ|a|mettre, rendre|جعل|1
+دَخَلَ|u|entrer|دخل|1
+خَرَجَ|u|sortir|خرج|1
+عَبَدَ|u|adorer|عبد|1
+كَفَرَ|u|mécroire|كفر|1
+نَصَرَ|u|secourir|نصر|1
+ذَكَرَ|u|évoquer|ذكر|1
+شَكَرَ|u|remercier|شكر|1
+سَجَدَ|u|se prosterner|سجد|1
+رَزَقَ|u|pourvoir|رزق|1
+قَتَلَ|u|tuer|قتل|1
+نَظَرَ|u|regarder|نظر|1
+عَلِمَ|a|savoir|علم|1
+عَمِلَ|a|œuvrer|عمل|1
+سَمِعَ|a|entendre|سمع|1
+شَهِدَ|a|témoigner|شهد|1
+رَحِمَ|a|faire miséricorde|رحم|1
+صَبَرَ|i|patienter|صبر|1
+غَفَرَ|i|pardonner|غفر|1
+ضَرَبَ|i|frapper|ضرب|1
+ظَلَمَ|i|être injuste|ظلم|1
+كَذَبَ|i|mentir|كذب|1
+رَجَعَ|i|revenir|رجع|1
+قَالَ|u|dire|قول|1
+كَانَ|u|être|كون|1
+تَابَ|u|se repentir|توب|1
+قَامَ|u|se lever|قوم|1
+بَاعَ|i|vendre|بيع|1
+زَادَ|i|augmenter|زيد|1
+خَافَ|a|craindre|خوف|1
+هَدَى|i|guider|هدي|1
+رَمَى|i|jeter|رمي|1
+دَعَا|u|invoquer|دعو|1
+خَشِيَ|a|craindre avec respect|خشي|1
+نَسِيَ|a|oublier|نسي|1
+وَعَدَ|i|promettre|وعد|1
+وَجَدَ|i|trouver|وجد|1
+عَلَّمَ|i|enseigner|علم|2
+كَذَّبَ|i|traiter de mensonge|كذب|2
+سَبَّحَ|i|glorifier|سبح|2
+جَاهَدَ|i|lutter, s'efforcer|جهد|3
+قَاتَلَ|i|combattre|قتل|3
+أَرْسَلَ|i|envoyer|رسل|4
+أَنْزَلَ|i|faire descendre|نزل|4
+أَخْرَجَ|i|faire sortir|خرج|4
+أَسْلَمَ|i|se soumettre (à Allah)|سلم|4
+أَرَادَ|i|vouloir|رود|4
+تَعَلَّمَ|a|apprendre|علم|5
+تَوَكَّلَ|a|s'en remettre à|وكل|5
+تَذَكَّرَ|a|se rappeler|ذكر|5
+تَعَاوَنَ|a|s'entraider|عون|6
+اِنْقَلَبَ|i|se retourner|قلب|7
+اِتَّبَعَ|i|suivre|تبع|8
+اِجْتَهَدَ|i|faire un effort|جهد|8
+اِسْتَغْفَرَ|i|demander pardon|غفر|10
+اِسْتَكْبَرَ|i|s'enorgueillir|كبر|10

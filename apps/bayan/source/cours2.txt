@@ -1,0 +1,240 @@
+@@ u4 = Le verbe = الفِعْل = Passé, présent, ordre, négation
+@ passe = Le passé = الفِعْل المَاضِي = Conjuguer un verbe simple au passé
+# Le verbe de base : il a fait
+Le dictionnaire arabe range les verbes à « il, au passé » : كَتَبَ, « il a écrit ». On lit trois lettres de racine, et la terminaison dit qui agit.
+| كَتَبَ | il a écrit | كَتَبُوا | ils ont écrit
+| كَتَبَتْ | elle a écrit | كَتَبْنَ | elles ont écrit
+| كَتَبْتَ | tu as écrit (m.) | كَتَبْتُمْ | vous avez écrit (m.)
+| كَتَبْتِ | tu as écrit (f.) | كَتَبْتُنَّ | vous avez écrit (f.)
+| كَتَبْتُ | j'ai écrit | كَتَبْنَا | nous avons écrit
+# Regarde la fin du mot
+Tout est dans la terminaison : تَ tu, تُ je, نَا nous, وا ils, تْ elle. L'alif de وا ne se prononce pas.
+>q 95:4:1-3 = Nous avons certes créé l'être humain : خَلَقْنَا
+>q 1:7:2-4 = ceux que Tu as comblés : أَنْعَمْتَ
+v خَلَقَ = créer = خلق
+v كَتَبَ = écrire = كتب
+v فَعَلَ = faire = فعل
+v جَعَلَ = mettre, rendre = جعل
+v دَخَلَ = entrer = دخل
+v خَرَجَ = sortir = خرج
+v عَمِلَ = agir, œuvrer = عمل
+v كَفَرَ = mécroire = كفر
+? Que veut dire كَتَبْتُ ? = j'ai écrit / tu as écrit / elle a écrit / nous avons écrit = تُ = je. تَ = tu (masculin).
+? Que veut dire دَخَلُوا ? = ils sont entrés / nous sommes entrés / vous êtes entrés / il est entré = وا = ils. L'alif est muet.
+? « Nous avons créé » se dit… = خَلَقْنَا / خَلَقْنَ / خَلَقُوا / خَلَقْتُمْ = نَا avec alif = nous. خَلَقْنَ veut dire « elles ont créé ».
+f خَرَجَ___ = elle est sortie = تْ / تُ / تَ / نَا = تْ avec sukûn = elle.
+f عَمِلْ___ = vous avez œuvré = تُمْ / تَ / نَا / وا = تُمْ = vous, comme dans أَنْتُمْ.
+o Je suis entré dans la maison. = دَخَلْتُ فِي البَيْتِ = دَخَلَ البَيْتُ = تُ = je ; فِي met البَيْتِ au jarr.
+t Touche le verbe au passé = q 95:4 = 2 = خَلَقْنَا : خلق + نَا, nous avons créé.
+t Touche le verbe au passé = q 113:2 = 4 = خَلَقَ : il a créé.
+@ verbale = La phrase verbale = الجُمْلَة الفِعْلِيَّة = Trouver qui fait quoi
+# Verbe, sujet, complément
+L'ordre naturel est : verbe, puis **fâʿil** (celui qui agit, au rafʿ), puis **mafʿûl bih** (ce qui subit, au naṣb).
+| خَلَقَ | اللَّهُ | السَّمَاوَاتِ
+| verbe | qui agit (ḍamma) | ce qui est créé
+> خَلَقَ اللَّهُ الأَرْضَ = Allah a créé la terre.
+# C'est la voyelle qui décide, pas l'ordre
+Si l'ordre change, la ḍamma reste sur celui qui agit. C'est pour cela que l'arabe peut avancer un mot pour insister.
+>q 105:1:3-5 = comment ton Seigneur a agi : رَبُّكَ au rafʿ
+# Le verbe devant reste au singulier
+Devant un sujet pluriel, le verbe reste au singulier et ne suit que le genre.
+> دَخَلَ المُؤْمِنُونَ = Les croyants sont entrés.
+> المُؤْمِنُونَ دَخَلُوا = Les croyants, ils sont entrés.
+v نَصَرَ = secourir = نصر
+v ضَرَبَ = frapper ; donner (un exemple) = ضرب
+v سَمِعَ = entendre = سمع
+v عَلِمَ = savoir = علم
+v ذَكَرَ = évoquer, se rappeler = ذكر
+v رَزَقَ = pourvoir, donner subsistance = رزق
+v إِنْسَانٌ = être humain = أنس
+v مَاءٌ = eau = موه
+? Dans خَلَقَ اللَّهُ الأَرْضَ, qui est le fâʿil ? = اللَّهُ / الأَرْضَ / خَلَقَ / aucun = Il porte la ḍamma : c'est lui qui agit.
+? Quel est le cas du mafʿûl bih ? = le naṣb / le rafʿ / le jarr / aucun = الأَرْضَ : fatḥa.
+? « Les croyants ont entendu » (verbe en premier) : = سَمِعَ المُؤْمِنُونَ / سَمِعُوا المُؤْمِنُونَ / سَمِعَ المُؤْمِنِينَ / سَمِعَتِ المُؤْمِنُونَ = Verbe devant : singulier. Le sujet reste au rafʿ avec ونَ.
+f خَلَقَ اللَّهُ الإِنْسَا___ = Allah a créé l'être humain. = نَ / نُ / نِ / نٌ = L'être humain est ce qui est créé : naṣb.
+f نَصَرَ اللَّ___ الرَّسُولَ = Allah a secouru le messager. = هُ / هَ / هِ / هٌ = Celui qui agit prend la ḍamma.
+o Le messager a entendu les gens. = سَمِعَ الرَّسُولُ النَّاسَ = النَّاسُ الرَّسُولَ = Celui qui entend : ḍamma. Ceux qui sont entendus : fatḥa.
+t Touche celui qui agit (fâʿil) = q 93:3 = 3 = رَبُّكَ, au rafʿ, est le sujet de وَدَّعَ.
+t Touche celui qui agit (fâʿil) = q 99:2 = 2 = ٱلْأَرْضُ : c'est la terre qui fait sortir ses fardeaux.
+t Touche le complément (mafʿûl bih) = q 99:2 = 3 = أَثْقَالَهَا, au naṣb.
+@ present = Le présent = الفِعْل المُضَارِع = Conjuguer l'inachevé
+# Un préfixe devant
+Le présent se reconnaît à sa première lettre : une des quatre lettres de أنيت.
+| يَكْتُبُ | il écrit | يَكْتُبُونَ | ils écrivent
+| تَكْتُبُ | elle écrit | يَكْتُبْنَ | elles écrivent
+| تَكْتُبُ | tu écris (m.) | تَكْتُبُونَ | vous écrivez (m.)
+| تَكْتُبِينَ | tu écris (f.) | تَكْتُبْنَ | vous écrivez (f.)
+| أَكْتُبُ | j'écris | نَكْتُبُ | nous écrivons
+# La voyelle du milieu s'apprend
+Elle peut être u, a ou i, selon le verbe : يَكْتُبُ, يَعْلَمُ, يَضْرِبُ. Le dictionnaire la donne toujours.
+>q 1:5:1-2 = C'est Toi que nous adorons : نَعْبُدُ
+>q 109:2 = Je n'adore pas ce que vous adorez : أَعْبُدُ puis تَعْبُدُونَ
+# Un seul temps, plusieurs sens
+L'inachevé dit le présent, l'habitude et le futur. Le contexte tranche.
+v عَبَدَ = adorer = عبد
+v يَعْلَمُ = il sait = علم
+v يَعْمَلُ = il agit = عمل
+v يَدْخُلُ = il entre = دخل
+v يَنْظُرُ = il regarde = نظر
+v يَقُولُ = il dit = قول
+v يُؤْمِنُ = il croit = أمن
+v يُرِيدُ = il veut = رود
+? Que veut dire نَعْبُدُ ? = nous adorons / ils adorent / j'adore / vous adorez = ن au début = nous.
+? Que veut dire يَعْلَمُونَ ? = ils savent / vous savez / il sait / nous savons = يَ … ونَ = ils.
+? « Vous savez » (masculin pluriel) se dit… = تَعْلَمُونَ / يَعْلَمُونَ / تَعْلَمُ / نَعْلَمُ = تَ … ونَ = vous.
+? تَكْتُبُ peut vouloir dire… = « elle écrit » ou « tu écris » / « elle écrit » seulement / « j'écris » / « ils écrivent » = La même forme sert aux deux ; le contexte décide.
+f ___عْبُدُ = j'adore = أَ / نَ / يَ / تَ = أَ = je.
+o Nous adorons Allah. = نَعْبُدُ اللَّهَ = يَعْبُدُ اللَّهُ = Allah est Celui qui est adoré : complément, naṣb.
+t Touche le verbe qui veut dire « nous adorons » = q 1:5 = 2 = نَعْبُدُ, de عبد.
+t Touche le verbe à « vous » = q 109:2 = 4 = تَعْبُدُونَ : تَ … ونَ.
+t Touche le verbe au présent = q 107:7 = 1 = وَيَمْنَعُونَ : ils refusent.
+@ negation = Nier et parler du futur = النَّفْي وَالمُسْتَقْبَل = Dire « ne pas », « n'a pas », « ne … jamais »
+# Le futur : سَ et سَوْفَ
+On les place devant le présent. Le verbe ne change pas.
+>q 111:3:1-2 = Il brûlera dans un feu.
+>q 102:3 = Non ! Vous saurez bientôt !
+# Quatre négations, quatre temps
+| لَا يَكْتُبُ | il n'écrit pas | présent, ḍamma
+| مَا كَتَبَ | il n'a pas écrit | passé
+| لَمْ يَكْتُبْ | il n'a pas écrit | sukûn (jazm)
+| لَنْ يَكْتُبَ | il n'écrira pas | fatḥa (naṣb)
+# لَمْ et لَنْ changent la fin du verbe
+Au pluriel, le ن final tombe et un alif muet le remplace : يَكْتُبُونَ devient لَمْ يَكْتُبُوا.
+>q 112:3 = Il n'a pas engendré et n'a pas été engendré.
+v لَا = ne … pas ; non
+v لَمْ = ne … pas (au passé)
+v لَنْ = ne … pas (au futur)
+v سَوْفَ = bientôt (futur)
+v كَلَّا = non ! certainement pas
+v أَبَدًا = jamais ; à jamais = أبد
+v ظَلَمَ = être injuste envers = ظلم
+v كَذَبَ = mentir = كذب
+? Que veut dire لَمْ يَعْلَمْ ? = il n'a pas su / il ne saura pas / il ne sait pas / qu'il sache = لَمْ + présent au jazm = passé nié.
+? Que veut dire لَنْ يَدْخُلَ ? = il n'entrera pas / il n'est pas entré / il n'entre pas / il entrera = لَنْ nie le futur, avec une fatḥa.
+? Comment dire « il écrira » ? = سَيَكْتُبُ / لَنْ يَكْتُبَ / كَتَبَ / لَمْ يَكْتُبْ = سَ se colle au présent.
+f لَمْ يَدْخُ___ = il n'est pas entré = لْ / لُ / لَ / لٌ = لَمْ demande le jazm : sukûn.
+f لَنْ يَكْتُبُ___ = ils n'écriront pas = وا / ونَ / ينَ / نَ = Le ن de يَكْتُبُونَ tombe après لَنْ.
+o Il n'a pas menti. = لَمْ يَكْذِبْ = لَنْ يَكْذِبَ = لَمْ + sukûn pour le passé.
+t Touche le mot qui nie le passé = q 112:3 = 1 = لَمْ, suivi de يَلِدْ au jazm.
+t Touche le verbe au futur = q 111:3 = 1 = سَيَصْلَىٰ : سَ + يَصْلَىٰ.
+@ ordre = L'ordre et l'interdiction = الأَمْر وَالنَّهْي = Comprendre « fais » et « ne fais pas »
+# Fabriquer un ordre
+1. On part du présent à « tu » : تَكْتُبُ.
+2. On enlève le تَ et la voyelle finale : كْتُبْ.
+3. Deux consonnes se suivent ? On ajoute un alif : اُكْتُبْ si la voyelle du milieu est u, sinon اِ : اِعْلَمْ.
+| اُكْتُبْ | écris (m.) | اُكْتُبُوا | écrivez
+| اُكْتُبِي | écris (f.) | اُكْتُبْنَ | écrivez (f.)
+# L'interdiction
+لَا + présent au jazm = « ne fais pas ».
+> لَا تَكْذِبْ = ne mens pas
+>q 93:9 = Quant à l'orphelin, ne l'opprime donc pas.
+# Vers Allah, c'est une invocation
+La même forme, adressée à Allah, devient un duʿâʾ : « guide-nous ».
+>q 1:6:1-2 = Guide-nous sur le chemin
+# قُلْ, l'ordre le plus célèbre
+De قَالَ, « dire » : la voyelle longue tombe et il reste قُلْ.
+v قُلْ = dis ! = قول
+v سَأَلَ = demander = سأل
+v غَفَرَ = pardonner = غفر
+v شَكَرَ = remercier = شكر
+v صَبَرَ = patienter = صبر
+v سَجَدَ = se prosterner = سجد
+v حَمْدٌ = louange = حمد
+v فَلَقٌ = aube naissante = فلق
+? Que veut dire اُسْجُدُوا ? = prosternez-vous / ils se sont prosternés / ils se prosternent / prosterne-toi = Ordre au pluriel.
+? L'ordre de يَعْلَمُ à « tu » est… = اِعْلَمْ / اُعْلُمْ / تَعْلَمُ / عَلِمَ = Voyelle du milieu a : l'alif prend une kasra.
+? Que veut dire لَا تَسْأَلْ ? = ne demande pas / tu ne demandes pas / il n'a pas demandé / demande = Le sukûn montre l'interdiction. « Tu ne demandes pas » se dirait لَا تَسْأَلُ.
+f ___ هُوَ ٱللَّهُ أَحَدٌ = Dis : « Il est Allah, Unique. » = قُلْ / قَالَ / يَقُولُ / قُولُوا = Ordre à une seule personne.
+o Ne sois pas injuste envers les gens. = لَا تَظْلِمِ النَّاسَ = لَمْ النَّاسُ = Interdiction au jazm ; la kasra aide seulement à lier avec le ال qui suit.
+o Remercie ton Seigneur. = اُشْكُرْ رَبَّكَ = شَكَرَ رَبُّكَ = Complément au naṣb : رَبَّكَ.
+t Touche l'ordre = q 112:1 = 1 = قُلْ, de قَالَ.
+t Touche le verbe interdit = q 93:10 = 4 = تَنْهَرْ au jazm après لَا.
+t Touche l'ordre = q 94:8 = 3 = فَٱرْغَب : فَ + ٱرْغَبْ.
+@@ u5 = La forge des mots = الجِذْر وَالوَزْن = Une racine, des moules, des dizaines de mots
+@ racines = Trois lettres, une idée = الجِذْر = Trouver la racine d'un mot
+# Le secret de l'arabe
+Presque chaque mot vient d'une **racine** de trois consonnes qui porte une idée. On la coule dans un **moule** (wazn), et le moule donne le type de mot.
+| كَتَبَ | il a écrit | كِتَابٌ | livre
+| كَاتِبٌ | celui qui écrit | مَكْتُوبٌ | écrit
+| مَكْتَبَةٌ | bibliothèque | كُتُبٌ | livres
+# Les moules se notent avec ف ع ل
+Le verbe « faire » sert de modèle : ف est la 1ʳᵉ lettre de la racine, ع la 2ᵉ, ل la 3ᵉ. كَاتِبٌ est donc sur le moule فَاعِلٌ.
+# Trouver la racine
+1. Enlève ال, les prépositions et les suffixes.
+2. Enlève les lettres ajoutées. Elles sont toujours parmi سألتمونيها.
+3. Il doit rester trois consonnes.
+>q 107:4:2 = لِلْمُصَلِّينَ : enlève لِل, مُ et ينَ ; la racine est ص ل و
+v كَاتِبٌ = celui qui écrit = كتب
+v عِلْمٌ = science, savoir = علم
+v عَلِيمٌ = Très-Savant = علم
+v حَكِيمٌ = sage = حكم
+v حُكْمٌ = jugement = حكم
+v مَغْفِرَةٌ = pardon = غفر
+v رِزْقٌ = subsistance = رزق
+v عِبَادَةٌ = adoration = عبد
+? Quelle est la racine de مَكْتُوبٌ ? = ك ت ب / م ك ت / ك ت و / م ت ب = Le مَ et le و viennent du moule مَفْعُول.
+? Quelle est la racine de المُسْلِمُونَ ? = س ل م / م س ل / ل م ن / م ل م = On enlève ال, مُ et ونَ.
+? Quelle est la racine de اِسْتَغْفِرْ ? = غ ف ر / س ت غ / س غ ف / ت غ ف = اِسْتَ vient de la forme X.
+? كَاتِبٌ, عَابِدٌ, صَابِرٌ partagent… = le même moule / la même racine / le même sens / le même genre et la même racine = Tous sont sur فَاعِلٌ : « celui qui fait ».
+? عِلْمٌ, عَلِيمٌ, عَالِمٌ partagent… = la même racine / le même moule / le même cas seulement / rien = Trois moules, une racine : ع ل م.
+? Dans un moule, que représente ع ? = la 2ᵉ lettre de la racine / la 1ʳᵉ lettre / la 3ᵉ lettre / une lettre ajoutée = ف, ع, ل = 1ʳᵉ, 2ᵉ, 3ᵉ.
+t Touche le mot de la racine ع ب د = q 1:5 = 2 = نَعْبُدُ : ن + عبد.
+t Touche le mot de la racine ح س د qui est un nom = q 113:5 = 3 = حَاسِدٍ (nom), puis حَسَدَ (verbe).
+@ participes = Celui qui fait, ce qui est fait = اِسْم الفَاعِل وَالمَفْعُول = Lire les participes d'un coup d'œil
+# Deux moules à connaître absolument
+| فَاعِلٌ | celui qui fait | خَالِقٌ | créateur
+| مَفْعُولٌ | ce qui subit l'action | مَخْلُوقٌ | créé, créature
+# Dans les formes dérivées
+Quand le verbe a plus de trois lettres, le participe commence par مُ. Une kasra avant la fin : celui qui fait. Une fatḥa : ce qui est fait.
+> مُرْسِلٌ / مُرْسَلٌ = celui qui envoie / l'envoyé
+# Dans la Fâtiḥa
+>q 1:7:6 = ceux qui ont **subi** la colère : moule مَفْعُول
+>q 1:7:9 = ceux qui s'**égarent** : moule فَاعِل
+v كَافِرٌ = mécréant = كفر
+v ظَالِمٌ = injuste = ظلم
+v شَاكِرٌ = reconnaissant = شكر
+v خَالِقٌ = créateur = خلق
+v صَابِرٌ = patient = صبر
+v مُسْلِمٌ = musulman, soumis = سلم
+v خَاسِرٌ = perdant = خسر
+v فَاسِقٌ = pervers, désobéissant = فسق
+? De ظَلَمَ, « celui qui est injuste » se dit… = ظَالِمٌ / مَظْلُومٌ / ظُلْمٌ / يَظْلِمُ = Moule فَاعِلٌ.
+? مَظْلُومٌ veut dire… = celui qui subit l'injustice / celui qui est injuste / l'injustice / très injuste = Moule مَفْعُولٌ.
+? مَأْكُولٌ (105:5) vient de أَكَلَ « manger ». Il veut dire… = mangé / mangeur / nourriture à manger demain / il mange = Moule مَفْعُولٌ : ce qui a subi l'action.
+? Quel est le participe actif de عَبَدَ ? = عَابِدٌ / مَعْبُودٌ / عِبَادَةٌ / عَبْدٌ = Celui qui adore : فَاعِلٌ.
+f اللَّهُ خَا___قُ السَّمَاوَاتِ = Allah est le Créateur des cieux. = لِ / لُ / لَ / لْ = Moule فَاعِل : kasra sur la 2ᵉ lettre.
+o Les patients sont proches. = الصَّابِرُونَ قَرِيبُونَ = الصَّابِرِينَ مَصْبُورٌ = Pluriel sain au rafʿ des deux côtés.
+t Touche le participe passif (mafʿûl) = q 105:5 = 3 = مَّأْكُولٍۭ : mangé.
+t Touche le participe actif (fâʿil) = q 109:4 = 3 = عَابِدٌ : adorateur.
+t Touche le participe passif = q 101:5 = 4 = ٱلْمَنفُوشِ : cardée.
+@ moules = Le lieu, l'intensité, le superlatif = الأَوْزَان = Reconnaître six moules de plus
+# Le maṣdar : l'action elle-même
+C'est le nom du verbe : « l'écriture », « la patience ». Pour les verbes simples, il s'apprend : صَبْرٌ, عِلْمٌ, دُخُولٌ.
+# Lieu et moment : مَفْعَل, مَفْعِل
+| سَجَدَ se prosterner | مَسْجِدٌ | lieu de prosternation
+| طَلَعَ se lever | مَطْلَعٌ | lever, lieu du lever
+# Intensité : فَعَّال, فَعُول, فَعِيل
+| غَفَّارٌ | qui pardonne sans cesse
+| غَفُورٌ | très pardonneur
+| رَحِيمٌ | très miséricordieux
+# Superlatif : أَفْعَل
+| كَبِيرٌ grand | أَكْبَرُ | plus grand
+| حَسَنٌ beau, bon | أَحْسَنُ | meilleur, plus beau
+Avec مِنْ : « plus … que ». En annexion : « le plus … de ».
+>q 95:4:4-6 = dans la plus belle forme
+v مَسْجِدٌ = mosquée = سجد
+v أَكْبَرُ = plus grand = كبر
+v أَحْسَنُ = meilleur, plus beau = حسن
+v صَبْرٌ = patience, endurance = صبر
+v تَوَّابٌ = qui accueille sans cesse le repentir = توب
+v حَسَنٌ = bon, beau = حسن
+v مَكَانٌ = lieu = كون
+v أَعْلَمُ = plus savant = علم
+? Que veut dire أَكْبَرُ ? = plus grand / grand / agrandir / très petit = Moule أَفْعَل : le superlatif.
+? مَسْجِدٌ est littéralement… = le lieu où l'on se prosterne / celui qui se prosterne / la prosternation / se prosterner beaucoup = Moule مَفْعِل : le lieu.
+? Le maṣdar de صَبَرَ est… = صَبْرٌ / صَابِرٌ / صَبُورٌ / مَصْبُورٌ = L'action elle-même : la patience.
+? Quel moule indique l'action répétée ? = فَعَّالٌ / فَاعِلٌ / مَفْعُولٌ / فُعُولٌ = Comme غَفَّارٌ, تَوَّابٌ, نَفَّاثَات.
+o Allah est plus savant que les gens. = اللَّهُ أَعْلَمُ مِنَ النَّاسِ = عَالِمٌ النَّاسُ = أَفْعَل + مِنْ = plus … que.
+t Touche le superlatif = q 95:4 = 5 = أَحْسَنِ, moule أَفْعَل.
+t Touche le mot de lieu ou de moment = q 97:5 = 4 = مَطْلَعِ, moule مَفْعَل.
+t Touche le mot d'intensité sur فَعَّال = q 110:3 = 7 = تَوَّابًۢا.

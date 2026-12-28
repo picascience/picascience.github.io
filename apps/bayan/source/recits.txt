@@ -1,0 +1,85 @@
+# § titre fr | titre ar | étape conseillée | une ligne
+§ Notre maison | بَيْتُنَا | Les petits mots | Sept phrases sans aucun verbe.
+هَذَا;بَيْتٌ | ceci;(est) une maison | Ceci est une maison.
+البَيْتُ;صَغِيرٌ | la maison;(est) petite | La maison est petite.
+فِي;البَيْتِ;كِتَابٌ;كَبِيرٌ | dans;la maison;(il y a) un livre;grand | Dans la maison, il y a un grand livre.
+الكِتَابُ;عَلَى;الكُرْسِيِّ | le livre;(est) sur;la chaise | Le livre est sur la chaise.
+هَذِهِ;أُمِّي;وَذَلِكَ;أَبِي | celle-ci;(est) ma mère;et celui-là;(est) mon père | Voici ma mère, et voilà mon père.
+أَبِي;رَجُلٌ;كَرِيمٌ | mon père;(est) un homme;généreux | Mon père est un homme généreux.
+بَيْتُنَا;قَرِيبٌ;مِنَ;المَسْجِدِ | notre maison;(est) proche;de;la mosquée | Notre maison est proche de la mosquée.
+? Où est le livre ? = sur la chaise / sous la chaise / dans la mosquée / avec le père = الكِتَابُ عَلَى الكُرْسِيِّ.
+? Pourquoi هَذِهِ أُمِّي et pas هَذَا أُمِّي ? = أُمّ est féminin / c'est un pluriel / elle est loin / c'est une question = هَذِهِ est le démonstratif féminin.
+? Comment est le père ? = généreux / petit / proche / grand = رَجُلٌ كَرِيمٌ.
+? Dans بَيْتُنَا, que veut dire نَا ? = notre / votre / leur / mon = Suffixe de « nous ».
+§ Dans le train | فِي القِطَارِ | Le verbe | Un étudiant lit pendant son trajet.
+خَرَجَ;يُوسُفُ;مِنَ;البَيْتِ;صَبَاحًا | est sorti;Yûsuf;de;la maison;le matin | Yûsuf est sorti de la maison le matin.
+رَكِبَ;القِطَارَ;وَجَلَسَ | il a pris;le train;et il s'est assis | Il a pris le train et s'est assis.
+فَتَحَ;كِتَابًا;صَغِيرًا;وَقَرَأَ | il a ouvert;un livre;petit;et il a lu | Il a ouvert un petit livre et a lu.
+سَأَلَهُ;رَجُلٌ;مَا;هَذَا;الكِتَابُ | lui a demandé;un homme;qu'est-ce que;ce;livre | Un homme lui a demandé : « Quel est ce livre ? »
+قَالَ;يُوسُفُ;هَذَا;كِتَابُ;اللَّهِ | a dit;Yûsuf;ceci;(est) le livre;d'Allah | Yûsuf a dit : « C'est le livre d'Allah. »
+قَالَ;الرَّجُلُ;هَلْ;تَفْهَمُهُ | a dit;l'homme;est-ce que;tu le comprends | L'homme a dit : « Tu le comprends ? »
+قَالَ;أَفْهَمُ;قَلِيلًا;وَأَتَعَلَّمُ;كُلَّ;يَوْمٍ | il a dit;je comprends;un peu;et j'apprends;chaque;jour | Il a dit : « Je comprends un peu, et j'apprends chaque jour. »
+? Qui pose la question ? = un homme / Yûsuf / une femme / son père = سَأَلَهُ رَجُلٌ : رَجُلٌ est au rafʿ, c'est lui qui agit.
+? Que répond Yûsuf à « tu le comprends ? » = un peu, et il apprend chaque jour / pas du tout / parfaitement / il ne répond pas = أَفْهَمُ قَلِيلًا وَأَتَعَلَّمُ كُلَّ يَوْمٍ.
+? Pourquoi كِتَابًا صَغِيرًا est-il au naṣb ? = c'est ce qui est ouvert, le complément / c'est le sujet / après une préposition / c'est un khabar = فَتَحَ كِتَابًا : complément, et l'adjectif suit.
+? Quel verbe est de forme V ? = أَتَعَلَّمُ / أَفْهَمُ / جَلَسَ / خَرَجَ = تَفَعَّلَ : apprendre.
+§ Le marchand honnête | التَّاجِرُ الصَّادِقُ | Les cas | Il montre lui-même le défaut de sa marchandise.
+كَانَ;فِي;السُّوقِ;تَاجِرٌ;صَادِقٌ | (il) était;dans;le marché;un marchand;honnête | Il y avait au marché un marchand honnête.
+جَاءَتْهُ;امْرَأَةٌ;تُرِيدُ;ثَوْبًا | est venue à lui;une femme;elle voulait;un vêtement | Une femme vint à lui, voulant un vêtement.
+قَالَ;لَهَا;فِي;هَذَا;الثَّوْبِ;عَيْبٌ | il a dit;à elle;dans;ce;vêtement;(il y a) un défaut | Il lui dit : « Ce vêtement a un défaut. »
+عَجِبَتِ;المَرْأَةُ;وَقَالَتْ;لِمَاذَا;أَخْبَرْتَنِي | s'est étonnée;la femme;et elle a dit;pourquoi;m'as-tu informée | La femme s'étonna et dit : « Pourquoi me l'as-tu dit ? »
+قَالَ;الرِّزْقُ;مِنَ;اللَّهِ;لَا;مِنَ;الكَذِبِ | il a dit;la subsistance;(vient) de;Allah;non;de;le mensonge | Il dit : « La subsistance vient d'Allah, pas du mensonge. »
+فَاشْتَرَتِ;الثَّوْبَ;وَأَخْبَرَتِ;النَّاسَ | alors elle a acheté;le vêtement;et elle a informé;les gens | Alors elle acheta le vêtement et en parla aux gens.
+فَكَثُرَ;مَالُهُ;وَأَحَبَّهُ;النَّاسُ | alors a augmenté;sa fortune;et l'ont aimé;les gens | Sa fortune grandit, et les gens l'aimèrent.
+? Que dit le marchand à la femme ? = que le vêtement a un défaut / que le vêtement est cher / que le marché ferme / de revenir demain = فِي هَذَا الثَّوْبِ عَيْبٌ.
+? Dans أَحَبَّهُ النَّاسُ, qui aime qui ? = les gens aiment le marchand / le marchand aime les gens / la femme aime les gens / les gens aiment la femme = النَّاسُ est au rafʿ : ce sont eux qui aiment. ـهُ est le complément.
+? Pourquoi جَاءَتْهُ porte-t-il un تْ ? = le sujet est féminin / le verbe est au présent / c'est « tu » / c'est un pluriel = امْرَأَةٌ : le verbe suit le genre.
+? الرِّزْقُ مِنَ اللَّهِ est… = une phrase nominale / une phrase verbale / une annexion / une question = Mubtadaʾ, puis khabar en groupe.
+§ Le vieil homme et le palmier | الشَّيْخُ وَالنَّخْلَةُ | Les formes dérivées | Un conte ancien sur ce qu'on plante pour les autres.
+رَأَى;مَلِكٌ;شَيْخًا;يَغْرِسُ;نَخْلَةً | a vu;un roi;un vieil homme;(qui) plantait;un palmier | Un roi vit un vieil homme qui plantait un palmier.
+فَقَالَ;لَهُ;مَتَى;تَأْكُلُ;مِنْ;ثَمَرِهَا | alors il a dit;à lui;quand;manges-tu;de;ses fruits | Il lui dit : « Quand mangeras-tu de ses fruits ? »
+إِنَّ;النَّخْلَةَ;لَا;تُثْمِرُ;إِلَّا;بَعْدَ;سِنِينَ | certes;le palmier;ne … pas;donne de fruits;sauf;après;des années | « Le palmier ne donne qu'après des années. »
+فَقَالَ;الشَّيْخُ;غَرَسُوا;فَأَكَلْنَا | alors a dit;le vieil homme;ils ont planté;et nous avons mangé | Le vieil homme dit : « Ils ont planté, et nous avons mangé.
+وَنَغْرِسُ;فَيَأْكُلُونَ | et nous plantons;et ils mangeront | Nous plantons, et ils mangeront. »
+فَأَعْجَبَ;المَلِكَ;كَلَامُهُ;وَأَعْطَاهُ;مَالًا | alors a plu;au roi;sa parole;et il lui a donné;de l'argent | Sa parole plut au roi, qui lui donna de l'argent.
+فَقَالَ;الشَّيْخُ;مَا;أَسْرَعَ;ثَمَرَ;هَذِهِ;النَّخْلَةِ | alors a dit;le vieil homme;comme (il);est rapide;le fruit;de ce;palmier | Le vieil homme dit : « Que ce palmier a vite donné son fruit ! »
+? Que veut dire غَرَسُوا فَأَكَلْنَا ? = ils ont planté et nous avons mangé / nous avons planté et ils ont mangé / ils plantent et mangent / plantez et mangez = وا = ils, نَا = nous.
+? Dans فَأَعْجَبَ المَلِكَ كَلَامُهُ, qu'est-ce qui plaît ? = la parole du vieil homme / le roi / le palmier / l'argent = كَلَامُهُ est au rafʿ : c'est le sujet, même placé après.
+? لَا تُثْمِرُ إِلَّا بَعْدَ سِنِينَ veut dire… = il ne donne qu'après des années / il ne donne jamais / il donne chaque année / il a donné pendant des années = Négation + إِلَّا = « ne … que ».
+? مَا أَسْرَعَ exprime… = l'étonnement : « que c'est rapide ! » / une négation / une question / un ordre = مَا أَفْعَلَ : la forme de l'admiration.
+§ La goutte et le rocher | القَطْرَةُ وَالصَّخْرَةُ | Les verbes fragiles | Pour les jours où rien ne rentre.
+كَانَ;طَالِبٌ;يَدْرُسُ;وَلَا;يَحْفَظُ;شَيْئًا | (il) était;un étudiant;il étudiait;et ne … pas;il retenait;une chose | Un étudiant étudiait et ne retenait rien.
+فَحَزِنَ;وَتَرَكَ;كُتُبَهُ | alors il a été triste;et il a laissé;ses livres | Il fut triste et laissa ses livres.
+وَفِي;الطَّرِيقِ;رَأَى;مَاءً;يَسْقُطُ;عَلَى;صَخْرَةٍ | et sur;le chemin;il a vu;de l'eau;(qui) tombait;sur;un rocher | En chemin, il vit de l'eau qui tombait sur un rocher.
+وَرَأَى;فِي;الصَّخْرَةِ;أَثَرَ;المَاءِ | et il a vu;dans;le rocher;la trace;de l'eau | Et il vit dans le rocher la trace de l'eau.
+فَقَالَ;المَاءُ;ضَعِيفٌ;وَلَكِنَّهُ;لَمْ;يَتْرُكِ;الصَّخْرَةَ | alors il a dit;l'eau;(est) faible;mais elle;n'a pas;laissé;le rocher | Il dit : « L'eau est faible, mais elle n'a pas lâché le rocher.
+وَلَيْسَ;قَلْبِي;أَشَدَّ;مِنَ;الصَّخْرَةِ | et n'est pas;mon cœur;plus dur;que;le rocher | Et mon cœur n'est pas plus dur que le rocher. »
+فَرَجَعَ;إِلَى;كُتُبِهِ;حَتَّى;صَارَ;عَالِمًا | alors il est revenu;à;ses livres;jusqu'à ce que;il soit devenu;un savant | Il revint à ses livres, jusqu'à devenir savant.
+? Pourquoi l'étudiant est-il triste ? = il étudie et ne retient rien / il a perdu ses livres / il est tombé / il n'a pas d'eau = يَدْرُسُ وَلَا يَحْفَظُ شَيْئًا.
+? Quelle leçon tire-t-il de l'eau ? = la constance finit par marquer / l'eau est dangereuse / il faut des livres neufs / le rocher est plus fort = L'eau est faible, mais elle n'abandonne pas.
+? أَشَدَّ مِنَ veut dire… = plus dur que / très dur / dur comme / le dur de = Moule أَفْعَل + مِنْ.
+? Pourquoi عَالِمًا est-il au naṣb ? = صَارَ agit comme كَانَ / c'est un complément direct / après حَتَّى / c'est un ḥâl = « Devenir » est une sœur de كَانَ : khabar au naṣb.
+§ Les clous dans la porte | المَسَامِيرُ وَالبَابُ | Les verbes fragiles | Ce que laisse une parole de colère.
+كَانَ;وَلَدٌ;يَغْضَبُ;كَثِيرًا | (il) était;un garçon;il se mettait en colère;beaucoup | Un garçon se mettait souvent en colère.
+فَقَالَ;أَبُوهُ;إِذَا;غَضِبْتَ;فَاضْرِبْ;مِسْمَارًا;فِي;البَابِ | alors a dit;son père;quand;tu te mets en colère;alors frappe;un clou;dans;la porte | Son père dit : « Quand tu te mets en colère, plante un clou dans la porte. »
+ثُمَّ;قَلَّ;غَضَبُهُ;يَوْمًا;بَعْدَ;يَوْمٍ | puis;a diminué;sa colère;un jour;après;un jour | Puis sa colère diminua jour après jour.
+فَقَالَ;أَبُوهُ;أَخْرِجِ;المَسَامِيرَ;الآنَ | alors a dit;son père;fais sortir;les clous;maintenant | Son père dit : « Maintenant, retire les clous. »
+فَأَخْرَجَهَا;وَبَقِيَ;أَثَرُهَا;فِي;البَابِ | alors il les a fait sortir;et est restée;leur trace;dans;la porte | Il les retira, et leur trace resta dans la porte.
+فَقَالَ;أَبُوهُ;كَذَلِكَ;الكَلِمَةُ | alors a dit;son père;ainsi;(est) la parole | Son père dit : « Ainsi est la parole.
+تَخْرُجُ;مِنَ;الفَمِ;وَيَبْقَى;أَثَرُهَا;فِي;القَلْبِ | elle sort;de;la bouche;et reste;sa trace;dans;le cœur | Elle sort de la bouche, et sa trace reste dans le cœur. »
+? Que doit faire le garçon quand il se met en colère ? = planter un clou dans la porte / ouvrir la porte / sortir de la maison / se taire = فَاضْرِبْ مِسْمَارًا فِي البَابِ.
+? Que reste-t-il quand les clous sont retirés ? = leur trace / les clous / la colère / rien = بَقِيَ أَثَرُهَا.
+? أَخْرِجْ est de quelle forme ? = IV : faire sortir / I : sortir / II : intensifier / X : demander = خَرَجَ sortir, أَخْرَجَ faire sortir.
+? À quoi le père compare-t-il la parole ? = au clou qui laisse une trace / à la porte / au bois / au silence = كَذَلِكَ الكَلِمَةُ.
+§ La science est une mer | العِلْمُ بَحْرٌ | Comprendre et goûter | Un court texte éloquent, tout en images.
+العِلْمُ;بَحْرٌ;لَا;سَاحِلَ;لَهُ | la science;(est) une mer;nul;rivage;à elle | La science est une mer sans rivage.
+مَنْ;وَقَفَ;عِنْدَ;البَحْرِ;رَأَى;جَمَالَهُ | quiconque;s'arrête;près de;la mer;voit;sa beauté | Qui s'arrête au bord de la mer voit sa beauté.
+وَمَنْ;دَخَلَهُ;عَرَفَ;قَدْرَهُ | et quiconque;y entre;connaît;sa valeur | Et qui y entre connaît sa valeur.
+وَالوَقْتُ;سَفِينَةٌ;لَا;تَنْتَظِرُ;أَحَدًا | et le temps;(est) un navire;(qui) n';attend;personne | Le temps est un navire qui n'attend personne.
+إِنْ;رَكِبْتَهَا;حَمَلَتْكَ;وَإِنْ;تَرَكْتَهَا;تَرَكَتْكَ | si;tu y montes;il te porte;et si;tu le laisses;il te laisse | Si tu y montes, il te porte ; si tu le laisses, il te laisse.
+فَلَا;تَقُلْ;سَوْفَ;أَبْدَأُ;غَدًا | alors ne … pas;dis;bientôt;je commencerai;demain | Ne dis donc pas : « Je commencerai demain. »
+كَمْ;مِنْ;غَدٍ;لَمْ;يَأْتِ | combien;de;demain(s);n'est pas;venu | Combien de lendemains ne sont jamais venus !
+? العِلْمُ بَحْرٌ est une image sans le mot « comme ». Son effet : = l'identité totale, plus forte qu'une comparaison / une simple question / une négation / un ordre = Sans كَ, l'image devient plus forte : c'est le tashbîh balîgh.
+? تَرَكْتَهَا تَرَكَتْكَ : quelle est la différence ? = تَ pour « tu », puis تْ pour « elle » (le navire) / تَ pour « je », puis تْ pour « tu » / aucune / un passé, puis un présent = « Tu le laisses », puis « il te laisse » : la phrase se retourne en miroir.
+? Pourquoi لَا تَقُلْ et pas لَا تَقُولُ ? = interdiction au jazm : le و tombe / c'est un passé / c'est un pluriel / c'est une erreur = لَا + jazm, et تَقُولُ devient تَقُلْ.
+? Que veut dire la dernière phrase ? = beaucoup de « demain » n'arrivent jamais / demain viendra sûrement / combien coûte demain / demain est loin = كَمْ مِنْ exprime ici le grand nombre.

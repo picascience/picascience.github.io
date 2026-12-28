@@ -1,0 +1,213 @@
+# s:v = mot|mot|... = sens du verset = note
+1:1 = au nom|d'Allah|le Tout Miséricordieux|le Très Miséricordieux = Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. = بِسْمِ dépend d'un verbe sous-entendu : « je commence » ou « je récite » au nom d'Allah.
+1:2 = la louange (toute)|est à Allah|Seigneur|des mondes = Louange à Allah, Seigneur des mondes. = Phrase nominale : ٱلْحَمْدُ est le mubtadaʾ, لِلَّهِ tient la place du khabar.
+1:3 = le Tout Miséricordieux|le Très Miséricordieux = Le Tout Miséricordieux, le Très Miséricordieux. = Au cas jarr, car ces deux mots qualifient ٱللَّه du verset précédent.
+1:4 = Maître|du Jour|de la Rétribution = Maître du Jour de la Rétribution. = Double iḍâfa : مَٰلِكِ + يَوْمِ + ٱلدِّينِ.
+1:5 = c'est Toi (seul)|que nous adorons|et c'est Toi (seul)|dont nous implorons l'aide = C'est Toi seul que nous adorons, et c'est Toi seul dont nous implorons l'aide. = Le complément إِيَّاكَ est placé avant le verbe : cela exprime l'exclusivité, « Toi et nul autre ».
+1:6 = guide-nous|(sur) le chemin|droit = Guide-nous sur le chemin droit. = Impératif de هَدَى : de la créature vers Allah, c'est une invocation (duʿâʾ), pas un ordre.
+1:7 = le chemin|de ceux que|Tu as comblés de bienfaits|sur eux|non pas|(de) ceux qui ont encouru la colère|sur eux|ni|(de) ceux qui s'égarent = Le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont encouru Ta colère, ni des égarés. = ٱلْمَغْضُوبِ est un participe passif (mafʿûl), ٱلضَّآلِّينَ un participe actif (fâʿil).
+93:1 = par la clarté du matin ! = Par la clarté du matin ! = Le وَ du serment (wâw al-qasam) met le nom au jarr.
+93:2 = et par la nuit|quand|elle s'étend, paisible = Et par la nuit quand elle s'étend, paisible ! = 
+93:3 = ne ... pas|t'a abandonné|ton Seigneur|ni|n'a détesté = Ton Seigneur ne t'a pas abandonné, et Il n'a pas détesté. = رَبُّكَ est au rafʿ : c'est lui le sujet du verbe وَدَّعَ. Le كَ collé au verbe est le complément.
+93:4 = et certes la vie dernière|est meilleure|pour toi|que|la première = La vie dernière est, certes, meilleure pour toi que la première. = خَيْرٌ ... مِنَ = « meilleur que ». Le لَ initial insiste.
+93:5 = et certes, bientôt|te donnera|ton Seigneur|alors tu seras satisfait = Ton Seigneur te donnera bientôt, et tu seras satisfait. = سَوْفَ place l'inachevé dans le futur.
+93:6 = est-ce que ... ne pas|Il t'a trouvé|orphelin|puis Il a donné refuge = Ne t'a-t-Il pas trouvé orphelin, puis Il t'a donné refuge ? = لَمْ + inachevé au jazm = négation du passé.
+93:7 = et Il t'a trouvé|égaré (sans la voie)|puis Il a guidé = Il t'a trouvé sans la voie, puis Il t'a guidé. = 
+93:8 = et Il t'a trouvé|pauvre|puis Il a enrichi = Il t'a trouvé pauvre, puis Il t'a enrichi. = 
+93:9 = quant à|l'orphelin|alors ne ... pas|opprime = Quant à l'orphelin, ne l'opprime donc pas. = لَا + jazm = interdiction. Le complément ٱلْيَتِيمَ est placé avant son verbe.
+93:10 = et quant à|celui qui demande|alors ne ... pas|repousse = Quant à celui qui demande, ne le repousse pas. = ٱلسَّآئِلَ : participe actif de سَأَلَ, « celui qui demande ».
+93:11 = et quant|au bienfait|de ton Seigneur|proclame(-le) = Et quant au bienfait de ton Seigneur, proclame-le. = 
+94:1 = est-ce que ... ne pas|Nous avons ouvert|pour toi|ta poitrine = N'avons-Nous pas ouvert pour toi ta poitrine ? = 
+94:2 = et Nous avons déposé|loin de toi|ton fardeau = Et ne t'avons-Nous pas déchargé de ton fardeau, = 
+94:3 = celui qui|accablait|ton dos = qui accablait ton dos ? = 
+94:4 = et Nous avons élevé|pour toi|ta renommée = Et élevé pour toi ta renommée ? = 
+94:5 = alors certes|avec|la difficulté|(est) une facilité = Certes, avec la difficulté vient une facilité. = يُسْرًا est le nom de إِنَّ, retardé ; il est donc au naṣb.
+94:6 = certes|avec|la difficulté|(est) une facilité = Certes, avec la difficulté vient une facilité. = ٱلْعُسْرِ est défini (la même difficulté), يُسْرًا est indéfini les deux fois. Des savants y ont lu : une difficulté, deux facilités.
+94:7 = alors quand|tu te libères|alors efforce-toi = Quand tu te libères, efforce-toi donc, = 
+94:8 = et vers|ton Seigneur|tourne ton désir = et vers ton Seigneur tourne ton désir. = 
+95:1 = par le figuier|et l'olivier = Par le figuier et l'olivier ! = 
+95:2 = et (par) le mont|Sînîn (Sinaï) = Et par le mont Sînîn ! = 
+95:3 = et (par) cette|cité|sûre = Et par cette cité sûre ! = Démonstratif + nom avec ال = « cette cité ».
+95:4 = certes|Nous avons créé|l'être humain|dans|la plus belle|forme = Nous avons certes créé l'être humain dans la plus belle forme. = أَحْسَنِ : schème أَفْعَل, le superlatif.
+95:5 = puis|Nous l'avons ramené|au plus bas|des bas = Puis Nous l'avons ramené au plus bas des bas, = 
+95:6 = sauf|ceux qui|ont cru|et ont fait|les bonnes œuvres|à eux donc|une récompense|non|interrompue = sauf ceux qui croient et font les bonnes œuvres : à eux une récompense jamais interrompue. = 
+95:7 = qu'est-ce qui donc|te fait traiter de mensonge|après cela|la Rétribution = Après cela, qu'est-ce qui te fait démentir la Rétribution ? = 
+95:8 = n'est-Il pas|Allah|le plus sage|des juges = Allah n'est-Il pas le plus sage des juges ? = 
+97:1 = certes, Nous|l'avons fait descendre|dans|la nuit|du Destin = Nous l'avons certes fait descendre durant la nuit du Destin. = أَنزَلَ : forme IV, elle rend le verbe causatif : نَزَلَ descendre, أَنزَلَ faire descendre.
+97:2 = et qu'est-ce qui|t'a fait savoir|ce qu'est|la nuit|du Destin = Et qui te dira ce qu'est la nuit du Destin ? = 
+97:3 = la nuit|du Destin|est meilleure|que|mille|mois = La nuit du Destin est meilleure que mille mois. = Après أَلْفِ (mille), le nom compté est au singulier et au jarr : شَهْرٍ.
+97:4 = descendent|les anges|et l'Esprit|durant elle|avec la permission|de leur Seigneur|pour|tout|ordre = Durant celle-ci descendent les anges ainsi que l'Esprit, avec la permission de leur Seigneur, pour tout ordre. = تَنَزَّلُ est au féminin singulier avant un pluriel brisé : c'est l'accord normal.
+97:5 = paix|elle est|jusqu'au|lever|de l'aube = Elle est paix jusqu'au lever de l'aube. = مَطْلَعِ : schème مَفْعَل, le lieu ou le moment de l'action.
+99:1 = quand|est secouée|la terre|(de) son tremblement = Quand la terre sera secouée de son tremblement, = Verbe au passé après إِذَا : événement futur aussi certain que s'il était accompli.
+99:2 = et fait sortir|la terre|ses fardeaux = et que la terre fera sortir ses fardeaux, = 
+99:3 = et dit|l'être humain|qu'est-ce qui|(est) à elle = et que l'être humain dira : « Qu'a-t-elle ? » = 
+99:4 = ce jour-là|elle racontera|ses nouvelles = ce jour-là, elle racontera ses nouvelles, = 
+99:5 = parce que|ton Seigneur|a inspiré|à elle = parce que ton Seigneur le lui aura inspiré. = 
+99:6 = ce jour-là|sortiront|les gens|dispersés|pour qu'on leur montre|leurs actes = Ce jour-là, les gens sortiront dispersés pour que leur soient montrés leurs actes. = 
+99:7 = alors quiconque|fait|le poids|d'un atome|(de) bien|le verra = Quiconque fait un bien du poids d'un atome le verra. = مَن conditionnel met les deux verbes au jazm : يَعْمَلْ puis يَرَهُۥ (le ى final est tombé).
+99:8 = et quiconque|fait|le poids|d'un atome|(de) mal|le verra = Et quiconque fait un mal du poids d'un atome le verra. = 
+100:1 = par celles qui galopent|haletantes = Par celles qui galopent, haletantes, = Série de participes actifs au féminin pluriel : schème فَاعِلَات.
+100:2 = et celles qui font jaillir des étincelles|en frappant = qui font jaillir des étincelles, = 
+100:3 = et celles qui attaquent|au matin = qui attaquent au matin, = 
+100:4 = et soulèvent|par cela|de la poussière = et soulèvent ainsi de la poussière, = 
+100:5 = et pénètrent au milieu|par cela|d'une troupe = et pénètrent au cœur d'une troupe ! = 
+100:6 = certes|l'être humain|envers son Seigneur|est très ingrat = L'être humain est, certes, ingrat envers son Seigneur, = كَنُودٌ : schème فَعُول, l'intensité.
+100:7 = et certes, il|sur|cela|est témoin = et il en est certes témoin. = 
+100:8 = et certes, il|pour l'amour|des biens|est acharné = Il est, certes, acharné dans son amour des biens. = 
+100:9 = ne donc ... pas|il sait|quand|sera bouleversé|ce qui|(est) dans|les tombes = Ne sait-il donc pas : quand ce qui est dans les tombes sera bouleversé, = 
+100:10 = et sera mis au jour|ce qui|(est) dans|les poitrines = et que sera mis au jour ce qui est dans les poitrines, = حُصِّلَ : passif du passé de la forme II, u puis i.
+100:11 = certes|leur Seigneur|d'eux|ce jour-là|est parfaitement informé = ce jour-là, leur Seigneur sera certes parfaitement informé d'eux. = 
+101:1 = le Fracas = Le Fracas ! = Participe actif féminin de قَرَعَ, frapper : « celle qui frappe ».
+101:2 = qu'est-ce que|le Fracas = Qu'est-ce que le Fracas ? = 
+101:3 = et qu'est-ce qui|t'a fait savoir|ce qu'est|le Fracas = Et qui te dira ce qu'est le Fracas ? = 
+101:4 = le jour où|seront|les gens|comme des papillons|éparpillés = C'est le jour où les gens seront comme des papillons éparpillés, = 
+101:5 = et seront|les montagnes|comme de la laine|cardée = et les montagnes comme de la laine cardée. = 
+101:6 = alors quant à|celui dont|seront lourdes|ses balances = Quant à celui dont les balances seront lourdes, = 
+101:7 = alors lui|(sera) dans|une vie|agréable = il sera dans une vie agréable. = 
+101:8 = et quant à|celui dont|seront légères|ses balances = Et quant à celui dont les balances seront légères, = 
+101:9 = sa mère (son refuge)|est un abîme = son refuge sera un abîme. = 
+101:10 = et qu'est-ce qui|t'a fait savoir|ce qu'|elle est = Et qui te dira ce que c'est ? = 
+101:11 = un feu|brûlant = Un feu brûlant. = 
+102:1 = vous a distraits|la course au plus grand nombre = La course à l'accumulation vous a distraits, = 
+102:2 = jusqu'à ce que|vous ayez visité|les tombes = jusqu'à ce que vous visitiez les tombes. = 
+102:3 = non !|bientôt|vous saurez = Non ! Vous saurez bientôt ! = 
+102:4 = puis|non !|bientôt|vous saurez = Encore une fois, non ! Vous saurez bientôt ! = 
+102:5 = non !|si|vous saviez|de science|certaine = Non ! Si vous saviez de science certaine… = 
+102:6 = vous verrez certes|la Fournaise = Vous verrez certes la Fournaise. = Le نَّ final renforce le verbe : « assurément, vous verrez ».
+102:7 = puis|vous la verrez certes|avec l'œil|de la certitude = Puis vous la verrez avec l'œil de la certitude. = 
+102:8 = puis|vous serez certes interrogés|ce jour-là|sur|les délices = Puis, ce jour-là, vous serez certes interrogés sur les délices. = 
+103:1 = par le Temps ! = Par le Temps ! = 
+103:2 = certes|l'être humain|est vraiment en|perdition = L'être humain est, certes, en perdition, = إِنَّ met ٱلْإِنسَٰنَ au naṣb ; le لَ de لَفِى ajoute une insistance.
+103:3 = sauf|ceux qui|ont cru|et ont fait|les bonnes œuvres|et se sont enjoint mutuellement|la vérité|et se sont enjoint mutuellement|l'endurance = sauf ceux qui croient, font les bonnes œuvres, s'enjoignent mutuellement la vérité et s'enjoignent mutuellement l'endurance. = تَوَاصَوْا : forme VI, l'action réciproque.
+104:1 = malheur|à tout|diffamateur|calomniateur = Malheur à tout diffamateur, calomniateur, = Schème فُعَلَة : celui qui fait l'action sans arrêt.
+104:2 = qui|a amassé|une fortune|et l'a comptée et recomptée = qui a amassé une fortune et la compte, = 
+104:3 = il pense|que|sa fortune|l'a rendu éternel = pensant que sa fortune l'a rendu éternel. = 
+104:4 = non !|il sera certes jeté|dans|la Ḥuṭama = Non ! Il sera certes jeté dans la Ḥuṭama. = 
+104:5 = et qu'est-ce qui|t'a fait savoir|ce qu'est|la Ḥuṭama = Et qui te dira ce qu'est la Ḥuṭama ? = 
+104:6 = le feu|d'Allah|attisé = Le feu d'Allah, attisé, = 
+104:7 = qui|monte|jusqu'aux|cœurs = qui monte jusqu'aux cœurs. = 
+104:8 = certes, il|sur eux|est refermé = Il est certes refermé sur eux, = 
+104:9 = en|colonnes|étendues = en colonnes étendues. = 
+105:1 = est-ce que ... ne pas|tu as vu|comment|a agi|ton Seigneur|envers les gens|de l'éléphant = N'as-tu pas vu comment ton Seigneur a agi envers les gens de l'éléphant ? = تَرَ : le ى de تَرَىٰ est tombé à cause de لَمْ.
+105:2 = est-ce que ... ne pas|Il a mis|leur ruse|dans|une perte totale = N'a-t-Il pas rendu leur ruse complètement vaine ? = 
+105:3 = et Il a envoyé|sur eux|des oiseaux|par volées = Et envoyé sur eux des oiseaux par volées, = 
+105:4 = qui les frappaient|avec des pierres|d'|argile = qui leur lançaient des pierres d'argile ? = 
+105:5 = puis Il les a rendus|comme de la paille|mangée = Il les a rendus semblables à de la paille mangée. = 
+106:1 = pour le pacte habituel|(de) Quraysh = Pour l'habitude des Quraysh, = 
+106:2 = leur habitude|(du) voyage|de l'hiver|et de l'été = leur habitude du voyage d'hiver et d'été, = 
+106:3 = qu'ils adorent donc|le Seigneur|de cette|Maison = qu'ils adorent donc le Seigneur de cette Maison, = Le لْ de l'ordre à la 3ᵉ personne : فَلْيَعْبُدُوا = « qu'ils adorent ». Le ن final est tombé (jazm).
+106:4 = qui|les a nourris|contre|la faim|et les a mis en sécurité|contre|la peur = qui les a nourris contre la faim et rassurés contre la peur. = 
+107:1 = as-tu vu|celui qui|traite de mensonge|la Rétribution = As-tu vu celui qui dément la Rétribution ? = 
+107:2 = c'est donc celui|qui|repousse brutalement|l'orphelin = C'est bien lui qui repousse l'orphelin, = 
+107:3 = et ne ... pas|incite|à|nourrir|le pauvre = et n'incite pas à nourrir le pauvre. = 
+107:4 = malheur donc|à ceux qui prient = Malheur donc à ceux qui prient, = Le sens s'achève au verset suivant : c'est la négligence de la prière qui est visée.
+107:5 = ceux qui|eux|de|leur prière|sont insouciants = ceux qui sont insouciants de leur prière, = 
+107:6 = ceux qui|eux|se montrent (par ostentation) = ceux qui agissent par ostentation, = 
+107:7 = et refusent|les petits services = et refusent les petits services. = 
+108:1 = certes, Nous|t'avons donné|al-Kawthar (l'abondance) = Nous t'avons certes accordé al-Kawthar. = كَوْثَر vient de كَثُرَ, être nombreux. C'est aussi le nom d'un fleuve du Paradis.
+108:2 = prie donc|pour ton Seigneur|et sacrifie = Prie donc pour ton Seigneur et sacrifie. = 
+108:3 = certes|celui qui te hait|c'est lui|qui est coupé (sans postérité) = C'est certes celui qui te hait qui est coupé de tout. = هُوَ sépare le sujet et l'attribut : « c'est lui, et pas toi ».
+109:1 = dis|ô vous|les mécréants = Dis : « Ô vous, les mécréants ! = 
+109:2 = ne ... pas|j'adore|ce que|vous adorez = Je n'adore pas ce que vous adorez, = 
+109:3 = et ne ... pas|vous|(êtes) adorateurs|(de) ce que|j'adore = et vous n'êtes pas adorateurs de ce que j'adore. = 
+109:4 = et ne ... pas|moi|(suis) adorateur|(de) ce que|vous avez adoré = Je ne suis pas adorateur de ce que vous avez adoré, = Verbe puis participe actif : la négation couvre l'action et l'état permanent.
+109:5 = et ne ... pas|vous|(êtes) adorateurs|(de) ce que|j'adore = et vous n'êtes pas adorateurs de ce que j'adore. = 
+109:6 = à vous|votre religion|et à moi|ma religion = À vous votre religion, et à moi ma religion. » = دِينِ = دِينِي : le ي de « ma » est tombé, la kasra le rappelle.
+110:1 = quand|vient|le secours|d'Allah|et la victoire = Lorsque vient le secours d'Allah ainsi que la victoire, = 
+110:2 = et que tu vois|les gens|entrer|dans|la religion|d'Allah|en foules = et que tu vois les gens entrer en foules dans la religion d'Allah, = 
+110:3 = glorifie donc|par la louange|de ton Seigneur|et demande-Lui pardon|certes, Il|est (toujours)|Celui qui accueille le repentir = glorifie donc ton Seigneur par Sa louange et demande-Lui pardon. Il est certes Celui qui accueille le repentir. = ٱسْتَغْفِرْ : forme X, « demander » le pardon (غَفَرَ pardonner).
+111:1 = que périssent|les deux mains|d'Abû|Lahab|et qu'il périsse = Que périssent les deux mains d'Abû Lahab, et qu'il périsse ! = يَدَآ : duel de يَد dont le ن est tombé à cause de l'iḍâfa.
+111:2 = ne ... pas|a servi|à lui|sa fortune|ni ce que|il a acquis = Sa fortune ne lui a servi à rien, ni ce qu'il a acquis. = 
+111:3 = il brûlera|(dans) un feu|plein de|flammes = Il brûlera dans un feu plein de flammes, = Le سَ collé au verbe = futur proche.
+111:4 = ainsi que sa femme|la porteuse|de bois = de même que sa femme, la porteuse de bois, = 
+111:5 = à|son cou|une corde|de|fibres = à son cou, une corde de fibres. = 
+112:1 = dis|Il est|Allah|Unique = Dis : « Il est Allah, Unique. = 
+112:2 = Allah|(est) le Seul imploré pour tout besoin = Allah, le Seul à être imploré. = 
+112:3 = n'a pas|engendré|et n'a pas|été engendré = Il n'a pas engendré et n'a pas été engendré, = يَلِدْ actif, يُولَدْ passif : même racine و ل د.
+112:4 = et n'a|été|à Lui|égal|personne = et nul n'est égal à Lui. » = Ordre normal : وَلَمْ يَكُنْ أَحَدٌ كُفُوًا لَهُ. Le verset avance « à Lui » et garde أَحَدٌ pour la fin.
+113:1 = dis|je cherche refuge|auprès du Seigneur|de l'aube naissante = Dis : « Je cherche refuge auprès du Seigneur de l'aube, = 
+113:2 = contre|le mal|de ce qu'|Il a créé = contre le mal de ce qu'Il a créé, = 
+113:3 = et contre|le mal|d'une obscurité|quand|elle s'étend = contre le mal de l'obscurité quand elle s'étend, = 
+113:4 = et contre|le mal|de celles qui soufflent|dans|les nœuds = contre le mal de celles qui soufflent sur les nœuds, = ٱلنَّفَّٰثَٰتِ : schème فَعَّال, l'action répétée.
+113:5 = et contre|le mal|d'un envieux|quand|il envie = et contre le mal de l'envieux quand il envie. » = 
+114:1 = dis|je cherche refuge|auprès du Seigneur|des gens = Dis : « Je cherche refuge auprès du Seigneur des gens, = 
+114:2 = le Souverain|des gens = le Souverain des gens, = 
+114:3 = le Dieu|des gens = le Dieu des gens, = 
+114:4 = contre|le mal|du mauvais conseiller|furtif = contre le mal du mauvais conseiller, furtif, = 
+114:5 = qui|souffle (le mal)|dans|les poitrines|des gens = qui souffle dans les poitrines des gens, = 
+114:6 = parmi|les djinns|et les gens = qu'il soit parmi les djinns ou les gens. » = 
+2:255 = Allah|nulle|divinité (digne d'adoration)|sauf|Lui|le Vivant|Celui qui subsiste par Lui-même|ne ... pas|Le saisit|somnolence|ni|sommeil|à Lui|ce qui|(est) dans|les cieux|et ce qui|(est) sur|la terre|qui|(est) donc|celui qui|intercède|auprès de Lui|sauf|avec Sa permission|Il sait|ce qui|(est) devant|eux|et ce qui|(est) derrière eux|et ne ... pas|ils embrassent|une chose|de|Sa science|sauf|ce qu'|Il a voulu|embrasse|Son Kursî|les cieux|et la terre|et ne ... pas|Lui pèse|leur garde|et Il est|le Très-Haut|l'Immense = Allah ! Nulle divinité digne d'adoration sauf Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission ? Il sait ce qui est devant eux et derrière eux, et ils n'embrassent de Sa science que ce qu'Il veut. Son Kursî embrasse les cieux et la terre, et leur garde ne Lui pèse pas. Il est le Très-Haut, l'Immense. = لَآ إِلَٰهَ : le لا qui nie toute l'espèce met إِلَٰهَ au naṣb sans tanwîn.
+87:1 = glorifie|le nom|de ton Seigneur|le Très-Haut = Glorifie le nom de ton Seigneur, le Très-Haut, = ٱلْأَعْلَى : schème أَفْعَل, sur la racine ع ل و, la hauteur.
+87:2 = Celui qui|a créé|puis a donné une forme harmonieuse = Celui qui a créé et donné à chaque chose sa forme harmonieuse, = 
+87:3 = et Celui qui|a décrété|puis a guidé = Celui qui a décrété et guidé, = 
+87:4 = et Celui qui|a fait sortir|le pâturage = Celui qui a fait pousser le pâturage, = Forme IV : خَرَجَ sortir, أَخْرَجَ faire sortir.
+87:5 = puis Il en a fait|un débris|sombre = puis en a fait un débris sombre. = جَعَلَ a deux compléments : « Il a rendu ceci cela ».
+87:6 = Nous te ferons réciter|et ne … pas|tu oublieras = Nous te ferons réciter, et tu n'oublieras pas, = Ici لَا nie, il n'interdit pas : le verbe garde son ى final.
+87:7 = sauf|ce que|a voulu|Allah|certes, Il|sait|ce qui est dit à voix haute|et ce qui|est caché = sauf ce qu'Allah veut. Il connaît, certes, ce qui est apparent et ce qui est caché. = Deux contraires côte à côte, ٱلْجَهْرَ et مَا يَخْفَىٰ : c'est la ṭibâq.
+87:8 = et Nous te faciliterons|(l'accès) à la plus grande facilité = Et Nous te faciliterons la voie la plus aisée. = يُسْرَىٰ : schème فُعْلَىٰ, le féminin du superlatif.
+87:9 = rappelle donc|si|est utile|le rappel = Rappelle donc, si le rappel est utile. = 
+87:10 = se rappellera|celui qui|craint = Se rappellera celui qui craint, = يَذَّكَّرُ vient de يَتَذَكَّرُ, forme V : le ت s'est fondu dans le ذ.
+87:11 = et s'en écartera|le plus malheureux = et s'en écartera le plus malheureux, = 
+87:12 = celui qui|brûlera (dans)|le Feu|le plus grand = celui qui brûlera dans le plus grand Feu, = ٱلنَّار est féminin, donc ٱلْكُبْرَىٰ et non ٱلْأَكْبَر.
+87:13 = puis|ne … pas|il mourra|en lui|et ne … pas|il vivra = où il ne mourra ni ne vivra. = 
+87:14 = certes|a réussi|celui qui|s'est purifié = A réussi, certes, celui qui s'est purifié, = قَدْ + passé : l'action est bien accomplie.
+87:15 = et a évoqué|le nom|de son Seigneur|puis a prié = qui a évoqué le nom de son Seigneur, puis a prié. = 
+87:16 = mais|vous préférez|la vie|de ce monde = Mais vous préférez la vie de ce monde, = 
+87:17 = alors que l'au-delà|est meilleur|et plus durable = alors que l'au-delà est meilleur et plus durable. = أَبْقَىٰ : superlatif de بَقِيَ, durer.
+87:18 = certes|ceci|est bien dans|les feuilles|anciennes = Cela se trouve, certes, dans les feuilles anciennes, = 
+87:19 = les feuilles|d'Ibrâhîm|et de Mûsâ = les feuilles d'Ibrâhîm et de Mûsâ. = إِبْرَٰهِيمَ : au jarr, mais avec une fatḥa. C'est un nom qui refuse la kasra.
+91:1 = par le soleil|et sa clarté = Par le soleil et sa clarté ! = Onze serments ouvrent la sourate ; leur réponse arrive au verset 9.
+91:2 = et (par) la lune|quand|elle le suit = Et par la lune quand elle le suit ! = 
+91:3 = et (par) le jour|quand|il le fait éclater = Et par le jour quand il le fait éclater ! = 
+91:4 = et (par) la nuit|quand|elle l'enveloppe = Et par la nuit quand elle l'enveloppe ! = Soleil et lune, jour et nuit : les contraires avancent par deux.
+91:5 = et (par) le ciel|et Celui qui|l'a construit = Et par le ciel et Celui qui l'a construit ! = 
+91:6 = et (par) la terre|et Celui qui|l'a étendue = Et par la terre et Celui qui l'a étendue ! = 
+91:7 = et (par) une âme|et Celui qui|l'a façonnée harmonieusement = Et par l'âme et Celui qui l'a façonnée ! = 
+91:8 = puis Il lui a inspiré|son immoralité|et sa piété = Il lui a alors inspiré ce qui la perd et ce qui la préserve. = أَلْهَمَ a deux compléments : à qui, puis quoi.
+91:9 = certes|a réussi|celui qui|la purifie = A réussi, certes, celui qui la purifie. = زَكَّىٰ : forme II, purifier quelque chose.
+91:10 = et certes|est perdu|celui qui|la corrompt = Et est perdu, certes, celui qui la corrompt. = 
+91:11 = ont traité de mensonge|les Thamûd|par leur transgression = Les Thamûd, par leur transgression, ont crié au mensonge, = Le verbe est au féminin (تْ) car il s'agit de la tribu.
+91:12 = quand|s'est levé|le plus malheureux d'entre eux = quand se leva le plus malheureux d'entre eux. = Forme VII, اِنْبَعَثَ : se lever, être poussé.
+91:13 = alors a dit|à eux|le messager|d'Allah|(attention à) la chamelle|d'Allah|et à son breuvage = Le messager d'Allah leur dit : « La chamelle d'Allah ! Et son breuvage ! » = نَاقَةَ est au naṣb sans verbe visible : c'est une mise en garde, « prenez garde à… ».
+91:14 = mais ils l'ont traité de menteur|et ils l'ont tuée|alors a abattu (le châtiment)|sur eux|leur Seigneur|pour leur péché|et Il l'a étendu également (sur tous) = Mais ils le traitèrent de menteur et la tuèrent. Leur Seigneur les anéantit alors pour leur péché, tous également. = Cinq فَ s'enchaînent dans les versets 13 et 14 : chaque acte entraîne aussitôt le suivant.
+91:15 = et ne … pas|Il craint|ses conséquences = Et Il n'en craint pas les conséquences. = 
+92:1 = par la nuit|quand|elle enveloppe = Par la nuit quand elle enveloppe ! = 
+92:2 = et (par) le jour|quand|il se dévoile = Et par le jour quand il se dévoile ! = تَجَلَّىٰ : forme V, se montrer.
+92:3 = et (par) Celui qui|a créé|le mâle|et la femelle = Et par Celui qui a créé le mâle et la femelle ! = 
+92:4 = certes|vos efforts|sont vraiment divers = Vos efforts sont, certes, bien divers. = Voilà la réponse au serment, renforcée par إِنَّ et par لَ.
+92:5 = quant à|celui qui|donne|et craint (Allah) = Quant à celui qui donne et craint Allah, = 
+92:6 = et tient pour vraie|la plus belle (récompense) = et tient pour vraie la plus belle récompense, = 
+92:7 = alors Nous lui faciliterons|(l'accès) à la plus grande facilité = Nous lui faciliterons la voie vers la facilité. = Un seul mot porte فَ, سَ, نُيَسِّرُ et هُ : « alors, bientôt, Nous faciliterons, à lui ».
+92:8 = et quant à|celui qui|est avare|et se croit suffisant = Et quant à celui qui est avare et se croit suffisant, = ٱسْتَغْنَىٰ : forme X de غ ن ي, se juger riche.
+92:9 = et traite de mensonge|la plus belle (récompense) = et traite de mensonge la plus belle récompense, = 
+92:10 = alors Nous lui faciliterons|(l'accès) à la plus grande difficulté = Nous lui faciliterons la voie vers la difficulté. = Même phrase qu'au verset 7, un seul mot change : ٱلْيُسْرَىٰ devient ٱلْعُسْرَىٰ.
+92:11 = et ne … pas|servira|à lui|sa fortune|quand|il tombera = Et sa fortune ne lui servira à rien quand il tombera. = 
+92:12 = certes|à Nous (revient)|vraiment la guidée = À Nous revient, certes, la guidée. = 
+92:13 = et certes|à Nous (appartiennent)|vraiment la dernière|et la première = Et à Nous appartiennent la vie dernière et la première. = 
+92:14 = Je vous ai donc avertis|(d')un feu|qui flamboie = Je vous ai donc avertis d'un feu qui flamboie, = 
+92:15 = ne … pas|y brûlera|sauf|le plus malheureux = où ne brûlera que le plus malheureux, = Négation + إِلَّا : « ne … que ».
+92:16 = celui qui|traite de mensonge|et tourne le dos = celui qui dément et tourne le dos. = 
+92:17 = et en sera écarté|le plus pieux = Et en sera écarté le plus pieux, = يُجَنَّبُ : présent passif, u puis a.
+92:18 = celui qui|donne|sa fortune|pour se purifier = celui qui donne sa fortune pour se purifier, = 
+92:19 = et ne … pas|à quelqu'un|auprès de lui|(de)|un bienfait|à récompenser = sans avoir envers quiconque un bienfait à rendre, = 
+92:20 = sauf|la recherche|du Visage|de son Seigneur|le Très-Haut = seulement pour rechercher le Visage de son Seigneur, le Très-Haut. = ٱبْتِغَآء : maṣdar de la forme VIII, au naṣb.
+92:21 = et certes, bientôt|il sera satisfait = Et certes, il sera bientôt satisfait. = 
+96:1 = lis, récite|au nom|de ton Seigneur|qui|a créé = Lis, au nom de ton Seigneur qui a créé, = Les cinq premiers versets de cette sourate sont les premiers révélés.
+96:2 = Il a créé|l'être humain|d'|une adhérence = qui a créé l'être humain d'une adhérence. = عَلَق vient de عَلِقَ, s'accrocher.
+96:3 = lis|et ton Seigneur|est le Très Généreux = Lis ! Et ton Seigneur est le Très Généreux, = 
+96:4 = qui|a enseigné|par la plume = qui a enseigné par la plume, = Forme II : عَلِمَ savoir, عَلَّمَ faire savoir, enseigner.
+96:5 = Il a enseigné|à l'être humain|ce que|ne … pas|il savait = a enseigné à l'être humain ce qu'il ne savait pas. = Forme II puis forme I de la même racine, dans un seul verset.
+96:6 = non !|certes|l'être humain|devient vraiment rebelle = Non ! L'être humain devient, certes, rebelle, = 
+96:7 = dès que|il se voit|suffisant (à lui-même) = dès qu'il estime se suffire à lui-même. = 
+96:8 = certes|vers|ton Seigneur|est le retour = Vers ton Seigneur est, certes, le retour. = Le groupe إِلَىٰ رَبِّكَ passe devant : vers Lui, et nul autre.
+96:9 = as-tu vu|celui qui|interdit = As-tu vu celui qui interdit = 
+96:10 = à un serviteur|quand|il prie = à un serviteur de prier ? = 
+96:11 = as-tu vu|s'|il est|sur|la guidée = As-tu vu s'il est sur la guidée, = 
+96:12 = ou|ordonne|la piété = ou s'il ordonne la piété ? = 
+96:13 = as-tu vu|si|il dément|et tourne le dos = As-tu vu s'il dément et tourne le dos ? = 
+96:14 = est-ce que ... ne pas|il sait|que|Allah|voit = Ne sait-il pas qu'Allah voit ? = 
+96:15 = non !|si vraiment|ne … pas|il cesse|Nous le saisirons certes|par le toupet = Non ! S'il ne cesse pas, Nous le saisirons, certes, par le toupet, = يَنتَهِ : le ي final de يَنتَهِي est tombé au jazm.
+96:16 = un toupet|menteur|fautif = un toupet menteur, fautif. = 
+96:17 = qu'il appelle donc|son assemblée = Qu'il appelle donc son assemblée ! = فَلْيَدْعُ : لْ de l'ordre + jazm, et le و de يَدْعُو tombe.
+96:18 = Nous appellerons|les gardiens (du Feu) = Nous appellerons les gardiens du Feu. = 
+96:19 = non !|ne … pas|lui obéis|et prosterne-toi|et rapproche-toi = Non ! Ne lui obéis pas, prosterne-toi et rapproche-toi ! = Verset de prosternation (sajda). Une interdiction, puis deux ordres.
