@@ -359,7 +359,7 @@ t Touche le complément placé avant son verbe = q 93:9 = 2 = ٱلْيَتِيم
 | إِيَّاكَ | complément avancé | place de naṣb
 | نَعْبُدُ | présent, « nous » | rafʿ, ḍamma ; sujet caché : نَحْنُ
 # Et maintenant
-Dans l'onglet Lire, touche chaque mot : tu peux vérifier ton analyse sur 25 sourates et le verset du Kursî.
+Dans l'onglet Lire, touche chaque mot : tu peux vérifier ton analyse sur la Fâtiḥa, le verset du Kursî et le Juz ʿAmma.
 v غَضَبٌ = colère = غضب
 v ضَالٌّ = égaré = ضلل
 v أَنْعَمَ = combler de bienfaits = نعم
