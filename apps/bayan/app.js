@@ -176,8 +176,8 @@ function bindMatch(B,p,end){let sel=null,left=p.length;const miss=new Set;
 
 /* ---------- versets ---------- */
 function surahs(){const K=known();
-  V.innerHTML=head('Lire')+rseg('v')+`<p class="soft" style="margin:-8px 0 12px">Chaque mot se touche : sens, racine, rôle dans la phrase.</p>`+Q.map(s=>{const a=s.v.flatMap(v=>v.w),k=a.filter(w=>isK(w,K)).length;return `<a class="row" href="#/versets/${s.s}"><div><strong>${s.fr}</strong><br><span class="soft sm">${plural(s.n,'mot')}, ${k} déjà vu${k>1?'s':''}</span><div class="bar"><i style="width:${k/a.length*100}%"></i></div></div><span class="k" lang="ar">${bare(s.ar)}</span></a>`}).join('')+
-  `<p class="soft sm" style="margin-top:20px">Le français donne le sens mot à mot, pour apprendre la langue. Ce n’est pas un tafsir.</p>`;bindSeg()}
+  V.innerHTML=head('Lire')+rseg('v')+`<p class="soft" style="margin:-8px 0 12px">Chaque mot se touche : sens, racine, rôle dans la phrase.</p><div class="seg">${[['f','Pour débuter'],['c','Ordre du Coran']].map(x=>`<button data-o="${x[0]}" aria-pressed="${(S.set.ord||'f')===x[0]}">${x[1]}</button>`).join('')}</div>`+((S.set.ord==='c')?[...Q].sort((a,b)=>a.s-b.s):Q).map(s=>{const a=s.v.flatMap(v=>v.w),k=a.filter(w=>isK(w,K)).length;return `<a class="row" href="#/versets/${s.s}"><div><strong>${s.fr}</strong><br><span class="soft sm">Sourate ${s.s}, ${plural(s.n,'mot')}, ${k} déjà vu${k>1?'s':''}</span><div class="bar"><i style="width:${k/a.length*100}%"></i></div></div><span class="k" lang="ar">${bare(s.ar)}</span></a>`}).join('')+
+  `<p class="soft sm" style="margin-top:20px">Le français donne le sens mot à mot, pour apprendre la langue. Ce n’est pas un tafsir.</p>`;bindSeg();$$('[data-o]').forEach(b=>b.onclick=()=>{S.set.ord=b.dataset.o;save();surahs()})}
 const rseg=k=>`<div class="seg"><button data-h="#/versets" aria-pressed="${k==='v'}">Coran</button><button data-h="#/histoires" aria-pressed="${k==='h'}">Petites histoires</button></div>`;
 function stories(){V.innerHTML=head('Lire')+rseg('h')+`<p class="soft" style="margin:-4px 0 12px">Des textes courts, du plus simple au plus éloquent.</p>`+C.rec.map((r,i)=>`<a class="row" href="#/histoires/${i}"><div><strong>${esc(r.t)}</strong><br><span class="soft sm">${esc(r.d)} À lire après « ${esc(r.u)} ».${(S.rec||{})[i]!==undefined?` <b>Compris à ${S.rec[i]} %</b>`:''}</span></div><span class="k" lang="ar" style="font-size:21px">${bare(r.ar)}</span></a>`).join('');bindSeg()}
 let smode=0;
@@ -218,7 +218,7 @@ function surahItems(s){const all=s.v.flatMap(v=>v.w.map((w,i)=>({w,v,i})));const
     its.push({k:'q',qr:1,q:'Que veut dire ce mot ?',ar:x.w.t,o:[x.w.g,...o],y:`${x.v.fr} (${s.s}:${x.v.v})`})});
   const ir=shuf(all.map(x=>irab(s,x)).filter(Boolean)).slice(0,6);return its.flatMap((x,i)=>ir[i]?[x,ir[i]]:[x])}
 const CN={r:'au rafʿ',n:'au naṣb',j:'au jarr'};
-function irab(s,x){const w=x.w,m=w.s.find(y=>y.k==='n'&&y.r)||w.s.find(y=>y.k==='v');if(!m)return null;
+let RT;function irab(s,x){const w=x.w,m=w.s.find(y=>y.k==='n'&&y.r)||w.s.find(y=>y.k==='v');if(!m)return null;
   const base={k:'q',qr:1,ar:w.t,y:`${w.t} : ${w.g}. ${w.s.map(z=>`${z.t} ${z.d}`).join(' ; ')} (${s.s}:${x.v.v}).`};const c=[];
   const vis=m.c&&!/ى\u0670?$/.test(m.t)&&!(m.c==='r'&&/\u0650$/.test(m.t));
   if(m.k==='n'&&vis)c.push({q:'À quel cas est ce nom ?',o:[CN[m.c],...Object.values(CN).filter(z=>z!==CN[m.c])]},{q:'À quel cas est ce nom ?',o:[CN[m.c],...Object.values(CN).filter(z=>z!==CN[m.c])]});
@@ -227,7 +227,7 @@ function irab(s,x){const w=x.w,m=w.s.find(y=>y.k==='n'&&y.r)||w.s.find(y=>y.k===
     if(m.mo&&m.mo!=='rafʿ')c.push({q:'Dans quel état est ce verbe au présent ?',o:[m.mo,...['rafʿ','naṣb','jazm'].filter(z=>z!==m.mo)]});
     if(m.pa)c.push({q:'Ce verbe est-il actif ou passif ?',o:['passif','actif','ni l’un ni l’autre : c’est un ordre']});
     if(m.vf)c.push({q:'À quelle forme est ce verbe ?',o:[RO[m.vf],...shuf([1,2,3,4,5,8,10].filter(z=>z!==m.vf)).slice(0,3).map(z=>RO[z])]})}
-  if(m.r){const rs=shuf([...new Set(Q.flatMap(q=>q.v.flatMap(v=>v.w.flatMap(z=>z.s.map(t=>t.r)))).filter(r=>r&&r!==m.r))]);c.push({q:'Quelle est la racine de ce mot ?',o:[m.r,...rs.slice(0,3)].map(r=>[...r].join(' '))})}
+  if(m.r){RT=RT||[...new Set(Q.flatMap(q=>q.v.flatMap(v=>v.w.flatMap(z=>z.s.map(t=>t.r)))).filter(Boolean))];const rs=shuf(RT.filter(r=>r!==m.r));c.push({q:'Quelle est la racine de ce mot ?',o:[m.r,...rs.slice(0,3)].map(r=>[...r].join(' '))})}
   return c.length?{...base,...pick(c)}:null}
 const RO=['','forme I','forme II','forme III','forme IV','forme V','forme VI','forme VII','forme VIII','forme IX','forme X'];
 

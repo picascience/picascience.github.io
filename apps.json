@@ -1,6 +1,6 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-28T01:58:19.735Z",
+  "generated": "2026-12-28T01:59:16.826Z",
   "apps": [
     {
       "name": "Bayan",
@@ -11,7 +11,7 @@
       ],
       "category": "Coran",
       "added": "2026-12-28",
-      "description": "Apprendre l'arabe du Coran : 32 leçons, versets mot à mot, racines, conjugaison et révisions",
+      "description": "Apprendre l'arabe du Coran : 32 leçons, tout le Juz ʿAmma mot à mot, racines, conjugaison et révisions",
       "icon": "apps/bayan/icon.svg",
       "id": "bayan"
     },
