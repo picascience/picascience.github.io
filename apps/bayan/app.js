@@ -220,10 +220,12 @@ function surahItems(s){const all=s.v.flatMap(v=>v.w.map((w,i)=>({w,v,i})));const
 const CN={r:'au rafʿ',n:'au naṣb',j:'au jarr'};
 function irab(s,x){const w=x.w,m=w.s.find(y=>y.k==='n'&&y.r)||w.s.find(y=>y.k==='v');if(!m)return null;
   const base={k:'q',qr:1,ar:w.t,y:`${w.t} : ${w.g}. ${w.s.map(z=>`${z.t} ${z.d}`).join(' ; ')} (${s.s}:${x.v.v}).`};const c=[];
-  if(m.k==='n'&&m.c)c.push({q:'À quel cas est ce nom ?',o:[CN[m.c],...Object.values(CN).filter(z=>z!==CN[m.c])]},{q:'À quel cas est ce nom ?',o:[CN[m.c],...Object.values(CN).filter(z=>z!==CN[m.c])]});
+  const vis=m.c&&!/ى\u0670?$/.test(m.t)&&!(m.c==='r'&&/\u0650$/.test(m.t));
+  if(m.k==='n'&&vis)c.push({q:'À quel cas est ce nom ?',o:[CN[m.c],...Object.values(CN).filter(z=>z!==CN[m.c])]},{q:'À quel cas est ce nom ?',o:[CN[m.c],...Object.values(CN).filter(z=>z!==CN[m.c])]});
   if(m.k==='v'){c.push({q:'À quel temps est ce verbe ?',o:[m.te,...['passé','présent','impératif'].filter(z=>z!==m.te)]});
-    if(m.pe)c.push({q:'Qui fait l’action ? (la personne du verbe)',o:[m.pe,...shuf(['je','nous','tu (m.)','vous (m.)','il','elle','ils'].filter(z=>z!==m.pe)).slice(0,3)]});
+    if(m.pe&&!m.pa)c.push({q:'Qui fait l’action ? (la personne du verbe)',o:[m.pe,...shuf(['je','nous','tu (m.)','vous (m.)','il','elle','ils'].filter(z=>z!==m.pe)).slice(0,3)]});
     if(m.mo&&m.mo!=='rafʿ')c.push({q:'Dans quel état est ce verbe au présent ?',o:[m.mo,...['rafʿ','naṣb','jazm'].filter(z=>z!==m.mo)]});
+    if(m.pa)c.push({q:'Ce verbe est-il actif ou passif ?',o:['passif','actif','ni l’un ni l’autre : c’est un ordre']});
     if(m.vf)c.push({q:'À quelle forme est ce verbe ?',o:[RO[m.vf],...shuf([1,2,3,4,5,8,10].filter(z=>z!==m.vf)).slice(0,3).map(z=>RO[z])]})}
   if(m.r){const rs=shuf([...new Set(Q.flatMap(q=>q.v.flatMap(v=>v.w.flatMap(z=>z.s.map(t=>t.r)))).filter(r=>r&&r!==m.r))]);c.push({q:'Quelle est la racine de ce mot ?',o:[m.r,...rs.slice(0,3)].map(r=>[...r].join(' '))})}
   return c.length?{...base,...pick(c)}:null}
