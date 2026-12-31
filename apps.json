@@ -1,7 +1,20 @@
 {
   "owner": "picascience",
-  "generated": "2026-12-28T01:59:16.826Z",
+  "generated": "2026-12-31T00:46:46.314Z",
   "apps": [
+    {
+      "name": "Matière",
+      "emoji": "🏜️",
+      "colors": [
+        "#1a0f3d",
+        "#f0633a"
+      ],
+      "category": "Labo",
+      "added": "2026-12-31",
+      "icon": "apps/matiere/icon.svg",
+      "description": "Un monde de grains : 40 matières, vraie chaleur, électricité, et lumière calculée en temps réel. 23 réactions à découvrir",
+      "id": "matiere"
+    },
     {
       "name": "Bayan",
       "emoji": "🖋️",
